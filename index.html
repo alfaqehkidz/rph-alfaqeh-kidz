@@ -1,0 +1,2785 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-RPH Prasekolah (KP2026) — Tadika Alfaqeh Kidz</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        html, body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Elak auto-zoom pada input/select di telefon bimbit */
+        @media (max-width: 640px) {
+            input[type="text"],
+            input[type="password"],
+            input[type="date"],
+            input[type="url"],
+            select,
+            textarea {
+                font-size: 16px !important;
+            }
+        }
+
+        /* Gaya Cetakan Rasmi A4 */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #print-area {
+                display: block !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                margin: 0 !important;
+                padding: 12px !important;
+                box-shadow: none !important;
+                border: 2px solid #000000 !important;
+            }
+            .print-table, .print-grid-table {
+                border-collapse: collapse !important;
+                width: 100% !important;
+            }
+            .print-table th, .print-table td,
+            .print-grid-table th, .print-grid-table td {
+                border: 1px solid #000000 !important;
+                padding: 5px 6px !important;
+                font-size: 10.5px !important;
+                line-height: 1.35 !important;
+                color: #000000 !important;
+                vertical-align: top !important;
+            }
+            .print-table th {
+                background-color: #f1f5f9 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .print-merge-row {
+                background-color: #f8fafc !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                text-align: center !important;
+                font-weight: 700 !important;
+            }
+        }
+
+        .print-table, .print-grid-table {
+            border-collapse: collapse;
+        }
+        .print-table th, .print-table td,
+        .print-grid-table th, .print-grid-table td {
+            border: 1px solid #000000;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- NOTIFIKASI TOAST -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0 no-print"></div>
+
+    <!-- ===================================================================== -->
+    <!-- SKRIN 1: HALAMAN LOG MASUK (LOGIN SCREEN)                             -->
+    <!-- ===================================================================== -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center p-3 sm:p-4 bg-gradient-to-br from-indigo-900 via-slate-900 to-teal-900 no-print">
+        <div class="max-w-md w-full bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl overflow-hidden border border-white/20 fade-in">
+            <!-- Header Kad Login -->
+            <div class="bg-gradient-to-r from-indigo-600 to-teal-600 p-5 sm:p-7 text-white text-center relative">
+                <button type="button" onclick="openSettingsModal()" title="Tetapan Institusi & URL" class="absolute top-3.5 right-3.5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/20 backdrop-blur-sm mx-auto flex items-center justify-center mb-2.5 sm:mb-3 shadow-inner border border-white/30">
+                    <i class="fa-solid fa-shapes text-2xl sm:text-3xl text-white"></i>
+                </div>
+                <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-[10px] sm:text-[11px] font-bold tracking-wider uppercase mb-1.5 sm:mb-2">Kurikulum Prasekolah 2026 (KPM)</span>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Tadika Alfaqeh Kidz</h1>
+                <p id="login-institution-name" class="text-indigo-100 text-xs sm:text-sm font-medium mt-1">Sistem e-RPH Prasekolah • Cawangan Kg Melayu</p>
+            </div>
+
+            <!-- Pilihan Cawangan & Peranan -->
+            <div class="p-5 sm:p-8">
+                <!-- Pilihan 5 Cawangan -->
+                <div class="mb-4 sm:mb-5">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Pilih Cawangan Tadika Alfaqeh Kidz</label>
+                    <div class="relative">
+                        <select id="login-branch-select" onchange="handleLoginBranchChange(this.value)" class="w-full pl-10 pr-8 py-3 rounded-xl border-2 border-indigo-200 bg-indigo-50/40 text-sm font-extrabold text-indigo-950 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none appearance-none">
+                            <option value="Kg Melayu">Cawangan Kg Melayu</option>
+                            <option value="U19">Cawangan U19</option>
+                            <option value="BRP">Cawangan BRP</option>
+                            <option value="DK">Cawangan DK</option>
+                            <option value="DK (Bangunan Kedai)">Cawangan DK (Bangunan Kedai)</option>
+                        </select>
+                        <i class="fa-solid fa-building-user absolute left-3.5 top-3.5 text-indigo-600"></i>
+                        <i class="fa-solid fa-chevron-down absolute right-3.5 top-3.5 text-indigo-400 text-xs pointer-events-none"></i>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-2xl mb-5">
+                    <button type="button" id="btn-role-teacher" onclick="switchLoginRole('teacher')" class="py-2.5 px-3 rounded-xl text-sm font-bold transition-all bg-white text-indigo-700 shadow-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-chalkboard-user"></i> Login Guru
+                    </button>
+                    <button type="button" id="btn-role-leader" onclick="switchLoginRole('leader')" class="py-2.5 px-3 rounded-xl text-sm font-bold transition-all text-slate-500 hover:text-slate-800 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-user-shield"></i> Login Leader
+                    </button>
+                </div>
+
+                <!-- Borang Login Guru -->
+                <form id="teacher-login-form" onsubmit="handleTeacherLogin(event)" class="space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Pilih Nama Guru</label>
+                            <button type="button" onclick="toggleQuickAddTeacher()" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+                                <i class="fa-solid fa-user-plus"></i> + Tambah Guru
+                            </button>
+                        </div>
+                        <div class="relative">
+                            <select id="login-teacher-select" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none appearance-none">
+                            </select>
+                            <i class="fa-solid fa-user-tie absolute left-3.5 top-3.5 text-slate-400"></i>
+                            <i class="fa-solid fa-chevron-down absolute right-3.5 top-3.5 text-slate-400 text-xs pointer-events-none"></i>
+                        </div>
+
+                        <!-- Kotak Tambah Nama Guru Pantas di Login -->
+                        <div id="quick-add-teacher-box" class="hidden mt-2.5 p-3 rounded-xl bg-indigo-50 border border-indigo-200 space-y-2 fade-in">
+                            <label class="block text-[11px] font-bold text-indigo-800">Tambah Nama Cikgu Baharu (<span id="quick-add-branch-label">Kg Melayu</span>):</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="quick-teacher-name-input" placeholder="Taip nama penuh cikgu..." class="flex-1 px-3 py-2 rounded-lg border border-indigo-300 bg-white text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                                <button type="button" onclick="quickAddTeacherFromLogin()" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0">Simpan</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Kata Laluan Guru</label>
+                        <div class="relative">
+                            <input type="password" id="login-teacher-password" placeholder="Masukkan kata laluan (12345)" required class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                            <i class="fa-solid fa-lock absolute left-3.5 top-3.5 text-slate-400"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white font-bold text-sm shadow-lg shadow-indigo-500/30 transition transform active:scale-[0.99] flex items-center justify-center gap-2">
+                        <span>Masuk ke Ruang Kerja Guru</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <!-- Borang Login Leader -->
+                <form id="leader-login-form" onsubmit="handleLeaderLogin(event)" class="space-y-4 hidden">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Nama Leader / Penyemak</label>
+                            <button type="button" onclick="toggleQuickAddLeader()" class="px-2.5 py-1 rounded-lg bg-teal-50 text-xs font-bold text-teal-600 hover:text-teal-800 flex items-center gap-1">
+                                <i class="fa-solid fa-user-pen"></i> Tetapkan Leader
+                            </button>
+                        </div>
+                        <div class="relative">
+                            <input type="text" id="login-leader-name" readonly placeholder="Tiada nama Leader ditetapkan" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold text-slate-700 outline-none">
+                            <i class="fa-solid fa-user-check absolute left-3.5 top-3.5 text-teal-600"></i>
+                        </div>
+
+                        <!-- Kotak Tetapkan Nama Leader Pantas di Login -->
+                        <div id="quick-add-leader-box" class="hidden mt-2.5 p-3 rounded-xl bg-teal-50 border border-teal-200 space-y-2 fade-in">
+                            <label class="block text-[11px] font-bold text-teal-800">Tetapkan Nama Leader (<span id="quick-leader-branch-label">Kg Melayu</span>):</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="quick-leader-name-input" placeholder="Taip nama penuh Leader..." class="flex-1 px-3 py-2 rounded-lg border border-teal-300 bg-white text-sm font-medium focus:ring-2 focus:ring-teal-500 outline-none">
+                                <button type="button" onclick="quickSaveLeaderFromLogin()" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shrink-0">Simpan</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Kata Laluan Leader</label>
+                        <div class="relative">
+                            <input type="password" id="login-leader-password" placeholder="Masukkan kata laluan (98765)" required class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none">
+                            <i class="fa-solid fa-key absolute left-3.5 top-3.5 text-slate-400"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-bold text-sm shadow-lg shadow-teal-500/30 transition transform active:scale-[0.99] flex items-center justify-center gap-2">
+                        <span>Masuk ke Panel Pengesahan</span>
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </button>
+                </form>
+
+                <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                    <span><i class="fa-solid fa-database mr-1 text-emerald-500"></i> Auto-Simpan & Cloud</span>
+                    <button type="button" onclick="openSettingsModal()" class="text-indigo-600 hover:underline font-semibold">Tetapan Lanjut</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SKRIN 2: RUANG KERJA UTAMA (GURU & LEADER)                            -->
+    <!-- ===================================================================== -->
+    <div id="app-workspace" class="hidden flex-col min-h-screen pb-20 sm:pb-0">
+
+        <!-- BAR NAVIGASI ATAS (Disembunyikan semasa mencetak) -->
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between py-2.5 sm:py-3 gap-2">
+                    <!-- Logo & Nama Institusi -->
+                    <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                        <div id="header-role-icon" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                            <i class="fa-solid fa-shapes text-base sm:text-lg"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 leading-tight truncate">e-RPH <span class="text-indigo-600">KP2026</span></h1>
+                                <span id="header-role-badge" class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-indigo-100 text-indigo-700 shrink-0">GURU</span>
+                            </div>
+                            <p id="header-institution-subtitle" class="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Tadika Alfaqeh Kidz</p>
+                        </div>
+                    </div>
+
+                    <!-- Info Pengguna & Tindakan Pantas -->
+                    <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                        <div id="autosave-indicator" class="hidden md:flex items-center gap-1.5 text-xs font-medium text-emerald-600 bg-emerald-50 px-2.5 py-1.5 rounded-lg border border-emerald-200">
+                            <i class="fa-solid fa-cloud-check"></i>
+                            <span id="autosave-text">Draf Auto-Simpan</span>
+                        </div>
+
+                        <button type="button" onclick="syncFromGoogleSheets(true)" title="Tarik Data Terkini (Sync)" class="w-9 h-9 sm:w-auto sm:px-3 sm:py-2 rounded-xl text-slate-600 hover:bg-slate-100 border border-slate-200 transition text-xs font-semibold flex items-center justify-center gap-1.5">
+                            <i id="sync-icon" class="fa-solid fa-rotate"></i>
+                            <span class="hidden md:inline">Segerak</span>
+                        </button>
+
+                        <button type="button" onclick="openSettingsModal()" title="Tetapan" class="w-9 h-9 sm:w-auto sm:p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 border border-slate-200 transition flex items-center justify-center">
+                            <i class="fa-solid fa-gear"></i>
+                        </button>
+
+                        <div class="hidden sm:block h-6 w-px bg-slate-200 mx-0.5"></div>
+
+                        <div class="text-right hidden sm:block">
+                            <p id="header-user-name" class="text-xs font-bold text-slate-800">Guru</p>
+                            <p class="text-[11px] text-slate-400">Sesi Aktif</p>
+                        </div>
+
+                        <button type="button" onclick="logoutUser()" title="Log Keluar" class="px-2.5 sm:px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold border border-rose-200 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span class="hidden sm:inline">Keluar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bar Status Mini Telefon (2 Baris Kemas Tanpa Bertindih) -->
+                <div id="mobile-user-strip" class="sm:hidden flex flex-col gap-1 py-1.5 px-2.5 mb-2 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] leading-tight">
+                    <div class="flex items-center gap-1.5 font-bold text-slate-700 truncate">
+                        <i class="fa-solid fa-user-circle text-indigo-600 shrink-0"></i>
+                        <span id="mobile-user-name" class="truncate">Guru</span>
+                    </div>
+                    <div id="mobile-autosave-text" class="text-[10px] text-emerald-600 font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-cloud-check shrink-0"></i>
+                        <span>Auto-Simpan Aktif</span>
+                    </div>
+                </div>
+
+                <!-- NAVIGASI TAB GURU DESKTOP -->
+                <nav id="teacher-nav-tabs" class="hidden sm:flex gap-1.5 overflow-x-auto pb-2 pt-1">
+                    <button type="button" onclick="switchTeacherTab('editor')" id="tab-btn-editor" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap bg-indigo-600 text-white shadow-sm transition">
+                        <i class="fa-solid fa-pen-to-square"></i> Isi RPH
+                    </button>
+                    <button type="button" onclick="switchTeacherTab('ai')" id="tab-btn-ai" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100 transition">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> AI RPH & Snap
+                    </button>
+                    <button type="button" onclick="switchTeacherTab('print')" id="tab-btn-print" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100 transition">
+                        <i class="fa-solid fa-print text-emerald-600"></i> Paparan Cetak
+                    </button>
+                    <button type="button" onclick="switchTeacherTab('records')" id="tab-btn-records" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100 transition">
+                        <i class="fa-solid fa-folder-open text-sky-600"></i> Rekod Saya
+                        <span id="teacher-record-count" class="ml-1 px-2 py-0.5 text-[10px] rounded-full bg-slate-200 text-slate-700">0</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- BAR NAVIGASI BAWAH KHUSUS TELEFON (GURU) -->
+        <nav id="mobile-bottom-nav" class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] grid grid-cols-4 px-1 py-1.5 no-print">
+            <button type="button" onclick="switchTeacherTab('editor')" id="mob-tab-btn-editor" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-indigo-600 bg-indigo-50/80 font-bold transition">
+                <i class="fa-solid fa-pen-to-square text-base mb-0.5"></i>
+                <span class="text-[10px]">Isi RPH</span>
+            </button>
+            <button type="button" onclick="switchTeacherTab('ai')" id="mob-tab-btn-ai" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold transition">
+                <i class="fa-solid fa-wand-magic-sparkles text-base mb-0.5 text-amber-500"></i>
+                <span class="text-[10px]">AI & Snap</span>
+            </button>
+            <button type="button" onclick="switchTeacherTab('print')" id="mob-tab-btn-print" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold transition">
+                <i class="fa-solid fa-print text-base mb-0.5 text-emerald-600"></i>
+                <span class="text-[10px]">Cetak</span>
+            </button>
+            <button type="button" onclick="switchTeacherTab('records')" id="mob-tab-btn-records" class="relative flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold transition">
+                <i class="fa-solid fa-folder-open text-base mb-0.5 text-sky-600"></i>
+                <span class="text-[10px]">Rekod</span>
+                <span id="mobile-teacher-record-count" class="absolute top-1 right-4 px-1.5 py-0.2 text-[9px] font-extrabold rounded-full bg-indigo-600 text-white">0</span>
+            </button>
+        </nav>
+
+        <!-- KANDUNGAN UTAMA -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+
+            <!-- ================================================================= -->
+            <!-- MOD GURU 1: TAB ISI RPH (EDITOR JADUAL WAKTU RASMI)               -->
+            <!-- ================================================================= -->
+            <section id="teacher-section-editor" class="space-y-4 sm:space-y-6 fade-in no-print">
+
+                <!-- Banner Status Ulasan Leader (Jika ada ulasan / perlu baiki) -->
+                <div id="editor-review-banner" class="hidden rounded-2xl p-4 border flex items-start gap-3">
+                    <i id="editor-review-icon" class="fa-solid fa-circle-info text-lg mt-0.5"></i>
+                    <div class="flex-1">
+                        <h4 id="editor-review-title" class="text-sm font-bold">Status Semakan Leader</h4>
+                        <p id="editor-review-comment" class="text-xs mt-1 whitespace-pre-line"></p>
+                    </div>
+                </div>
+
+                <!-- Kad Maklumat Asas RPH -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4 sm:mb-5">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Maklumat Rancangan Pengajaran Harian</h2>
+                            <p id="editor-schedule-subtitle" class="text-xs text-slate-500">Susunan slot waktu mengikut jadual rasmi Prasekolah KP2026</p>
+                        </div>
+                        <div class="grid grid-cols-2 sm:flex gap-2 w-full sm:w-auto">
+                            <button type="button" onclick="resetNewRphForm()" class="px-3.5 py-2.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-file-circle-plus"></i> RPH Baharu
+                            </button>
+                            <button type="button" onclick="saveRphRecord()" class="px-4 py-2.5 sm:py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-floppy-disk"></i> Simpan Cloud
+                            </button>
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="rph-record-id" value="">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                        <!-- Minggu -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Minggu</label>
+                            <input type="text" id="rph-minggu" oninput="autoSaveDraft()" placeholder="Contoh: Minggu 12" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                        </div>
+
+                        <!-- Tarikh & Hari -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Tarikh</label>
+                                <input type="date" id="rph-tarikh" onchange="handleDateChange(this.value)" class="w-full px-2.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Hari</label>
+                                <select id="rph-hari" onchange="handleDayChange(this.value)" class="w-full px-2.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-indigo-700 bg-indigo-50/50 focus:ring-2 focus:ring-indigo-500 outline-none">
+                                    <option value="ISNIN">ISNIN</option>
+                                    <option value="SELASA">SELASA</option>
+                                    <option value="RABU">RABU</option>
+                                    <option value="KHAMIS">KHAMIS</option>
+                                    <option value="JUMAAT">JUMAAT</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Kelas (Urus Kelas Sendiri) -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Kelas</label>
+                                <button type="button" onclick="openClassManagerModal()" class="text-[11px] font-bold text-indigo-600 hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-folder-plus"></i> Urus Kelas
+                                </button>
+                            </div>
+                            <select id="rph-kelas" onchange="autoSaveDraft()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </select>
+                        </div>
+
+                        <!-- Tema & Kehadiran -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-2">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Tema / Subtema</label>
+                                <input type="text" id="rph-tema" oninput="autoSaveDraft()" placeholder="Cth: Alam Hidupan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Kehadiran</label>
+                                <input type="text" id="rph-kehadiran" oninput="autoSaveDraft()" placeholder="Cth: 22 / 25" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bekas Slot Jadual Waktu Harian Dinamik -->
+                <div id="schedule-slots-container" class="space-y-4"></div>
+
+                <!-- Bar Tindakan Bawah Editor -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <p class="text-xs text-slate-500"><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i> Semua perubahan disimpan secara automatik sebagai draf tempatan.</p>
+                    <div class="grid grid-cols-2 sm:flex gap-2 w-full sm:w-auto">
+                        <button type="button" onclick="previewAndPrintCurrent()" class="px-4 py-3 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-print"></i> Paparan Cetak
+                        </button>
+                        <button type="button" onclick="saveRphRecord()" class="px-5 py-3 sm:py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-md transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Hantar & Simpan
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- MOD GURU 2: TAB PENJANA AI RPH & SNAP GAMBAR LEMBARAN KERJA       -->
+            <!-- ================================================================= -->
+            <section id="teacher-section-ai" class="hidden space-y-6 fade-in no-print">
+                <div class="bg-gradient-to-r from-indigo-700 via-purple-700 to-teal-700 rounded-3xl p-5 sm:p-8 text-white shadow-lg">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-2">
+                                <i class="fa-solid fa-sparkles text-amber-300"></i> Dikuasakan oleh Gemini AI • KP2026 KPM
+                            </span>
+                            <h2 class="text-xl sm:text-2xl font-extrabold">Penjana AI RPH & Analisis Lembaran Kerja</h2>
+                            <p class="text-indigo-100 text-xs sm:text-sm mt-1 max-w-2xl">
+                                Jana rancangan pengajaran berpandukan 6 Bidang Pembelajaran KP2026 (Sosioemosi; Fizikal & Kesejahteraan Diri; Kerohanian, Nilai & Kewarganegaraan; Bahasa & Literasi; Kognitif; Kreativiti & Estetika) dengan pendekatan bermain sambil belajar.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Panel Input AI -->
+                    <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-4">
+                        <h3 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3">1. Tetapan Sasaran & Bahan PdP</h3>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Tarikh</label>
+                                <input type="date" id="ai-tarikh" onchange="syncAiDateToDay(this.value)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Hari</label>
+                                <select id="ai-hari" onchange="populateAiSlotOptions()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-indigo-700 bg-indigo-50/50 focus:ring-2 focus:ring-indigo-500 outline-none">
+                                    <option value="ISNIN">ISNIN</option>
+                                    <option value="SELASA">SELASA</option>
+                                    <option value="RABU">RABU</option>
+                                    <option value="KHAMIS">KHAMIS</option>
+                                    <option value="JUMAAT">JUMAAT</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Slot Sasaran</label>
+                            <select id="ai-slot-target" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Topik / Tema / Fokus Aktiviti</label>
+                            <textarea id="ai-topic-input" rows="3" placeholder="Contoh: Mengenal huruf vokal a, e, i, o, u melalui permainan memancing kad huruf..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                        </div>
+
+                        <!-- Snap Gambar Lembaran Kerja -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Snap / Muat Naik Gambar Lembaran Kerja (Pilihan)</label>
+                            <label class="flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-indigo-300 rounded-2xl bg-indigo-50/40 hover:bg-indigo-50 cursor-pointer transition">
+                                <i class="fa-solid fa-camera text-2xl text-indigo-600 mb-1.5"></i>
+                                <span class="text-xs font-bold text-indigo-900">Ambil Gambar Kamera / Pilih Fail</span>
+                                <span class="text-[11px] text-slate-500 mt-0.5 text-center">AI akan membaca kandungan lembaran kerja secara automatik</span>
+                                <input type="file" id="ai-worksheet-input" accept="image/*" capture="environment" onchange="handleWorksheetImageUpload(event)" class="hidden">
+                            </label>
+
+                            <!-- Pratonton Gambar -->
+                            <div id="ai-image-preview-box" class="hidden mt-3 relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+                                <img id="ai-image-preview" src="" alt="Pratonton Lembaran Kerja" class="w-full max-h-48 object-contain mx-auto">
+                                <button type="button" onclick="clearWorksheetImage()" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center shadow hover:bg-rose-700">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="button" id="btn-generate-ai" onclick="generateAiRph()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>Jana e-RPH KP2026 Sekarang</span>
+                        </button>
+                    </div>
+
+                    <!-- Panel Hasil Janaan AI -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 flex flex-col">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                            <h3 class="text-base font-extrabold text-slate-900">2. Hasil Janaan AI (Pratonton)</h3>
+                            <span id="ai-status-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Sedia Dipindahkan</span>
+                        </div>
+
+                        <!-- Keadaan Kosong -->
+                        <div id="ai-empty-state" class="flex-1 flex flex-col items-center justify-center text-center py-12 px-4 text-slate-400">
+                            <div class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mb-3 text-slate-400 text-2xl">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <p class="text-sm font-bold text-slate-600">Belum ada janaan AI lagi</p>
+                            <p class="text-xs max-w-sm mt-1">Pilih tarikh, hari, slot sasaran, masukkan topik atau snap gambar lembaran kerja, kemudian tekan butang Jana.</p>
+                        </div>
+
+                        <!-- Keadaan Memuatkan -->
+                        <div id="ai-loading-state" class="hidden flex-1 flex flex-col items-center justify-center text-center py-12 px-4">
+                            <div class="w-14 h-14 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mb-4"></div>
+                            <p class="text-sm font-extrabold text-indigo-900">AI sedang merangka e-RPH KP2026...</p>
+                            <p class="text-xs text-slate-500 mt-1">Menyelaraskan Standard Pembelajaran, Objektif, Aktiviti Bermain Sambil Belajar & Pentaksiran.</p>
+                        </div>
+
+                        <!-- Hasil Paparan -->
+                        <div id="ai-result-container" class="hidden space-y-4 flex-1 overflow-y-auto max-h-[520px] pr-1"></div>
+
+                        <!-- Butang Pindah Data -->
+                        <div id="ai-action-buttons" class="hidden pt-4 mt-4 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button type="button" onclick="applyAiResultToEditor(false)" class="py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-file-import"></i> Masukkan ke Editor RPH
+                            </button>
+                            <button type="button" onclick="applyAiResultToEditor(true)" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-print"></i> Masukkan & Terus Cetak
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- MOD GURU 3: TAB PAPARAN CETAK RASMI (FORMAT A4 KPM)               -->
+            <!-- ================================================================= -->
+            <section id="teacher-section-print" class="hidden space-y-4 fade-in">
+                <!-- Bar Kawalan Cetakan (Disembunyikan semasa print) -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="switchTeacherTab('editor')" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-arrow-left"></i> Editor
+                        </button>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-slate-900">Pratonton Dokumen Rasmi e-RPH</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-500">Leret ke kanan/kiri pada telefon untuk melihat jadual penuh</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="window.print()" class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+                    </button>
+                </div>
+
+                <!-- PEMBALUT SKROL MELINTANG UNTUK TELEFON -->
+                <div class="overflow-x-auto pb-2 -mx-3 px-3 sm:mx-0 sm:px-0">
+                    <!-- KERTAS DOKUMEN CETAKAN RASMI -->
+                    <div id="print-area" class="bg-white shadow-md border-2 border-black p-4 sm:p-7 min-w-[700px] sm:min-w-0 max-w-[210mm] mx-auto text-black">
+                        <!-- Kotak Tajuk Utama -->
+                        <div class="border-[1.5px] border-black p-3 text-center mb-3 bg-slate-100">
+                            <p id="print-institution-title" class="text-xs font-bold uppercase tracking-wider">TADIKA ALFAQEH KIDZ</p>
+                            <h2 class="text-lg font-extrabold tracking-wide uppercase mt-0.5">RANCANGAN PENGAJARAN HARIAN</h2>
+                            <p class="text-[11px] font-semibold">KURIKULUM PRASEKOLAH 2026 (KP2026) — KEMENTERIAN PENDIDIKAN MALAYSIA</p>
+                        </div>
+
+                        <!-- Jadual Maklumat Header -->
+                        <table class="print-grid-table w-full border-collapse text-xs mb-3">
+                            <tr>
+                                <td class="p-2 font-bold w-1/2">MINGGU : <span id="print-minggu" class="font-normal"></span></td>
+                                <td class="p-2 font-bold w-1/2">TARIKH : <span id="print-tarikh" class="font-normal"></span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 font-bold">HARI : <span id="print-hari" class="font-normal"></span></td>
+                                <td class="p-2 font-bold">KEHADIRAN : <span id="print-kehadiran" class="font-normal"></span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 font-bold">NAMA GURU : <span id="print-guru" class="font-normal"></span></td>
+                                <td class="p-2 font-bold">KELAS / TEMA : <span id="print-kelas-tema" class="font-normal"></span></td>
+                            </tr>
+                        </table>
+
+                        <!-- Jadual 5 Lajur Rasmi -->
+                        <table class="print-table w-full border-collapse text-xs mb-4">
+                            <thead>
+                                <tr class="bg-slate-100 text-center font-bold">
+                                    <th class="p-2 w-[17%]">MASA / TUNJANG</th>
+                                    <th class="p-2 w-[19%]">STANDARD PEMBELAJARAN</th>
+                                    <th class="p-2 w-[21%]">OBJEKTIF PEMBELAJARAN<br><span class="font-normal italic text-[10px]">(Pada akhir pdp murid akan dapat..)</span></th>
+                                    <th class="p-2 w-[27%]">AKTIVITI</th>
+                                    <th class="p-2 w-[16%]">ABM / CATATAN</th>
+                                </tr>
+                            </thead>
+                            <tbody id="print-table-body">
+                            </tbody>
+                        </table>
+
+                        <!-- Kotak Ulasan & Pengesahan Leader -->
+                        <table class="print-grid-table w-full border-collapse text-xs">
+                            <tr>
+                                <td class="p-3 w-3/5 align-top h-28">
+                                    <p class="font-bold uppercase border-b border-black pb-1 mb-2">ULASAN & PENGESAHAN LEADER :</p>
+                                    <p id="print-leader-ulasan" class="text-xs italic text-slate-800 whitespace-pre-line"></p>
+                                </td>
+                                <td class="p-3 w-2/5 align-top h-28">
+                                    <p class="font-bold uppercase border-b border-black pb-1 mb-2">DISEMAK & DISAHKAN OLEH :</p>
+                                    <div class="mt-4 pt-2 border-t border-black">
+                                        <p class="font-bold">Nama : <span id="print-leader-name" class="font-normal"></span></p>
+                                        <p class="font-bold mt-1">Status : <span id="print-leader-status" class="font-normal">Belum Disemak</span></p>
+                                        <p class="font-bold mt-1">Tarikh : <span id="print-leader-date" class="font-normal"></span></p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- MOD GURU 4: TAB REKOD SAYA                                        -->
+            <!-- ================================================================= -->
+            <section id="teacher-section-records" class="hidden space-y-4 fade-in no-print">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <div>
+                            <h2 class="text-lg font-extrabold text-slate-900">Senarai Rekod e-RPH Saya</h2>
+                            <p class="text-xs text-slate-500">Hanya memaparkan rekod pengajaran milik anda (<span id="records-teacher-owner" class="font-bold text-indigo-600"></span>)</p>
+                        </div>
+                        <button type="button" onclick="syncFromGoogleSheets(true)" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-rotate"></i> Muat Semula Rekod
+                        </button>
+                    </div>
+
+                    <div id="teacher-records-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- MOD LEADER: PANEL PENGESAHAN & SEMAKAN RPH                        -->
+            <!-- ================================================================= -->
+            <section id="leader-section-panel" class="hidden space-y-4 sm:space-y-6 fade-in">
+                <!-- Ringkasan Statistik Leader -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 no-print">
+                    <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <p class="text-[11px] sm:text-xs font-bold text-slate-400 uppercase">Jumlah Rekod</p>
+                        <p id="stat-total" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0</p>
+                    </div>
+                    <div class="bg-amber-50 p-3.5 sm:p-4 rounded-2xl border border-amber-200 shadow-sm">
+                        <p class="text-[11px] sm:text-xs font-bold text-amber-700 uppercase">Belum Disemak</p>
+                        <p id="stat-pending" class="text-xl sm:text-2xl font-extrabold text-amber-800 mt-1">0</p>
+                    </div>
+                    <div class="bg-emerald-50 p-3.5 sm:p-4 rounded-2xl border border-emerald-200 shadow-sm">
+                        <p class="text-[11px] sm:text-xs font-bold text-emerald-700 uppercase">Telah Disahkan</p>
+                        <p id="stat-approved" class="text-xl sm:text-2xl font-extrabold text-emerald-800 mt-1">0</p>
+                    </div>
+                    <div class="bg-rose-50 p-3.5 sm:p-4 rounded-2xl border border-rose-200 shadow-sm">
+                        <p class="text-[11px] sm:text-xs font-bold text-rose-700 uppercase">Perlu Baiki</p>
+                        <p id="stat-revision" class="text-xl sm:text-2xl font-extrabold text-rose-800 mt-1">0</p>
+                    </div>
+                </div>
+
+                <!-- Bar Penapis Leader -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 no-print">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-lg font-extrabold text-slate-900">Panel Pengesahan e-RPH Leader</h2>
+                            <p id="leader-branch-subtitle" class="text-xs text-slate-500">Tapis rekod mengikut nama guru dan status semakan cawangan</p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <select id="leader-filter-teacher" onchange="renderLeaderRecords()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:ring-2 focus:ring-teal-500 outline-none">
+                                <option value="ALL">Semua Guru Cawangan</option>
+                            </select>
+
+                            <select id="leader-filter-status" onchange="renderLeaderRecords()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:ring-2 focus:ring-teal-500 outline-none">
+                                <option value="ALL">Semua Status</option>
+                                <option value="Belum Disemak">Belum Disemak</option>
+                                <option value="Telah Disahkan">Telah Disahkan</option>
+                                <option value="Perlu Baiki">Perlu Baiki</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="leader-records-list" class="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: SEMAKAN & PENGESAHAN LEADER                                  -->
+    <!-- ===================================================================== -->
+    <div id="leader-review-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl fade-in">
+            <div class="p-4 sm:p-5 bg-teal-700 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-base sm:text-lg font-extrabold">Semakan Jadual Penuh & Pengesahan RPH</h3>
+                    <p id="modal-review-meta" class="text-xs text-teal-100 mt-0.5"></p>
+                </div>
+                <button type="button" onclick="closeLeaderReviewModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-4">
+                <!-- Pratonton Jadual Penuh -->
+                <div id="modal-review-slots" class="space-y-3"></div>
+
+                <!-- Kotak Ulasan Leader -->
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Ulasan / Cadangan Penambahbaikan Leader</label>
+                    <textarea id="modal-leader-comment" rows="3" placeholder="Tulis ulasan semakan atau catatan penambahbaikan kepada guru di sini..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none bg-white"></textarea>
+                </div>
+            </div>
+
+            <div class="p-4 bg-slate-100 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <button type="button" onclick="closeLeaderReviewModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50">
+                    Tutup
+                </button>
+                <div class="flex flex-col sm:flex-row gap-2.5 w-full sm:w-auto">
+                    <button type="button" onclick="submitLeaderDecision('Perlu Baiki')" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i> Minta Baiki
+                    </button>
+                    <button type="button" onclick="submitLeaderDecision('Telah Disahkan')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i> Sah & Semak
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: PENGURUSAN KELAS GURU                                        -->
+    <!-- ===================================================================== -->
+    <div id="class-manager-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl fade-in">
+            <div class="p-5 bg-indigo-600 text-white flex items-center justify-between">
+                <h3 class="text-base font-extrabold">Urus Senarai Kelas Saya</h3>
+                <button type="button" onclick="closeClassManagerModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div class="flex gap-2">
+                    <input type="text" id="new-class-name" placeholder="Cth: 5 Tahun Ibnu Sina" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <button type="button" onclick="addTeacherClass()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+                        Tambah
+                    </button>
+                </div>
+                <div id="teacher-class-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: TETAPAN 5 CAWANGAN & GOOGLE SHEETS                           -->
+    <!-- ===================================================================== -->
+    <div id="settings-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl fade-in">
+            <div class="p-4 sm:p-5 bg-slate-900 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-extrabold">Tetapan 5 Cawangan Tadika Alfaqeh Kidz</h3>
+                    <p class="text-xs text-slate-300">Urus Senarai Cikgu, Leader & URL Google Sheets setiap cawangan</p>
+                </div>
+                <button type="button" onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
+                <!-- Pilih Cawangan untuk Disunting -->
+                <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+                    <label class="block text-xs font-bold uppercase text-indigo-900 mb-1.5">Pilih Cawangan Untuk Dikonfigurasi</label>
+                    <select id="cfg-branch-select" onchange="loadBranchSettingsToFields(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-indigo-300 bg-white text-sm font-extrabold text-indigo-950 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <option value="Kg Melayu">Cawangan Kg Melayu</option>
+                        <option value="U19">Cawangan U19</option>
+                        <option value="BRP">Cawangan BRP</option>
+                        <option value="DK">Cawangan DK</option>
+                        <option value="DK (Bangunan Kedai)">Cawangan DK (Bangunan Kedai)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nama Rasmi Tadika / Cawangan</label>
+                    <input type="text" id="cfg-institution-name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Senarai Nama Cikgu Cawangan Ini (Pisahkan dengan koma)</label>
+                    <textarea id="cfg-teachers-list" rows="3" placeholder="Contoh: Cikgu Aisyah, Cikgu Nabila, Cikgu Farah" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                    <p class="text-[11px] text-slate-400 mt-1">Kata laluan lalai semua guru: <b>12345</b></p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nama Leader / Penyemak Cawangan Ini</label>
+                    <input type="text" id="cfg-leader-name" placeholder="Contoh: Puan Hajah Rohana" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <p class="text-[11px] text-slate-400 mt-1">Kata laluan lalai semua Leader: <b>98765</b></p>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-xs font-bold uppercase text-slate-600">Web App URL Google Sheets (Untuk Cawangan Ini)</label>
+                        <button type="button" onclick="toggleAppsScriptGuide()" class="text-xs font-bold text-indigo-600 hover:underline">Lihat Kod Apps Script</button>
+                    </div>
+                    <input type="url" id="cfg-gas-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <label class="inline-flex items-center gap-2 mt-2 text-xs text-slate-600 cursor-pointer">
+                        <input type="checkbox" id="cfg-apply-url-all" checked class="rounded text-indigo-600">
+                        <span>Gunakan Web App URL ini untuk kesemua 5 cawangan Tadika Alfaqeh Kidz</span>
+                    </label>
+                </div>
+
+                <!-- Panduan Kod Apps Script -->
+                <div id="gas-script-guide" class="hidden bg-slate-900 text-slate-100 p-4 rounded-2xl text-xs space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-amber-400">Kod Google Apps Script (doGet & doPost)</span>
+                        <button type="button" onclick="copyGasCode()" class="px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold">Salin Kod</button>
+                    </div>
+                    <pre id="gas-code-block" class="overflow-x-auto text-[11px] font-mono text-emerald-300 max-h-48">function doGet(e) {
+  var sheet = getOrCreateSheet();
+  var data = sheet.getDataRange().getValues();
+  var headers = data[0];
+  var rows = [];
+  for (var i = 1; i &lt; data.length; i++) {
+    var obj = {};
+    for (var j = 0; j &lt; headers.length; j++) {
+      obj[headers[j]] = data[i][j];
+    }
+    rows.push(obj);
+  }
+  var cfgSheet = getOrCreateConfigSheet();
+  var cfgData = cfgSheet.getDataRange().getValues();
+  var branchConfigs = {};
+  for (var k = 1; k &lt; cfgData.length; k++) {
+    var bName = cfgData[k][0];
+    if (bName) {
+      branchConfigs[bName] = {
+        institutionName: cfgData[k][1] || '',
+        teachers: cfgData[k][2] ? JSON.parse(cfgData[k][2]) : [],
+        leaderName: cfgData[k][3] || ''
+      };
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: 'success', records: rows, branchConfigs: branchConfigs }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var payload = JSON.parse(e.postData.contents);
+  var action = payload.action;
+  var record = payload.record;
+  var sheet = getOrCreateSheet();
+  var data = sheet.getDataRange().getValues();
+  var headers = ['id', 'cawangan', 'tarikh', 'hari', 'minggu', 'namaGuru', 'kelasTema', 'kehadiran', 'status', 'ulasanLeader', 'disahkanOleh', 'tarikhSah', 'slotsJson', 'updatedAt'];
+
+  if (action === 'SAVE_CONFIG') {
+    var cfgSheet = getOrCreateConfigSheet();
+    var cfgData = cfgSheet.getDataRange().getValues();
+    var bRow = -1;
+    for (var m = 1; m &lt; cfgData.length; m++) {
+      if (String(cfgData[m][0]) === String(payload.branch)) {
+        bRow = m + 1;
+        break;
+      }
+    }
+    var cfgValues = [
+      payload.branch,
+      payload.config.institutionName || '',
+      JSON.stringify(payload.config.teachers || []),
+      payload.config.leaderName || '',
+      new Date().toISOString()
+    ];
+    if (bRow &gt; 0) {
+      cfgSheet.getRange(bRow, 1, 1, 5).setValues([cfgValues]);
+    } else {
+      cfgSheet.appendRow(cfgValues);
+    }
+  } else if (action === 'CREATE' || action === 'UPDATE') {
+    var rowIndex = -1;
+    for (var i = 1; i &lt; data.length; i++) {
+      if (String(data[i][0]) === String(record.id)) {
+        rowIndex = i + 1;
+        break;
+      }
+    }
+    var rowValues = headers.map(function(h) { return record[h] !== undefined ? record[h] : ''; });
+    if (rowIndex &gt; 0) {
+      sheet.getRange(rowIndex, 1, 1, headers.length).setValues([rowValues]);
+    } else {
+      sheet.appendRow(rowValues);
+    }
+  } else if (action === 'REVIEW') {
+    for (var i = 1; i &lt; data.length; i++) {
+      if (String(data[i][0]) === String(record.id)) {
+        sheet.getRange(i + 1, 9).setValue(record.status);
+        sheet.getRange(i + 1, 10).setValue(record.ulasanLeader);
+        sheet.getRange(i + 1, 11).setValue(record.disahkanOleh);
+        sheet.getRange(i + 1, 12).setValue(record.tarikhSah);
+        break;
+      }
+    }
+  } else if (action === 'DELETE') {
+    for (var i = 1; i &lt; data.length; i++) {
+      if (String(data[i][0]) === String(payload.id)) {
+        sheet.deleteRow(i + 1);
+        break;
+      }
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: 'success' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function getOrCreateSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('eRPH_AlfaqehKidz');
+  if (!sheet) {
+    sheet = ss.insertSheet('eRPH_AlfaqehKidz');
+    sheet.appendRow(['id', 'cawangan', 'tarikh', 'hari', 'minggu', 'namaGuru', 'kelasTema', 'kehadiran', 'status', 'ulasanLeader', 'disahkanOleh', 'tarikhSah', 'slotsJson', 'updatedAt']);
+  }
+  return sheet;
+}
+
+function getOrCreateConfigSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('Tetapan_Cawangan');
+  if (!sheet) {
+    sheet = ss.insertSheet('Tetapan_Cawangan');
+    sheet.appendRow(['cawangan', 'institutionName', 'teachersJson', 'leaderName', 'updatedAt']);
+  }
+  return sheet;
+}</pre>
+                </div>
+            </div>
+
+            <div class="p-4 bg-slate-100 border-t border-slate-200 flex justify-end gap-2">
+                <button type="button" onclick="closeSettingsModal()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700">Batal</button>
+                <button type="button" onclick="saveSettings()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Simpan Tetapan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL PENGESAHAN PADAM / TINDAKAN (PENGGANTI confirm())               -->
+    <!-- ===================================================================== -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl fade-in">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3 text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="confirm-modal-title" class="text-base font-extrabold text-slate-900">Sahkan Tindakan</h3>
+            <p id="confirm-modal-msg" class="text-xs text-slate-500 mt-1.5"></p>
+            <div class="grid grid-cols-2 gap-2.5 mt-5">
+                <button type="button" onclick="closeConfirmModal()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
+                <button type="button" id="confirm-modal-yes-btn" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Ya, Teruskan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SKRIP UTAMA APLIKASI                                                  -->
+    <!-- ===================================================================== -->
+    <script>
+        const BRANCH_NAMES = [
+            "Kg Melayu",
+            "U19",
+            "BRP",
+            "DK",
+            "DK (Bangunan Kedai)"
+        ];
+
+        const GLOBAL_AUTH = {
+            teacherPassword: "12345",
+            leaderPassword: "98765"
+        };
+
+        const DEFAULT_GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxURGEMSfGi663P31Si2KovWSkBtaGprPQKRr6tYphR0kgTUYQvKl-8jT_f3mSbl9ma/exec";
+
+        const DEFAULT_BRANCHES_CONFIG = {
+            "Kg Melayu": {
+                institutionName: "Tadika Alfaqeh Kidz — Cawangan Kg Melayu",
+                teachers: [],
+                leaderName: "",
+                gasWebAppUrl: DEFAULT_GAS_WEB_APP_URL
+            },
+            "U19": {
+                institutionName: "Tadika Alfaqeh Kidz — Cawangan U19",
+                teachers: [],
+                leaderName: "",
+                gasWebAppUrl: DEFAULT_GAS_WEB_APP_URL
+            },
+            "BRP": {
+                institutionName: "Tadika Alfaqeh Kidz — Cawangan BRP",
+                teachers: [],
+                leaderName: "",
+                gasWebAppUrl: DEFAULT_GAS_WEB_APP_URL
+            },
+            "DK": {
+                institutionName: "Tadika Alfaqeh Kidz — Cawangan DK",
+                teachers: [],
+                leaderName: "",
+                gasWebAppUrl: DEFAULT_GAS_WEB_APP_URL
+            },
+            "DK (Bangunan Kedai)": {
+                institutionName: "Tadika Alfaqeh Kidz — Cawangan DK (Bangunan Kedai)",
+                teachers: [],
+                leaderName: "",
+                gasWebAppUrl: DEFAULT_GAS_WEB_APP_URL
+            }
+        };
+
+        const OFFICIAL_TIMETABLE = {
+            ISNIN: [
+                { id: "isn_1", time: "8.00 - 8.30", subject: "Aktiviti Fizikal", type: "slot", extras: [] },
+                { id: "isn_2", time: "8.30 - 9.00", subject: "Perbualan Awal", type: "slot", extras: [] },
+                { id: "isn_3", time: "9.00 - 9.30", subject: "Baca Bersama", type: "slot", extras: [] },
+                { id: "isn_4", time: "9.30 - 10.00", subject: "REHAT", type: "merge", extras: [] },
+                { id: "isn_5", time: "10.00 - 10.20", subject: "Pend. Islam / Dhuha", type: "slot", extras: [] },
+                { id: "isn_6", time: "10.20 - 10.50", subject: "Matematik Awal", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "isn_7", time: "10.50 - 11.50", subject: "Aktiviti Pembelajaran (Kognitif)", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "isn_8", time: "11.50 - 12.00", subject: "PENUTUP", type: "merge", extras: [] }
+            ],
+            SELASA: [
+                { id: "sel_1", time: "8.00 - 8.30", subject: "Aktiviti Fizikal", type: "slot", extras: [] },
+                { id: "sel_2", time: "8.30 - 9.00", subject: "Perbualan Awal", type: "slot", extras: [] },
+                { id: "sel_3", time: "9.00 - 9.30", subject: "Bahasa Melayu", type: "slot", extras: ["abm", "kbat"] },
+                { id: "sel_4", time: "9.30 - 10.00", subject: "REHAT", type: "merge", extras: [] },
+                { id: "sel_5", time: "10.00 - 10.20", subject: "Pend. Islam / Dhuha", type: "slot", extras: [] },
+                { id: "sel_6", time: "10.20 - 10.50", subject: "Matematik Awal", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "sel_7", time: "10.50 - 11.20", subject: "Aktiviti Pembelajaran", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "sel_8", time: "11.20 - 11.50", subject: "Aktiviti Pembelajaran", type: "slot", extras: ["abm", "kbat"] },
+                { id: "sel_9", time: "11.50 - 12.00", subject: "PENUTUP", type: "merge", extras: [] }
+            ],
+            RABU: [
+                { id: "rab_1", time: "8.00 - 8.30", subject: "Aktiviti Fizikal", type: "slot", extras: [] },
+                { id: "rab_2", time: "8.30 - 9.00", subject: "Perbualan Awal", type: "slot", extras: [] },
+                { id: "rab_3", time: "9.00 - 9.30", subject: "Aktiviti Pembelajaran", type: "slot", extras: ["abm", "kbat"] },
+                { id: "rab_4", time: "9.30 - 10.00", subject: "REHAT", type: "merge", extras: [] },
+                { id: "rab_5", time: "10.00 - 10.20", subject: "Pend. Islam / Dhuha", type: "slot", extras: [] },
+                { id: "rab_6", time: "10.20 - 10.50", subject: "English", type: "slot", extras: ["abm", "kbat"] },
+                { id: "rab_7", time: "10.50 - 11.50", subject: "Aktiviti Pembelajaran (Kreativiti & Estetika)", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "rab_8", time: "11.50 - 12.00", subject: "PENUTUP", type: "merge", extras: [] }
+            ],
+            KHAMIS: [
+                { id: "kha_1", time: "8.00 - 8.30", subject: "Aktiviti Fizikal", type: "slot", extras: [] },
+                { id: "kha_2", time: "8.30 - 9.00", subject: "Perbualan Awal", type: "slot", extras: [] },
+                { id: "kha_3", time: "9.00 - 9.30", subject: "Bahasa Melayu", type: "slot", extras: ["abm", "kbat"] },
+                { id: "kha_4", time: "9.30 - 10.00", subject: "REHAT", type: "merge", extras: [] },
+                { id: "kha_5", time: "10.00 - 10.20", subject: "Pend. Islam / Dhuha", type: "slot", extras: [] },
+                { id: "kha_6", time: "10.20 - 10.50", subject: "Bahasa Melayu", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "kha_7", time: "10.50 - 11.20", subject: "Matematik Awal", type: "slot", extras: ["abm", "kbat"] },
+                { id: "kha_8", time: "11.20 - 11.50", subject: "Aktiviti Pembelajaran", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "kha_9", time: "11.50 - 12.00", subject: "PENUTUP", type: "merge", extras: [] }
+            ],
+            JUMAAT: [
+                { id: "jum_1", time: "8.00 - 8.30", subject: "Aktiviti Fizikal", type: "slot", extras: [] },
+                { id: "jum_2", time: "8.30 - 9.00", subject: "Perbualan Awal", type: "slot", extras: [] },
+                { id: "jum_3", time: "9.00 - 9.30", subject: "English", type: "slot", extras: ["abm", "kbat"] },
+                { id: "jum_4", time: "9.30 - 10.00", subject: "REHAT", type: "merge", extras: [] },
+                { id: "jum_5", time: "10.00 - 10.20", subject: "Pend. Islam / Dhuha", type: "slot", extras: [] },
+                { id: "jum_6", time: "10.20 - 10.50", subject: "Aktiviti Pembelajaran", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "jum_7", time: "10.50 - 11.20", subject: "Aktiviti Pembelajaran", type: "slot", extras: ["abm", "kbat"] },
+                { id: "jum_8", time: "11.20 - 11.50", subject: "Pendidikan Islam", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "jum_9", time: "11.50 - 12.00", subject: "PENUTUP", type: "merge", extras: [] }
+            ]
+        };
+
+        const KG_MELAYU_TIMETABLE = {
+            ISNIN: [
+                { id: "kgm_isn_1", time: "7.15 - 7.45", subject: "Baca Bersama", type: "slot", extras: [] },
+                { id: "kgm_isn_2", time: "7.45 - 8.00", subject: "Perbualan Awal", type: "slot", extras: [] },
+                { id: "kgm_isn_3", time: "8.00 - 8.30", subject: "Aktiviti Fizikal", type: "slot", extras: [] },
+                { id: "kgm_isn_4", time: "8.30 - 9.00", subject: "Dhuha", type: "slot", extras: [] },
+                { id: "kgm_isn_5", time: "9.00 - 9.30", subject: "Bahasa Melayu", type: "slot", extras: ["abm", "kbat"] },
+                { id: "kgm_isn_6", time: "9.30 - 10.00", subject: "REHAT", type: "merge", extras: [] },
+                { id: "kgm_isn_7", time: "10.00 - 10.30", subject: "Aktiviti Pembelajaran (Kognitif)", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "kgm_isn_8", time: "10.30 - 10.45", subject: "PENUTUP", type: "merge", extras: [] }
+            ],
+            SELASA: [
+                { id: "kgm_sel_1", time: "7.15 - 7.45", subject: "Baca Bersama", type: "slot", extras: [] },
+                { id: "kgm_sel_2", time: "7.45 - 8.00", subject: "Perbualan Awal", type: "slot", extras: [] },
+                { id: "kgm_sel_3", time: "8.00 - 8.30", subject: "Aktiviti Fizikal", type: "slot", extras: [] },
+                { id: "kgm_sel_4", time: "8.30 - 9.00", subject: "Dhuha", type: "slot", extras: [] },
+                { id: "kgm_sel_5", time: "9.00 - 9.30", subject: "English", type: "slot", extras: ["abm", "kbat"] },
+                { id: "kgm_sel_6", time: "9.30 - 10.00", subject: "REHAT", type: "merge", extras: [] },
+                { id: "kgm_sel_7", time: "10.00 - 10.30", subject: "Pendidikan Islam", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "kgm_sel_8", time: "10.30 - 10.45", subject: "PENUTUP", type: "merge", extras: [] }
+            ],
+            RABU: [
+                { id: "kgm_rab_1", time: "7.15 - 7.45", subject: "Baca Bersama", type: "slot", extras: [] },
+                { id: "kgm_rab_2", time: "7.45 - 8.00", subject: "Perbualan Awal", type: "slot", extras: [] },
+                { id: "kgm_rab_3", time: "8.00 - 8.30", subject: "Aktiviti Fizikal", type: "slot", extras: [] },
+                { id: "kgm_rab_4", time: "8.30 - 9.00", subject: "Dhuha", type: "slot", extras: [] },
+                { id: "kgm_rab_5", time: "9.00 - 9.30", subject: "Suku Kata", type: "slot", extras: ["abm", "kbat"] },
+                { id: "kgm_rab_6", time: "9.30 - 10.00", subject: "REHAT", type: "merge", extras: [] },
+                { id: "kgm_rab_7", time: "10.00 - 10.30", subject: "Bahasa Arab", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "kgm_rab_8", time: "10.30 - 10.45", subject: "PENUTUP", type: "merge", extras: [] }
+            ],
+            KHAMIS: [
+                { id: "kgm_kha_1", time: "7.15 - 7.45", subject: "Baca Bersama", type: "slot", extras: [] },
+                { id: "kgm_kha_2", time: "7.45 - 8.00", subject: "Perbualan Awal", type: "slot", extras: [] },
+                { id: "kgm_kha_3", time: "8.00 - 8.30", subject: "Aktiviti Fizikal", type: "slot", extras: [] },
+                { id: "kgm_kha_4", time: "8.30 - 9.00", subject: "Dhuha", type: "slot", extras: [] },
+                { id: "kgm_kha_5", time: "9.00 - 9.30", subject: "Jawi", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "kgm_kha_6", time: "9.30 - 10.00", subject: "REHAT", type: "merge", extras: [] },
+                { id: "kgm_kha_7", time: "10.00 - 10.30", subject: "Bahasa Melayu", type: "slot", extras: ["abm", "kbat"] },
+                { id: "kgm_kha_8", time: "10.30 - 10.45", subject: "PENUTUP", type: "merge", extras: [] }
+            ],
+            JUMAAT: [
+                { id: "kgm_jum_1", time: "7.15 - 7.45", subject: "Baca Bersama", type: "slot", extras: [] },
+                { id: "kgm_jum_2", time: "7.45 - 8.00", subject: "Perbualan Awal", type: "slot", extras: [] },
+                { id: "kgm_jum_3", time: "8.00 - 8.30", subject: "Aktiviti Fizikal", type: "slot", extras: [] },
+                { id: "kgm_jum_4", time: "8.30 - 9.00", subject: "Dhuha", type: "slot", extras: [] },
+                { id: "kgm_jum_5", time: "9.00 - 9.30", subject: "Aktiviti Pembelajaran (Kreativiti & Estetika)", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "kgm_jum_6", time: "9.30 - 10.00", subject: "REHAT", type: "merge", extras: [] },
+                { id: "kgm_jum_7", time: "10.00 - 10.30", subject: "Aktiviti Pembelajaran (Bertema)", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "kgm_jum_8", time: "10.30 - 10.45", subject: "PENUTUP", type: "merge", extras: [] }
+            ]
+        };
+
+        function getTimetableForBranch(branchName) {
+            const activeBranch = branchName || (currentUser && currentUser.branch) || selectedLoginBranch || "Kg Melayu";
+            return activeBranch === "Kg Melayu" ? KG_MELAYU_TIMETABLE : OFFICIAL_TIMETABLE;
+        }
+
+        let branchesConfig = JSON.parse(JSON.stringify(DEFAULT_BRANCHES_CONFIG));
+        let selectedLoginBranch = "Kg Melayu";
+        let currentUser = null;
+        let allRecords = [];
+        let activeReviewRecordId = null;
+        let aiUploadedImageBase64 = null;
+        let aiUploadedImageMime = "image/jpeg";
+        let lastAiGeneratedResult = null;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadAppConfig();
+            loadLocalRecords();
+
+            const todayStr = new Date().toISOString().split("T")[0];
+            const rphTarikhEl = document.getElementById("rph-tarikh");
+            const aiTarikhEl = document.getElementById("ai-tarikh");
+            if (rphTarikhEl) rphTarikhEl.value = todayStr;
+            if (aiTarikhEl) aiTarikhEl.value = todayStr;
+
+            const detectedDay = getMalayDayFromDate(todayStr);
+            const rphHariEl = document.getElementById("rph-hari");
+            const aiHariEl = document.getElementById("ai-hari");
+            if (rphHariEl) rphHariEl.value = detectedDay;
+            if (aiHariEl) aiHariEl.value = detectedDay;
+
+            handleLoginBranchChange(selectedLoginBranch);
+            populateAiSlotOptions();
+
+            window.addEventListener("beforeunload", () => {
+                if (currentUser && currentUser.role === "teacher") {
+                    autoSaveDraft();
+                }
+            });
+
+            if (getBranchConfig(selectedLoginBranch).gasWebAppUrl) {
+                syncFromGoogleSheets(false);
+            }
+        });
+
+        function getBranchConfig(branchName) {
+            return branchesConfig[branchName] || DEFAULT_BRANCHES_CONFIG[branchName] || DEFAULT_BRANCHES_CONFIG["Kg Melayu"];
+        }
+
+        function loadAppConfig() {
+            try {
+                const saved = localStorage.getItem("erph_kp2026_branches_config");
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    BRANCH_NAMES.forEach(b => {
+                        if (parsed[b]) {
+                            branchesConfig[b] = {
+                                ...DEFAULT_BRANCHES_CONFIG[b],
+                                ...parsed[b],
+                                gasWebAppUrl: parsed[b].gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL
+                            };
+                        }
+                    });
+                }
+            } catch (e) {
+                console.error("Ralat memuatkan tetapan cawangan:", e);
+            }
+        }
+
+        function saveAppConfigToStorage() {
+            localStorage.setItem("erph_kp2026_branches_config", JSON.stringify(branchesConfig));
+        }
+
+        async function syncBranchConfigToCloud(branchName) {
+            const cfg = getBranchConfig(branchName);
+            const url = (cfg.gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL || "").trim();
+            if (!url) return;
+
+            try {
+                await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "SAVE_CONFIG",
+                        branch: branchName,
+                        config: {
+                            institutionName: cfg.institutionName,
+                            teachers: cfg.teachers || [],
+                            leaderName: cfg.leaderName || ""
+                        }
+                    })
+                });
+            } catch (e) {
+                console.warn("Gagal segerak tetapan cawangan ke Google Sheets:", e);
+            }
+        }
+
+        function handleLoginBranchChange(branchName) {
+            selectedLoginBranch = branchName;
+            const cfg = getBranchConfig(branchName);
+
+            document.getElementById("login-institution-name").textContent = cfg.institutionName;
+            const quickBranchLabel = document.getElementById("quick-add-branch-label");
+            if (quickBranchLabel) quickBranchLabel.textContent = branchName;
+            const quickLeaderLabel = document.getElementById("quick-leader-branch-label");
+            if (quickLeaderLabel) quickLeaderLabel.textContent = branchName;
+
+            const select = document.getElementById("login-teacher-select");
+            select.innerHTML = "";
+            if (!cfg.teachers || cfg.teachers.length === 0) {
+                const emptyOpt = document.createElement("option");
+                emptyOpt.value = "";
+                emptyOpt.textContent = "-- Tiada Nama Cikgu (Klik + Tambah Guru) --";
+                select.appendChild(emptyOpt);
+            } else {
+                cfg.teachers.forEach(teacher => {
+                    const opt = document.createElement("option");
+                    opt.value = teacher;
+                    opt.textContent = teacher;
+                    select.appendChild(opt);
+                });
+            }
+
+            const leaderInput = document.getElementById("login-leader-name");
+            leaderInput.value = cfg.leaderName || "";
+            leaderInput.placeholder = cfg.leaderName ? "" : `Tiada Leader untuk ${branchName} (Klik Tetapkan Leader)`;
+        }
+
+        function toggleQuickAddTeacher() {
+            const box = document.getElementById("quick-add-teacher-box");
+            box.classList.toggle("hidden");
+            if (!box.classList.contains("hidden")) {
+                document.getElementById("quick-teacher-name-input").focus();
+            }
+        }
+
+        async function quickAddTeacherFromLogin() {
+            const input = document.getElementById("quick-teacher-name-input");
+            const rawName = input.value.trim();
+            if (!rawName) {
+                showToast("Sila taip nama cikgu terlebih dahulu.", "error");
+                return;
+            }
+            const cfg = getBranchConfig(selectedLoginBranch);
+            if (!Array.isArray(cfg.teachers)) cfg.teachers = [];
+
+            const exists = cfg.teachers.some(t => t.toLowerCase() === rawName.toLowerCase());
+            if (!exists) {
+                cfg.teachers.push(rawName);
+                saveAppConfigToStorage();
+            }
+
+            const draftKey = `erph_alfaqeh_draft_${selectedLoginBranch}_${rawName}`;
+            if (!localStorage.getItem(draftKey)) {
+                const todayStr = new Date().toISOString().split("T")[0];
+                const dayName = getMalayDayFromDate(todayStr);
+                const branchTimetable = getTimetableForBranch(selectedLoginBranch);
+                const initialSlots = (branchTimetable[dayName] || []).map(s => ({
+                    id: s.id,
+                    time: s.time,
+                    subject: s.subject,
+                    type: s.type,
+                    extras: s.extras,
+                    sp: "",
+                    objektif: "",
+                    aktiviti: "",
+                    abm: "",
+                    nilai: "",
+                    kbat: ""
+                }));
+                localStorage.setItem(draftKey, JSON.stringify({
+                    id: "RPH_" + Date.now(),
+                    cawangan: selectedLoginBranch,
+                    tarikh: todayStr,
+                    hari: dayName,
+                    minggu: "",
+                    namaGuru: rawName,
+                    kelas: "5 Tahun",
+                    tema: "",
+                    kelasTema: "5 Tahun",
+                    kehadiran: "",
+                    status: "Belum Disemak",
+                    ulasanLeader: "",
+                    disahkanOleh: "",
+                    tarikhSah: "",
+                    slots: initialSlots
+                }));
+            }
+
+            handleLoginBranchChange(selectedLoginBranch);
+            document.getElementById("login-teacher-select").value = rawName;
+            input.value = "";
+            document.getElementById("quick-add-teacher-box").classList.add("hidden");
+            showToast(`"${rawName}" disimpan & sedia untuk auto-simpan RPH!`, "success");
+
+            await syncBranchConfigToCloud(selectedLoginBranch);
+        }
+
+        function toggleQuickAddLeader() {
+            const box = document.getElementById("quick-add-leader-box");
+            box.classList.toggle("hidden");
+            if (!box.classList.contains("hidden")) {
+                const cfg = getBranchConfig(selectedLoginBranch);
+                const inp = document.getElementById("quick-leader-name-input");
+                inp.value = cfg.leaderName || "";
+                inp.focus();
+            }
+        }
+
+        async function quickSaveLeaderFromLogin() {
+            const input = document.getElementById("quick-leader-name-input");
+            const leaderName = input.value.trim();
+            if (!leaderName) {
+                showToast("Sila masukkan nama Leader.", "error");
+                return;
+            }
+            const cfg = getBranchConfig(selectedLoginBranch);
+            cfg.leaderName = leaderName;
+            saveAppConfigToStorage();
+
+            handleLoginBranchChange(selectedLoginBranch);
+            document.getElementById("quick-add-leader-box").classList.add("hidden");
+            showToast(`Leader cawangan ${selectedLoginBranch} disimpan ke sistem.`, "success");
+
+            await syncBranchConfigToCloud(selectedLoginBranch);
+        }
+
+        function switchLoginRole(role) {
+            const btnT = document.getElementById("btn-role-teacher");
+            const btnL = document.getElementById("btn-role-leader");
+            const formT = document.getElementById("teacher-login-form");
+            const formL = document.getElementById("leader-login-form");
+
+            if (role === "teacher") {
+                btnT.className = "py-2.5 px-3 rounded-xl text-sm font-bold transition-all bg-white text-indigo-700 shadow-sm flex items-center justify-center gap-2";
+                btnL.className = "py-2.5 px-3 rounded-xl text-sm font-bold transition-all text-slate-500 hover:text-slate-800 flex items-center justify-center gap-2";
+                formT.classList.remove("hidden");
+                formL.classList.add("hidden");
+            } else {
+                btnL.className = "py-2.5 px-3 rounded-xl text-sm font-bold transition-all bg-white text-teal-700 shadow-sm flex items-center justify-center gap-2";
+                btnT.className = "py-2.5 px-3 rounded-xl text-sm font-bold transition-all text-slate-500 hover:text-slate-800 flex items-center justify-center gap-2";
+                formL.classList.remove("hidden");
+                formT.classList.add("hidden");
+            }
+        }
+
+        function handleTeacherLogin(e) {
+            e.preventDefault();
+            const branch = document.getElementById("login-branch-select").value;
+            const teacherName = document.getElementById("login-teacher-select").value;
+            const pwd = document.getElementById("login-teacher-password").value;
+
+            if (!teacherName) {
+                showToast("Sila tambah nama cikgu terlebih dahulu menggunakan butang + Tambah Guru.", "error");
+                return;
+            }
+            if (pwd !== GLOBAL_AUTH.teacherPassword) {
+                showToast("Kata laluan guru tidak sah!", "error");
+                return;
+            }
+
+            currentUser = { role: "teacher", name: teacherName, branch: branch };
+            document.getElementById("login-teacher-password").value = "";
+            enterWorkspace();
+        }
+
+        function handleLeaderLogin(e) {
+            e.preventDefault();
+            const branch = document.getElementById("login-branch-select").value;
+            const cfg = getBranchConfig(branch);
+            const pwd = document.getElementById("login-leader-password").value;
+
+            if (!cfg.leaderName || !cfg.leaderName.trim()) {
+                showToast(`Sila tetapkan nama Leader cawangan ${branch} menggunakan butang Tetapkan Leader.`, "error");
+                return;
+            }
+            if (pwd !== GLOBAL_AUTH.leaderPassword) {
+                showToast("Kata laluan Leader tidak sah!", "error");
+                return;
+            }
+
+            currentUser = { role: "leader", name: cfg.leaderName, branch: branch };
+            document.getElementById("login-leader-password").value = "";
+            enterWorkspace();
+        }
+
+        function clearTransientEditorState() {
+            const todayStr = new Date().toISOString().split("T")[0];
+            const defaultDay = getMalayDayFromDate(todayStr);
+
+            document.getElementById("rph-record-id").value = "";
+            document.getElementById("rph-minggu").value = "";
+            document.getElementById("rph-tarikh").value = todayStr;
+            document.getElementById("rph-hari").value = defaultDay;
+            document.getElementById("rph-tema").value = "";
+            document.getElementById("rph-kehadiran").value = "";
+
+            const banner = document.getElementById("editor-review-banner");
+            if (banner) banner.classList.add("hidden");
+
+            const slotsContainer = document.getElementById("schedule-slots-container");
+            if (slotsContainer) slotsContainer.innerHTML = "";
+
+            const aiTopic = document.getElementById("ai-topic-input");
+            if (aiTopic) aiTopic.value = "";
+            clearWorksheetImage();
+            lastAiGeneratedResult = null;
+            const aiRes = document.getElementById("ai-result-container");
+            if (aiRes) aiRes.innerHTML = "";
+            const aiEmpty = document.getElementById("ai-empty-state");
+            if (aiEmpty) aiEmpty.classList.remove("hidden");
+            const aiAct = document.getElementById("ai-action-buttons");
+            if (aiAct) aiAct.classList.add("hidden");
+        }
+
+        function enterWorkspace() {
+            clearTransientEditorState();
+
+            const branchCfg = getBranchConfig(currentUser.branch);
+            document.getElementById("login-screen").classList.add("hidden");
+            document.getElementById("app-workspace").classList.remove("hidden");
+            document.getElementById("app-workspace").classList.add("flex");
+
+            document.getElementById("header-institution-subtitle").textContent = branchCfg.institutionName;
+            document.getElementById("header-user-name").textContent = `${currentUser.name} (${currentUser.branch})`;
+
+            const roleIcon = document.getElementById("header-role-icon");
+            const roleBadge = document.getElementById("header-role-badge");
+            const teacherNav = document.getElementById("teacher-nav-tabs");
+            const mobileBottomNav = document.getElementById("mobile-bottom-nav");
+            const mobileUserStrip = document.getElementById("mobile-user-strip");
+            const autosaveInd = document.getElementById("autosave-indicator");
+            const mobileUserName = document.getElementById("mobile-user-name");
+            if (mobileUserName) mobileUserName.textContent = `${currentUser.name} (${currentUser.branch})`;
+
+            if (currentUser.role === "teacher") {
+                roleIcon.className = "w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0";
+                roleIcon.innerHTML = '<i class="fa-solid fa-chalkboard-user text-base sm:text-lg"></i>';
+                roleBadge.className = "px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-indigo-100 text-indigo-700 shrink-0";
+                roleBadge.textContent = `GURU • ${currentUser.branch}`;
+
+                teacherNav.classList.remove("hidden");
+                if (mobileBottomNav) mobileBottomNav.classList.remove("hidden");
+                if (mobileUserStrip) mobileUserStrip.classList.remove("hidden");
+                autosaveInd.classList.remove("hidden");
+                document.getElementById("leader-section-panel").classList.add("hidden");
+                document.getElementById("records-teacher-owner").textContent = `${currentUser.name} • ${currentUser.branch}`;
+
+                const schedSub = document.getElementById("editor-schedule-subtitle");
+                if (schedSub) {
+                    schedSub.textContent = currentUser.branch === "Kg Melayu"
+                        ? "Susunan slot waktu rasmi Cawangan Kg Melayu (7.15 - 10.45) • KP2026"
+                        : "Susunan slot waktu mengikut jadual rasmi Prasekolah KP2026 (8.00 - 12.00)";
+                }
+
+                loadTeacherClasses();
+                loadDraftOrInitForm();
+                renderTeacherRecords();
+                switchTeacherTab("editor");
+            } else {
+                roleIcon.className = "w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-sm shrink-0";
+                roleIcon.innerHTML = '<i class="fa-solid fa-user-shield text-base sm:text-lg"></i>';
+                roleBadge.className = "px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-teal-100 text-teal-700 shrink-0";
+                roleBadge.textContent = `LEADER • ${currentUser.branch}`;
+
+                teacherNav.classList.add("hidden");
+                if (mobileBottomNav) mobileBottomNav.classList.add("hidden");
+                if (mobileUserStrip) mobileUserStrip.classList.remove("hidden");
+                const mobAutoText = document.getElementById("mobile-autosave-text");
+                if (mobAutoText) mobAutoText.innerHTML = '<i class="fa-solid fa-shield-halved mr-1"></i>Panel Penyemak';
+                autosaveInd.classList.add("hidden");
+                document.getElementById("teacher-section-editor").classList.add("hidden");
+                document.getElementById("teacher-section-ai").classList.add("hidden");
+                document.getElementById("teacher-section-print").classList.add("hidden");
+                document.getElementById("teacher-section-records").classList.add("hidden");
+                document.getElementById("leader-section-panel").classList.remove("hidden");
+                document.getElementById("leader-branch-subtitle").textContent = `Menyemak & mengesahkan rekod e-RPH bagi Cawangan ${currentUser.branch}`;
+
+                populateLeaderTeacherFilter();
+                renderLeaderRecords();
+            }
+
+            if (branchCfg.gasWebAppUrl) {
+                syncFromGoogleSheets(false);
+            }
+        }
+
+        function logoutUser() {
+            if (currentUser && currentUser.role === "teacher") {
+                autoSaveDraft();
+            }
+            const lastBranch = currentUser ? currentUser.branch : selectedLoginBranch;
+            clearTransientEditorState();
+            currentUser = null;
+            document.getElementById("app-workspace").classList.add("hidden");
+            document.getElementById("app-workspace").classList.remove("flex");
+            document.getElementById("login-screen").classList.remove("hidden");
+            document.getElementById("login-branch-select").value = lastBranch;
+            handleLoginBranchChange(lastBranch);
+        }
+
+        function switchTeacherTab(tabName) {
+            const tabs = ["editor", "ai", "print", "records"];
+            tabs.forEach(t => {
+                const sec = document.getElementById(`teacher-section-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                const mobBtn = document.getElementById(`mob-tab-btn-${t}`);
+                if (t === tabName) {
+                    sec.classList.remove("hidden");
+                    btn.className = "nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap bg-indigo-600 text-white shadow-sm transition";
+                    if (mobBtn) mobBtn.className = "flex flex-col items-center justify-center py-1.5 rounded-xl text-indigo-600 bg-indigo-50/90 font-bold transition";
+                } else {
+                    sec.classList.add("hidden");
+                    btn.className = "nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100 transition";
+                    if (mobBtn) mobBtn.className = "flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold transition";
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+
+            if (tabName === "print") {
+                renderPrintDocument(collectFormAsRecord());
+            } else if (tabName === "records") {
+                renderTeacherRecords();
+            } else if (tabName === "ai") {
+                populateAiSlotOptions();
+            }
+        }
+
+        function getTeacherClassStorageKey() {
+            return `erph_classes_${currentUser.branch}_${currentUser.name}`;
+        }
+
+        function getTeacherClasses() {
+            const raw = localStorage.getItem(getTeacherClassStorageKey());
+            if (raw) {
+                try {
+                    const arr = JSON.parse(raw);
+                    if (Array.isArray(arr) && arr.length > 0) return arr;
+                } catch (e) {}
+            }
+            return ["4 Tahun", "5 Tahun", "6 Tahun"];
+        }
+
+        function loadTeacherClasses(selectedVal = null) {
+            const classes = getTeacherClasses();
+            const select = document.getElementById("rph-kelas");
+            const prevVal = selectedVal || select.value;
+            select.innerHTML = "";
+            classes.forEach(cls => {
+                const opt = document.createElement("option");
+                opt.value = cls;
+                opt.textContent = cls;
+                select.appendChild(opt);
+            });
+            if (prevVal && classes.includes(prevVal)) {
+                select.value = prevVal;
+            }
+        }
+
+        function openClassManagerModal() {
+            renderTeacherClassList();
+            document.getElementById("class-manager-modal").classList.remove("hidden");
+        }
+
+        function closeClassManagerModal() {
+            document.getElementById("class-manager-modal").classList.add("hidden");
+            loadTeacherClasses();
+        }
+
+        function renderTeacherClassList() {
+            const classes = getTeacherClasses();
+            const container = document.getElementById("teacher-class-list");
+            container.innerHTML = "";
+            classes.forEach((cls, idx) => {
+                const row = document.createElement("div");
+                row.className = "flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200";
+                row.innerHTML = `
+                    <span class="text-sm font-bold text-slate-800">${escapeHtml(cls)}</span>
+                    ${classes.length > 1 ? `
+                        <button type="button" onclick="removeTeacherClass(${idx})" class="text-rose-500 hover:text-rose-700 text-xs font-bold px-2 py-1">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    ` : '<span class="text-[11px] text-slate-400">Lalai</span>'}
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function addTeacherClass() {
+            const input = document.getElementById("new-class-name");
+            const val = input.value.trim();
+            if (!val) return;
+            const classes = getTeacherClasses();
+            if (!classes.includes(val)) {
+                classes.push(val);
+                localStorage.setItem(getTeacherClassStorageKey(), JSON.stringify(classes));
+                input.value = "";
+                renderTeacherClassList();
+                loadTeacherClasses(val);
+                autoSaveDraft();
+                showToast(`Kelas "${val}" berjaya ditambah.`, "success");
+            }
+        }
+
+        function removeTeacherClass(idx) {
+            const classes = getTeacherClasses();
+            classes.splice(idx, 1);
+            localStorage.setItem(getTeacherClassStorageKey(), JSON.stringify(classes));
+            renderTeacherClassList();
+            loadTeacherClasses();
+            autoSaveDraft();
+        }
+
+        function getMalayDayFromDate(dateStr) {
+            if (!dateStr) return "ISNIN";
+            const d = new Date(dateStr + "T00:00:00");
+            const dayIdx = d.getDay();
+            const map = { 1: "ISNIN", 2: "SELASA", 3: "RABU", 4: "KHAMIS", 5: "JUMAAT" };
+            return map[dayIdx] || "ISNIN";
+        }
+
+        function handleDateChange(dateStr) {
+            const day = getMalayDayFromDate(dateStr);
+            document.getElementById("rph-hari").value = day;
+            renderScheduleSlots(day, null);
+            autoSaveDraft();
+        }
+
+        function handleDayChange(day) {
+            renderScheduleSlots(day, null);
+            autoSaveDraft();
+        }
+
+        function renderScheduleSlots(day, existingSlotsData = null) {
+            const container = document.getElementById("schedule-slots-container");
+            const activeBranch = (currentUser && currentUser.branch) || selectedLoginBranch;
+            const branchTimetable = getTimetableForBranch(activeBranch);
+            const template = branchTimetable[day] || branchTimetable.ISNIN;
+            container.innerHTML = "";
+
+            template.forEach((slot, index) => {
+                const saved = Array.isArray(existingSlotsData)
+                    ? existingSlotsData.find(s => s.id === slot.id || s.time === slot.time)
+                    : null;
+
+                const currentSubject = (saved && saved.subject) ? saved.subject : slot.subject;
+
+                if (slot.type === "merge") {
+                    const card = document.createElement("div");
+                    card.className = "slot-card bg-slate-100/90 border border-slate-300 rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2";
+                    card.dataset.slotId = slot.id;
+                    card.dataset.slotTime = slot.time;
+                    card.dataset.slotType = "merge";
+                    card.innerHTML = `
+                        <div class="flex items-center gap-3 flex-1 min-w-0">
+                            <span class="px-3 py-1 rounded-lg bg-slate-700 text-white text-xs font-bold shrink-0">${slot.time}</span>
+                            <input type="text" class="slot-subject-input w-full max-w-xs px-2.5 py-1 rounded-lg border border-transparent hover:border-slate-300 focus:border-indigo-500 focus:bg-white bg-transparent text-sm font-extrabold tracking-wide text-slate-800 uppercase outline-none transition" value="${escapeHtml(currentSubject)}" oninput="autoSaveDraft()" title="Klik untuk tukar nama subjek/slot">
+                        </div>
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider shrink-0">Baris Gabungan Tengah</span>
+                    `;
+                    container.appendChild(card);
+                    return;
+                }
+
+                const hasNilai = slot.extras.includes("nilai");
+                const hasAbm = slot.extras.includes("abm");
+                const hasKbat = slot.extras.includes("kbat");
+
+                const card = document.createElement("div");
+                card.className = "slot-card bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden";
+                card.dataset.slotId = slot.id;
+                card.dataset.slotTime = slot.time;
+                card.dataset.slotType = "slot";
+                card.dataset.extras = slot.extras.join(",");
+
+                card.innerHTML = `
+                    <div class="bg-gradient-to-r from-slate-50 to-indigo-50/40 px-3 sm:px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 sm:gap-2.5 flex-1 min-w-[200px]">
+                            <span class="px-2.5 sm:px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold shadow-sm shrink-0">${slot.time}</span>
+                            <div class="relative flex-1 max-w-md flex items-center">
+                                <input type="text" class="slot-subject-input w-full pl-2.5 pr-7 py-1 rounded-lg border border-slate-200 hover:border-indigo-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 bg-white/90 text-sm sm:text-base font-extrabold text-slate-900 outline-none transition" value="${escapeHtml(currentSubject)}" oninput="autoSaveDraft()" title="Klik untuk tukar nama subjek/tunjang">
+                                <i class="fa-solid fa-pen text-[10px] text-slate-400 absolute right-2.5 pointer-events-none"></i>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${hasNilai ? '<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-bold">Nilai Kerohanian</span>' : ''}
+                            ${hasAbm ? '<span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[10px] font-bold">ABM</span>' : ''}
+                            ${hasKbat ? '<span class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 text-[10px] font-bold">KBAT</span>' : ''}
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 sm:p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Standard Pembelajaran (KP2026)</label>
+                            <textarea rows="4" oninput="autoSaveDraft()" placeholder="Kod & penyataan Standard Pembelajaran..." class="slot-sp w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none">${escapeHtml(saved?.sp || "")}</textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Objektif Pembelajaran</label>
+                            <textarea rows="4" oninput="autoSaveDraft()" placeholder="Pada akhir PdP murid akan dapat..." class="slot-objektif w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none">${escapeHtml(saved?.objektif || "")}</textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Aktiviti (Bermain Sambil Belajar)</label>
+                            <textarea rows="4" oninput="autoSaveDraft()" placeholder="Langkah aktiviti & pentaksiran berterusan..." class="slot-aktiviti w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none">${escapeHtml(saved?.aktiviti || "")}</textarea>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">${hasAbm ? 'Alat Bantu Mengajar (ABM) & Catatan' : 'ABM / Catatan / Refleksi'}</label>
+                                <textarea rows="${(hasNilai || hasKbat) ? '2' : '4'}" oninput="autoSaveDraft()" placeholder="BBM/ABM & impak/refleksi..." class="slot-abm w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none">${escapeHtml(saved?.abm || "")}</textarea>
+                            </div>
+
+                            ${hasNilai ? `
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-amber-700 mb-1">Nilai Kerohanian & Sivik</label>
+                                <input type="text" oninput="autoSaveDraft()" value="${escapeHtml(saved?.nilai || "")}" placeholder="Cth: Syukur, Kasih Sayang, Jujur..." class="slot-nilai w-full px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50/40 text-xs sm:text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+                            </div>` : ''}
+
+                            ${hasKbat ? `
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-purple-700 mb-1">Elemen KBAT</label>
+                                <input type="text" oninput="autoSaveDraft()" value="${escapeHtml(saved?.kbat || "")}" placeholder="Cth: Mengaplikasi, Menganalisis..." class="slot-kbat w-full px-3 py-1.5 rounded-xl border border-purple-300 bg-purple-50/40 text-xs sm:text-sm focus:ring-2 focus:ring-purple-500 outline-none">
+                            </div>` : ''}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function getTeacherDraftKey() {
+            return `erph_alfaqeh_draft_${currentUser.branch}_${currentUser.name}`;
+        }
+
+        function collectFormAsRecord() {
+            const recordId = document.getElementById("rph-record-id").value || ("RPH_" + Date.now());
+            const minggu = document.getElementById("rph-minggu").value.trim();
+            const tarikh = document.getElementById("rph-tarikh").value;
+            const hari = document.getElementById("rph-hari").value;
+            const kelas = document.getElementById("rph-kelas").value;
+            const tema = document.getElementById("rph-tema").value.trim();
+            const kehadiran = document.getElementById("rph-kehadiran").value.trim();
+
+            const slotCards = document.querySelectorAll("#schedule-slots-container .slot-card");
+            const slots = [];
+            slotCards.forEach(card => {
+                const type = card.dataset.slotType;
+                const subjectInput = card.querySelector(".slot-subject-input");
+                const subjectVal = subjectInput ? subjectInput.value.trim() : "";
+
+                if (type === "merge") {
+                    slots.push({
+                        id: card.dataset.slotId,
+                        time: card.dataset.slotTime,
+                        subject: subjectVal || "REHAT",
+                        type: "merge"
+                    });
+                } else {
+                    slots.push({
+                        id: card.dataset.slotId,
+                        time: card.dataset.slotTime,
+                        subject: subjectVal,
+                        type: "slot",
+                        extras: card.dataset.extras ? card.dataset.extras.split(",").filter(Boolean) : [],
+                        sp: card.querySelector(".slot-sp")?.value || "",
+                        objektif: card.querySelector(".slot-objektif")?.value || "",
+                        aktiviti: card.querySelector(".slot-aktiviti")?.value || "",
+                        abm: card.querySelector(".slot-abm")?.value || "",
+                        nilai: card.querySelector(".slot-nilai")?.value || "",
+                        kbat: card.querySelector(".slot-kbat")?.value || ""
+                    });
+                }
+            });
+
+            const existing = allRecords.find(r => r.id === recordId && r.cawangan === currentUser.branch);
+
+            return {
+                id: recordId,
+                cawangan: currentUser.branch,
+                tarikh: tarikh,
+                hari: hari,
+                minggu: minggu,
+                namaGuru: currentUser.name,
+                kelas: kelas,
+                tema: tema,
+                kelasTema: tema ? `${kelas} / ${tema}` : kelas,
+                kehadiran: kehadiran,
+                status: existing ? existing.status : "Belum Disemak",
+                ulasanLeader: existing ? existing.ulasanLeader : "",
+                disahkanOleh: existing ? existing.disahkanOleh : "",
+                tarikhSah: existing ? existing.tarikhSah : "",
+                slots: slots,
+                slotsJson: JSON.stringify(slots),
+                updatedAt: new Date().toISOString()
+            };
+        }
+
+        function autoSaveDraft() {
+            if (!currentUser || currentUser.role !== "teacher") return;
+            const draft = collectFormAsRecord();
+            draft.lastAutoSavedAt = new Date().toISOString();
+            try {
+                localStorage.setItem(getTeacherDraftKey(), JSON.stringify(draft));
+                const timeNow = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+                const textEl = document.getElementById("autosave-text");
+                if (textEl) textEl.textContent = `Auto-simpan (${timeNow})`;
+                const mobTextEl = document.getElementById("mobile-autosave-text");
+                if (mobTextEl) mobTextEl.innerHTML = `<i class="fa-solid fa-cloud-check shrink-0"></i><span>Auto-simpan (${timeNow})</span>`;
+            } catch (e) {
+                console.error("Ralat auto-simpan draf:", e);
+            }
+        }
+
+        function loadDraftOrInitForm() {
+            const raw = localStorage.getItem(getTeacherDraftKey());
+            if (raw) {
+                try {
+                    const draft = JSON.parse(raw);
+                    if (
+                        draft &&
+                        draft.hari &&
+                        draft.cawangan === currentUser.branch &&
+                        draft.namaGuru === currentUser.name
+                    ) {
+                        populateEditorWithRecord(draft, false);
+                        const savedTime = draft.lastAutoSavedAt
+                            ? new Date(draft.lastAutoSavedAt).toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit" })
+                            : "";
+                        const statusMsg = savedTime ? `Draf Dipulihkan (${savedTime})` : "Draf Auto-Simpan Aktif";
+                        const textEl = document.getElementById("autosave-text");
+                        if (textEl) textEl.textContent = statusMsg;
+                        const mobTextEl = document.getElementById("mobile-autosave-text");
+                        if (mobTextEl) mobTextEl.innerHTML = `<i class="fa-solid fa-cloud-check shrink-0"></i><span>${statusMsg}</span>`;
+                        return;
+                    }
+                } catch (e) {}
+            }
+            const todayStr = new Date().toISOString().split("T")[0];
+            const day = getMalayDayFromDate(todayStr);
+            document.getElementById("rph-record-id").value = "";
+            document.getElementById("rph-minggu").value = "";
+            document.getElementById("rph-tarikh").value = todayStr;
+            document.getElementById("rph-hari").value = day;
+            document.getElementById("rph-tema").value = "";
+            document.getElementById("rph-kehadiran").value = "";
+            renderScheduleSlots(day, null);
+            autoSaveDraft();
+        }
+
+        function populateEditorWithRecord(rec, showNotification = true) {
+            document.getElementById("rph-record-id").value = rec.id || "";
+            document.getElementById("rph-minggu").value = rec.minggu || "";
+            document.getElementById("rph-tarikh").value = rec.tarikh || new Date().toISOString().split("T")[0];
+            document.getElementById("rph-hari").value = rec.hari || "ISNIN";
+
+            const kelasVal = rec.kelas || (rec.kelasTema ? rec.kelasTema.split("/")[0].trim() : "");
+            loadTeacherClasses(kelasVal);
+            document.getElementById("rph-tema").value = rec.tema || (rec.kelasTema && rec.kelasTema.includes("/") ? rec.kelasTema.split("/").slice(1).join("/").trim() : "");
+            document.getElementById("rph-kehadiran").value = rec.kehadiran || "";
+
+            let slotsData = rec.slots;
+            if (!slotsData && rec.slotsJson) {
+                try { slotsData = JSON.parse(rec.slotsJson); } catch (e) {}
+            }
+            renderScheduleSlots(rec.hari || "ISNIN", slotsData);
+
+            const banner = document.getElementById("editor-review-banner");
+            if (rec.ulasanLeader || rec.status === "Perlu Baiki" || rec.status === "Telah Disahkan") {
+                banner.classList.remove("hidden");
+                if (rec.status === "Perlu Baiki") {
+                    banner.className = "rounded-2xl p-4 border border-rose-300 bg-rose-50 text-rose-900 flex items-start gap-3";
+                    document.getElementById("editor-review-icon").className = "fa-solid fa-triangle-exclamation text-rose-600 text-lg mt-0.5";
+                    document.getElementById("editor-review-title").textContent = "Status: Perlu Penambahbaikan oleh Guru";
+                } else {
+                    banner.className = "rounded-2xl p-4 border border-emerald-300 bg-emerald-50 text-emerald-900 flex items-start gap-3";
+                    document.getElementById("editor-review-icon").className = "fa-solid fa-circle-check text-emerald-600 text-lg mt-0.5";
+                    document.getElementById("editor-review-title").textContent = `Status: ${rec.status} (${rec.disahkanOleh || "Leader"})`;
+                }
+                document.getElementById("editor-review-comment").textContent = rec.ulasanLeader || "Tiada ulasan bertulis.";
+            } else {
+                banner.classList.add("hidden");
+            }
+
+            if (showNotification) {
+                showToast("Rekod dimuatkan ke dalam Editor RPH.", "info");
+            }
+        }
+
+        function resetNewRphForm() {
+            document.getElementById("rph-record-id").value = "";
+            document.getElementById("rph-minggu").value = "";
+            document.getElementById("rph-tema").value = "";
+            document.getElementById("rph-kehadiran").value = "";
+            document.getElementById("editor-review-banner").classList.add("hidden");
+            const day = document.getElementById("rph-hari").value;
+            renderScheduleSlots(day, null);
+            autoSaveDraft();
+            showToast("Borang RPH baharu sedia diisi.", "info");
+        }
+
+        function populateAiSlotOptions() {
+            const day = document.getElementById("ai-hari").value;
+            const select = document.getElementById("ai-slot-target");
+            const activeBranch = (currentUser && currentUser.branch) || selectedLoginBranch;
+            const branchTimetable = getTimetableForBranch(activeBranch);
+            const slots = (branchTimetable[day] || []).filter(s => s.type === "slot");
+            select.innerHTML = `<option value="ALL">Semua Slot Hari ${day} (Janaan Penuh Sehari)</option>`;
+            slots.forEach(s => {
+                const liveCard = document.querySelector(`#schedule-slots-container .slot-card[data-slot-id="${s.id}"]`);
+                const liveSubj = liveCard?.querySelector(".slot-subject-input")?.value?.trim() || s.subject;
+                const opt = document.createElement("option");
+                opt.value = s.id;
+                opt.textContent = `${s.time} — ${liveSubj}`;
+                select.appendChild(opt);
+            });
+        }
+
+        function syncAiDateToDay(dateStr) {
+            const day = getMalayDayFromDate(dateStr);
+            document.getElementById("ai-hari").value = day;
+            populateAiSlotOptions();
+        }
+
+        function handleWorksheetImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            aiUploadedImageMime = file.type || "image/jpeg";
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                aiUploadedImageBase64 = dataUrl.split(",")[1];
+                document.getElementById("ai-image-preview").src = dataUrl;
+                document.getElementById("ai-image-preview-box").classList.remove("hidden");
+                showToast("Gambar lembaran kerja berjaya dimuat naik.", "success");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearWorksheetImage() {
+            aiUploadedImageBase64 = null;
+            const inp = document.getElementById("ai-worksheet-input");
+            if (inp) inp.value = "";
+            const box = document.getElementById("ai-image-preview-box");
+            if (box) box.classList.add("hidden");
+        }
+
+        async function generateAiRph() {
+            const tarikh = document.getElementById("ai-tarikh").value;
+            const hari = document.getElementById("ai-hari").value;
+            const targetSlotId = document.getElementById("ai-slot-target").value;
+            const topic = document.getElementById("ai-topic-input").value.trim();
+
+            if (!topic && !aiUploadedImageBase64) {
+                showToast("Sila taip topik pengajaran atau muat naik gambar lembaran kerja.", "error");
+                return;
+            }
+
+            const activeBranch = (currentUser && currentUser.branch) || selectedLoginBranch;
+            const branchTimetable = getTimetableForBranch(activeBranch);
+            const allDaySlots = (branchTimetable[hari] || []).filter(s => s.type === "slot").map(s => {
+                const liveCard = document.querySelector(`#schedule-slots-container .slot-card[data-slot-id="${s.id}"]`);
+                const liveSubj = liveCard?.querySelector(".slot-subject-input")?.value?.trim();
+                return liveSubj ? { ...s, subject: liveSubj } : s;
+            });
+            const targetSlots = targetSlotId === "ALL"
+                ? allDaySlots
+                : allDaySlots.filter(s => s.id === targetSlotId);
+
+            document.getElementById("ai-empty-state").classList.add("hidden");
+            document.getElementById("ai-result-container").classList.add("hidden");
+            document.getElementById("ai-action-buttons").classList.add("hidden");
+            document.getElementById("ai-status-badge").classList.add("hidden");
+            document.getElementById("ai-loading-state").classList.remove("hidden");
+            document.getElementById("btn-generate-ai").disabled = true;
+
+            const systemPrompt = `Anda ialah Pakar Kurikulum Prasekolah 2026 (KP2026) Kementerian Pendidikan Malaysia (KPM).
+Tugas anda ialah menjana Rancangan Pengajaran Harian (e-RPH) Prasekolah dalam Bahasa Melayu (kecuali slot English dalam Bahasa Inggeris, dan slot Bahasa Arab/Jawi bersesuaian) yang berpandukan 6 Bidang Pembelajaran KP2026:
+1. Sosioemosi
+2. Fizikal & Kesejahteraan Diri
+3. Kerohanian, Nilai & Kewarganegaraan
+4. Bahasa & Literasi
+5. Kognitif
+6. Kreativiti & Estetika
+
+Setiap RPH mesti menerapkan pendekatan Bermain Sambil Belajar, aktiviti berpusatkan murid, dan pentaksiran berterusan.
+Pulangkan output dalam format JSON sah mengikut skema yang ditetapkan.`;
+
+            const slotDescriptions = targetSlots.map(s =>
+                `- slotId: "${s.id}", masa: "${s.time}", tunjang: "${s.subject}", perluNilaiKerohanian: ${s.extras.includes("nilai")}, perluKBAT: ${s.extras.includes("kbat")}`
+            ).join("\n");
+
+            const userPrompt = `Sila jana e-RPH KP2026 untuk:
+Cawangan: ${activeBranch}
+Tarikh: ${tarikh} (${hari})
+Topik / Fokus Guru: ${topic || "Rujuk gambar lembaran kerja yang dilampirkan"}
+${aiUploadedImageBase64 ? "Nota: Sila analisis kandungan dalam gambar lembaran kerja yang dilampirkan dan sesuaikan Standard Pembelajaran, Objektif, Aktiviti serta ABM dengan lembaran kerja tersebut." : ""}
+
+Senarai Slot yang perlu dijana:
+${slotDescriptions}`;
+
+            const parts = [{ text: userPrompt }];
+            if (aiUploadedImageBase64) {
+                parts.push({
+                    inlineData: {
+                        mimeType: aiUploadedImageMime,
+                        data: aiUploadedImageBase64
+                    }
+                });
+            }
+
+            const payload = {
+                contents: [{ role: "user", parts: parts }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            cadanganTema: { type: "STRING" },
+                            slots: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        slotId: { type: "STRING" },
+                                        time: { type: "STRING" },
+                                        subject: { type: "STRING" },
+                                        sp: { type: "STRING" },
+                                        objektif: { type: "STRING" },
+                                        aktiviti: { type: "STRING" },
+                                        abm: { type: "STRING" },
+                                        nilai: { type: "STRING" },
+                                        kbat: { type: "STRING" }
+                                    },
+                                    required: ["slotId", "time", "subject", "sp", "objektif", "aktiviti", "abm"]
+                                }
+                            }
+                        },
+                        required: ["cadanganTema", "slots"]
+                    }
+                }
+            };
+
+            try {
+                const response = await fetchWithBackoff(
+                    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=",
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    }
+                );
+                const data = await response.json();
+                const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!rawText) throw new Error("Tiada respons daripada model AI.");
+
+                const parsed = JSON.parse(rawText);
+                lastAiGeneratedResult = {
+                    tarikh: tarikh,
+                    hari: hari,
+                    cadanganTema: parsed.cadanganTema || topic,
+                    slots: parsed.slots || []
+                };
+
+                renderAiPreviewResult(lastAiGeneratedResult);
+                showToast("e-RPH KP2026 berjaya dijana oleh AI!", "success");
+            } catch (err) {
+                console.error("Ralat AI:", err);
+                document.getElementById("ai-empty-state").classList.remove("hidden");
+                showToast("Gagal menjana RPH AI. Sila cuba sebentar lagi.", "error");
+            } finally {
+                document.getElementById("ai-loading-state").classList.add("hidden");
+                document.getElementById("btn-generate-ai").disabled = false;
+            }
+        }
+
+        async function fetchWithBackoff(url, options, retries = 3, delay = 1000) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const res = await fetch(url, options);
+                    if (res.ok) return res;
+                    if (res.status !== 429 && res.status < 500) return res;
+                } catch (e) {
+                    if (i === retries - 1) throw e;
+                }
+                await new Promise(r => setTimeout(r, delay * Math.pow(2, i)));
+            }
+            return fetch(url, options);
+        }
+
+        function renderAiPreviewResult(result) {
+            const container = document.getElementById("ai-result-container");
+            container.innerHTML = `
+                <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs">
+                    <span class="font-bold text-indigo-900">Cadangan Tema:</span> ${escapeHtml(result.cadanganTema)} •
+                    <span class="font-bold text-indigo-900">Hari:</span> ${result.hari} (${result.tarikh})
+                </div>
+            `;
+
+            result.slots.forEach(s => {
+                const div = document.createElement("div");
+                div.className = "p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2 text-xs";
+                div.innerHTML = `
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                        <span class="font-extrabold text-indigo-700">${escapeHtml(s.time)} — ${escapeHtml(s.subject)}</span>
+                    </div>
+                    <p><b class="text-slate-700">Standard Pembelajaran:</b> ${escapeHtml(s.sp)}</p>
+                    <p><b class="text-slate-700">Objektif:</b> ${escapeHtml(s.objektif)}</p>
+                    <p class="whitespace-pre-line"><b class="text-slate-700">Aktiviti:</b> ${escapeHtml(s.aktiviti)}</p>
+                    <p><b class="text-slate-700">ABM / Pentaksiran:</b> ${escapeHtml(s.abm)}</p>
+                    ${s.nilai ? `<p class="text-amber-800"><b>Nilai Kerohanian:</b> ${escapeHtml(s.nilai)}</p>` : ''}
+                    ${s.kbat ? `<p class="text-purple-800"><b>KBAT:</b> ${escapeHtml(s.kbat)}</p>` : ''}
+                `;
+                container.appendChild(div);
+            });
+
+            container.classList.remove("hidden");
+            document.getElementById("ai-action-buttons").classList.remove("hidden");
+            document.getElementById("ai-status-badge").classList.remove("hidden");
+        }
+
+        function applyAiResultToEditor(andPrint = false) {
+            if (!lastAiGeneratedResult) return;
+
+            document.getElementById("rph-tarikh").value = lastAiGeneratedResult.tarikh;
+            document.getElementById("rph-hari").value = lastAiGeneratedResult.hari;
+            if (!document.getElementById("rph-tema").value.trim() && lastAiGeneratedResult.cadanganTema) {
+                document.getElementById("rph-tema").value = lastAiGeneratedResult.cadanganTema;
+            }
+
+            const existingCurrent = collectFormAsRecord().slots;
+            const activeBranch = (currentUser && currentUser.branch) || selectedLoginBranch;
+            const branchTimetable = getTimetableForBranch(activeBranch);
+            const dayTemplate = branchTimetable[lastAiGeneratedResult.hari] || [];
+
+            const mergedSlots = dayTemplate.map(tpl => {
+                const aiMatch = lastAiGeneratedResult.slots.find(x => x.slotId === tpl.id || x.time === tpl.time);
+                const prevMatch = existingCurrent.find(x => x.id === tpl.id || x.time === tpl.time);
+                if (aiMatch) {
+                    return {
+                        id: tpl.id,
+                        time: tpl.time,
+                        subject: (prevMatch && prevMatch.subject) ? prevMatch.subject : tpl.subject,
+                        type: tpl.type,
+                        extras: tpl.extras,
+                        sp: aiMatch.sp || "",
+                        objektif: aiMatch.objektif || "",
+                        aktiviti: aiMatch.aktiviti || "",
+                        abm: aiMatch.abm || "",
+                        nilai: aiMatch.nilai || "",
+                        kbat: aiMatch.kbat || ""
+                    };
+                }
+                return prevMatch || { id: tpl.id, time: tpl.time, subject: tpl.subject, type: tpl.type, extras: tpl.extras };
+            });
+
+            renderScheduleSlots(lastAiGeneratedResult.hari, mergedSlots);
+            autoSaveDraft();
+
+            if (andPrint) {
+                switchTeacherTab("print");
+                showToast("Data AI dipindahkan. Sedia untuk dicetak!", "success");
+                setTimeout(() => window.print(), 400);
+            } else {
+                switchTeacherTab("editor");
+                showToast("Semua data janaan AI berjaya dipindahkan ke Editor RPH!", "success");
+            }
+        }
+
+        function previewAndPrintCurrent() {
+            autoSaveDraft();
+            switchTeacherTab("print");
+        }
+
+        function renderPrintDocument(rec) {
+            const branchName = rec.cawangan || (currentUser && currentUser.branch) || selectedLoginBranch;
+            const branchCfg = getBranchConfig(branchName);
+            document.getElementById("print-institution-title").textContent = (branchCfg.institutionName || "TADIKA ALFAQEH KIDZ").toUpperCase();
+            document.getElementById("print-minggu").textContent = rec.minggu || "-";
+            document.getElementById("print-tarikh").textContent = formatDateMalay(rec.tarikh);
+            document.getElementById("print-hari").textContent = rec.hari || "-";
+            document.getElementById("print-kehadiran").textContent = rec.kehadiran || "-";
+            document.getElementById("print-guru").textContent = rec.namaGuru || "-";
+            document.getElementById("print-kelas-tema").textContent = rec.kelasTema || "-";
+
+            const tbody = document.getElementById("print-table-body");
+            tbody.innerHTML = "";
+
+            let slots = rec.slots || [];
+            if (slots.length === 0 && rec.slotsJson) {
+                try { slots = JSON.parse(rec.slotsJson); } catch (e) {}
+            }
+
+            slots.forEach(s => {
+                const tr = document.createElement("tr");
+                if (s.type === "merge") {
+                    tr.innerHTML = `
+                        <td class="p-2 font-bold text-center bg-slate-50">${escapeHtml(s.time)}</td>
+                        <td colspan="4" class="print-merge-row p-2 font-extrabold text-center tracking-widest uppercase bg-slate-50">${escapeHtml(s.subject)}</td>
+                    `;
+                } else {
+                    let extraNotes = [];
+                    if (s.abm) extraNotes.push(`<b>ABM/Catatan:</b> ${escapeHtml(s.abm)}`);
+                    if (s.nilai) extraNotes.push(`<b>Nilai Kerohanian:</b> ${escapeHtml(s.nilai)}`);
+                    if (s.kbat) extraNotes.push(`<b>KBAT:</b> ${escapeHtml(s.kbat)}`);
+
+                    tr.innerHTML = `
+                        <td class="p-2 align-top">
+                            <div class="font-bold">${escapeHtml(s.time)}</div>
+                            <div class="font-extrabold mt-0.5">${escapeHtml(s.subject)}</div>
+                        </td>
+                        <td class="p-2 align-top whitespace-pre-line">${escapeHtml(s.sp || "")}</td>
+                        <td class="p-2 align-top whitespace-pre-line">${escapeHtml(s.objektif || "")}</td>
+                        <td class="p-2 align-top whitespace-pre-line">${escapeHtml(s.aktiviti || "")}</td>
+                        <td class="p-2 align-top whitespace-pre-line">${extraNotes.join("\n")}</td>
+                    `;
+                }
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById("print-leader-ulasan").textContent = rec.ulasanLeader || "";
+            if (rec.status === "Telah Disahkan" && rec.disahkanOleh) {
+                document.getElementById("print-leader-name").textContent = rec.disahkanOleh;
+                document.getElementById("print-leader-status").textContent = "TELAH DISAHKAN";
+                document.getElementById("print-leader-date").textContent = rec.tarikhSah || "";
+            } else {
+                document.getElementById("print-leader-name").textContent = "";
+                document.getElementById("print-leader-status").textContent = rec.status || "Belum Disemak";
+                document.getElementById("print-leader-date").textContent = "";
+            }
+        }
+
+        function loadLocalRecords() {
+            try {
+                const raw = localStorage.getItem("erph_kp2026_records");
+                if (raw) allRecords = JSON.parse(raw);
+            } catch (e) {
+                allRecords = [];
+            }
+        }
+
+        function saveLocalRecords() {
+            localStorage.setItem("erph_kp2026_records", JSON.stringify(allRecords));
+        }
+
+        async function saveRphRecord() {
+            const record = collectFormAsRecord();
+            if (!record.tarikh) {
+                showToast("Sila pilih tarikh RPH.", "error");
+                return;
+            }
+
+            document.getElementById("rph-record-id").value = record.id;
+            const existingIdx = allRecords.findIndex(r => r.id === record.id && r.cawangan === currentUser.branch);
+            const isUpdate = existingIdx !== -1;
+
+            if (isUpdate) {
+                allRecords[existingIdx] = record;
+            } else {
+                allRecords.unshift(record);
+            }
+
+            saveLocalRecords();
+            autoSaveDraft();
+            renderTeacherRecords();
+
+            const activeUrl = getBranchConfig(currentUser.branch).gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL;
+            if (activeUrl) {
+                try {
+                    showToast("Menyimpan ke Google Sheets...", "info");
+                    await fetch(activeUrl, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({
+                            action: isUpdate ? "UPDATE" : "CREATE",
+                            record: record
+                        })
+                    });
+                    showToast("Berjaya disimpan & disegerakkan ke Google Sheets!", "success");
+                } catch (e) {
+                    showToast("Disimpan secara tempatan (Gagal sambung Google Sheets).", "info");
+                }
+            } else {
+                showToast("Rekod RPH berjaya disimpan!", "success");
+            }
+        }
+
+        async function syncFromGoogleSheets(notify = true) {
+            const activeBranch = (currentUser && currentUser.branch) || selectedLoginBranch;
+            const url = getBranchConfig(activeBranch).gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL;
+            if (!url) {
+                if (notify) showToast("Sila masukkan Web App URL Google Sheets dalam Tetapan dahulu.", "info");
+                return;
+            }
+
+            const icon = document.getElementById("sync-icon");
+            if (icon) icon.classList.add("fa-spin");
+
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                if (data && data.branchConfigs && typeof data.branchConfigs === "object") {
+                    BRANCH_NAMES.forEach(b => {
+                        if (data.branchConfigs[b]) {
+                            const cloudCfg = data.branchConfigs[b];
+                            const localTeachers = branchesConfig[b].teachers || [];
+                            const mergedTeachers = Array.from(new Set([...localTeachers, ...(cloudCfg.teachers || [])]));
+                            branchesConfig[b] = {
+                                ...branchesConfig[b],
+                                institutionName: cloudCfg.institutionName || branchesConfig[b].institutionName,
+                                teachers: mergedTeachers,
+                                leaderName: cloudCfg.leaderName || branchesConfig[b].leaderName
+                            };
+                        }
+                    });
+                    saveAppConfigToStorage();
+                    if (!currentUser) {
+                        handleLoginBranchChange(selectedLoginBranch);
+                    }
+                }
+                if (data && Array.isArray(data.records)) {
+                    const normalized = data.records.map(r => {
+                        let parsedSlots = [];
+                        if (r.slotsJson) {
+                            try { parsedSlots = JSON.parse(r.slotsJson); } catch (e) {}
+                        }
+                        return {
+                            ...r,
+                            cawangan: r.cawangan || "Kg Melayu",
+                            slots: parsedSlots
+                        };
+                    });
+                    allRecords = normalized;
+                    saveLocalRecords();
+                    if (currentUser) {
+                        if (currentUser.role === "teacher") renderTeacherRecords();
+                        else {
+                            populateLeaderTeacherFilter();
+                            renderLeaderRecords();
+                        }
+                    }
+                    if (notify) showToast("Data & senarai guru berjaya ditarik dari Google Sheets!", "success");
+                }
+            } catch (e) {
+                if (notify) showToast("Tidak dapat menarik data dari Google Sheets.", "error");
+            } finally {
+                if (icon) icon.classList.remove("fa-spin");
+            }
+        }
+
+        function renderTeacherRecords() {
+            if (!currentUser || currentUser.role !== "teacher") return;
+            const myRecords = allRecords.filter(r =>
+                r.namaGuru === currentUser.name &&
+                r.cawangan === currentUser.branch
+            );
+
+            document.getElementById("teacher-record-count").textContent = myRecords.length;
+            const mobCount = document.getElementById("mobile-teacher-record-count");
+            if (mobCount) mobCount.textContent = myRecords.length;
+            const list = document.getElementById("teacher-records-list");
+            list.innerHTML = "";
+
+            if (myRecords.length === 0) {
+                list.innerHTML = `
+                    <div class="col-span-full text-center py-12 text-slate-400">
+                        <i class="fa-solid fa-folder-open text-3xl mb-2"></i>
+                        <p class="text-sm font-bold text-slate-600">Tiada rekod e-RPH disimpan lagi</p>
+                        <p class="text-xs mt-1">Isi RPH pada tab Editor dan tekan butang Simpan RPH.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            myRecords.forEach(rec => {
+                const badgeClass = getStatusBadgeClass(rec.status);
+                const card = document.createElement("div");
+                card.className = "border border-slate-200 rounded-2xl p-4 bg-slate-50/60 hover:bg-white hover:shadow-md transition flex flex-col justify-between gap-3";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeClass}">${escapeHtml(rec.status || "Belum Disemak")}</span>
+                            <span class="text-xs font-bold text-slate-500">${escapeHtml(rec.hari)}</span>
+                        </div>
+                        <h4 class="text-sm font-extrabold text-slate-900">${formatDateMalay(rec.tarikh)}</h4>
+                        <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(rec.minggu || "-")} • ${escapeHtml(rec.kelasTema || "-")}</p>
+                        ${rec.ulasanLeader ? `
+                            <div class="mt-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+                                <b>Ulasan Leader:</b> ${escapeHtml(rec.ulasanLeader)}
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-slate-200">
+                        <button type="button" onclick="editTeacherRecord('${rec.id}')" class="py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+                            <i class="fa-solid fa-pen"></i> Buka
+                        </button>
+                        <button type="button" onclick="printTeacherRecord('${rec.id}')" class="py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            <i class="fa-solid fa-print"></i> Cetak
+                        </button>
+                        <button type="button" onclick="confirmDeleteRecord('${rec.id}')" class="py-2 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold">
+                            <i class="fa-solid fa-trash"></i> Padam
+                        </button>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function editTeacherRecord(id) {
+            const rec = allRecords.find(r => r.id === id && r.cawangan === currentUser.branch);
+            if (!rec) return;
+            populateEditorWithRecord(rec, true);
+            autoSaveDraft();
+            switchTeacherTab("editor");
+        }
+
+        function printTeacherRecord(id) {
+            const rec = allRecords.find(r => r.id === id && r.cawangan === currentUser.branch);
+            if (!rec) return;
+            populateEditorWithRecord(rec, false);
+            switchTeacherTab("print");
+        }
+
+        function confirmDeleteRecord(id) {
+            showConfirmModal(
+                "Padam Rekod e-RPH?",
+                "Rekod ini akan dipadamkan daripada senarai anda dan Google Sheets.",
+                async () => {
+                    allRecords = allRecords.filter(r => r.id !== id);
+                    saveLocalRecords();
+                    renderTeacherRecords();
+
+                    const activeUrl = getBranchConfig(currentUser.branch).gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL;
+                    if (activeUrl) {
+                        try {
+                            await fetch(activeUrl, {
+                                method: "POST",
+                                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                                body: JSON.stringify({ action: "DELETE", id: id })
+                            });
+                        } catch (e) {}
+                    }
+                    showToast("Rekod e-RPH berjaya dipadamkan.", "success");
+                }
+            );
+        }
+
+        function populateLeaderTeacherFilter() {
+            const select = document.getElementById("leader-filter-teacher");
+            select.innerHTML = `<option value="ALL">Semua Guru (${escapeHtml(currentUser.branch)})</option>`;
+            const branchRecords = allRecords.filter(r => r.cawangan === currentUser.branch);
+            const branchCfg = getBranchConfig(currentUser.branch);
+            const names = new Set([...(branchCfg.teachers || []), ...branchRecords.map(r => r.namaGuru).filter(Boolean)]);
+            names.forEach(name => {
+                const opt = document.createElement("option");
+                opt.value = name;
+                opt.textContent = name;
+                select.appendChild(opt);
+            });
+        }
+
+        function renderLeaderRecords() {
+            if (!currentUser || currentUser.role !== "leader") return;
+
+            const branchRecords = allRecords.filter(r => r.cawangan === currentUser.branch);
+
+            document.getElementById("stat-total").textContent = branchRecords.length;
+            document.getElementById("stat-pending").textContent = branchRecords.filter(r => (r.status || "Belum Disemak") === "Belum Disemak").length;
+            document.getElementById("stat-approved").textContent = branchRecords.filter(r => r.status === "Telah Disahkan").length;
+            document.getElementById("stat-revision").textContent = branchRecords.filter(r => r.status === "Perlu Baiki").length;
+
+            const teacherFilter = document.getElementById("leader-filter-teacher").value;
+            const statusFilter = document.getElementById("leader-filter-status").value;
+
+            const filtered = branchRecords.filter(r => {
+                const matchT = teacherFilter === "ALL" || r.namaGuru === teacherFilter;
+                const st = r.status || "Belum Disemak";
+                const matchS = statusFilter === "ALL" || st === statusFilter;
+                return matchT && matchS;
+            });
+
+            const list = document.getElementById("leader-records-list");
+            list.innerHTML = "";
+
+            if (filtered.length === 0) {
+                list.innerHTML = `
+                    <div class="col-span-full text-center py-12 text-slate-400">
+                        <i class="fa-solid fa-clipboard-check text-3xl mb-2"></i>
+                        <p class="text-sm font-bold text-slate-600">Tiada rekod RPH ditemui untuk tapisan ini</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(rec => {
+                const st = rec.status || "Belum Disemak";
+                const badgeClass = getStatusBadgeClass(st);
+                const card = document.createElement("div");
+                card.className = "border border-slate-200 rounded-2xl p-4 bg-white shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeClass}">${escapeHtml(st)}</span>
+                            <span class="text-xs font-bold text-teal-700">${escapeHtml(rec.hari)}</span>
+                        </div>
+                        <h4 class="text-sm font-extrabold text-slate-900">${escapeHtml(rec.namaGuru)}</h4>
+                        <p class="text-xs font-semibold text-slate-700 mt-0.5">${formatDateMalay(rec.tarikh)} • ${escapeHtml(rec.minggu || "-")}</p>
+                        <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(rec.kelasTema || "-")}</p>
+                    </div>
+
+                    <button type="button" onclick="openLeaderReviewModal('${rec.id}')" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-eye"></i> Semak & Sahkan RPH
+                    </button>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function openLeaderReviewModal(id) {
+            const rec = allRecords.find(r => r.id === id && r.cawangan === currentUser.branch);
+            if (!rec) return;
+            activeReviewRecordId = id;
+
+            document.getElementById("modal-review-meta").textContent = `${rec.namaGuru} • ${rec.hari}, ${formatDateMalay(rec.tarikh)} • ${rec.kelasTema || "-"}`;
+            document.getElementById("modal-leader-comment").value = rec.ulasanLeader || "";
+
+            const container = document.getElementById("modal-review-slots");
+            container.innerHTML = "";
+
+            let slots = rec.slots || [];
+            if (slots.length === 0 && rec.slotsJson) {
+                try { slots = JSON.parse(rec.slotsJson); } catch (e) {}
+            }
+
+            slots.forEach(s => {
+                const div = document.createElement("div");
+                if (s.type === "merge") {
+                    div.className = "p-2.5 rounded-xl bg-slate-100 text-center text-xs font-extrabold text-slate-700";
+                    div.textContent = `${s.time} — ${s.subject}`;
+                } else {
+                    div.className = "p-3.5 rounded-xl border border-slate-200 bg-white text-xs space-y-1.5";
+                    div.innerHTML = `
+                        <div class="font-extrabold text-teal-800 border-b border-slate-100 pb-1">${escapeHtml(s.time)} — ${escapeHtml(s.subject)}</div>
+                        <p><b>SP:</b> ${escapeHtml(s.sp || "-")}</p>
+                        <p><b>Objektif:</b> ${escapeHtml(s.objektif || "-")}</p>
+                        <p class="whitespace-pre-line"><b>Aktiviti:</b> ${escapeHtml(s.aktiviti || "-")}</p>
+                        <p><b>ABM/Catatan:</b> ${escapeHtml(s.abm || "-")} ${s.nilai ? `| <b>Nilai:</b> ${escapeHtml(s.nilai)}` : ""} ${s.kbat ? `| <b>KBAT:</b> ${escapeHtml(s.kbat)}` : ""}</p>
+                    `;
+                }
+                container.appendChild(div);
+            });
+
+            document.getElementById("leader-review-modal").classList.remove("hidden");
+        }
+
+        function closeLeaderReviewModal() {
+            document.getElementById("leader-review-modal").classList.add("hidden");
+            activeReviewRecordId = null;
+        }
+
+        async function submitLeaderDecision(decisionStatus) {
+            if (!activeReviewRecordId) return;
+            const idx = allRecords.findIndex(r => r.id === activeReviewRecordId && r.cawangan === currentUser.branch);
+            if (idx === -1) return;
+
+            const comment = document.getElementById("modal-leader-comment").value.trim();
+            const todayStr = formatDateMalay(new Date().toISOString().split("T")[0]);
+
+            allRecords[idx].status = decisionStatus;
+            allRecords[idx].ulasanLeader = comment;
+            allRecords[idx].disahkanOleh = decisionStatus === "Telah Disahkan" ? currentUser.name : "";
+            allRecords[idx].tarikhSah = decisionStatus === "Telah Disahkan" ? todayStr : "";
+
+            const updatedRec = allRecords[idx];
+            saveLocalRecords();
+            renderLeaderRecords();
+            closeLeaderReviewModal();
+
+            const activeUrl = getBranchConfig(currentUser.branch).gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL;
+            if (activeUrl) {
+                try {
+                    await fetch(activeUrl, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({
+                            action: "REVIEW",
+                            record: updatedRec
+                        })
+                    });
+                } catch (e) {}
+            }
+
+            showToast(`Rekod RPH telah dikemas kini sebagai "${decisionStatus}".`, "success");
+        }
+
+        function openSettingsModal() {
+            const activeBranch = (currentUser && currentUser.branch) || selectedLoginBranch || "Kg Melayu";
+            document.getElementById("cfg-branch-select").value = activeBranch;
+            loadBranchSettingsToFields(activeBranch);
+            document.getElementById("settings-modal").classList.remove("hidden");
+        }
+
+        function loadBranchSettingsToFields(branchName) {
+            const cfg = getBranchConfig(branchName);
+            document.getElementById("cfg-institution-name").value = cfg.institutionName || "";
+            document.getElementById("cfg-teachers-list").value = (cfg.teachers || []).join(", ");
+            document.getElementById("cfg-leader-name").value = cfg.leaderName || "";
+            document.getElementById("cfg-gas-url").value = cfg.gasWebAppUrl || "";
+        }
+
+        function closeSettingsModal() {
+            document.getElementById("settings-modal").classList.add("hidden");
+        }
+
+        async function saveSettings() {
+            const branchName = document.getElementById("cfg-branch-select").value;
+            const inst = document.getElementById("cfg-institution-name").value.trim();
+            const teachersRaw = document.getElementById("cfg-teachers-list").value;
+            const leader = document.getElementById("cfg-leader-name").value.trim();
+            const gasUrl = document.getElementById("cfg-gas-url").value.trim();
+            const applyUrlAll = document.getElementById("cfg-apply-url-all").checked;
+
+            const teachers = teachersRaw.split(",").map(s => s.trim()).filter(Boolean);
+
+            branchesConfig[branchName] = {
+                institutionName: inst || `Tadika Alfaqeh Kidz — Cawangan ${branchName}`,
+                teachers: teachers,
+                leaderName: leader,
+                gasWebAppUrl: gasUrl
+            };
+
+            if (applyUrlAll) {
+                BRANCH_NAMES.forEach(b => {
+                    branchesConfig[b].gasWebAppUrl = gasUrl;
+                });
+            }
+
+            saveAppConfigToStorage();
+            handleLoginBranchChange(selectedLoginBranch);
+            if (currentUser) {
+                const curCfg = getBranchConfig(currentUser.branch);
+                document.getElementById("header-institution-subtitle").textContent = curCfg.institutionName;
+            }
+            closeSettingsModal();
+            showToast(`Tetapan Cawangan ${branchName} berjaya disimpan.`, "success");
+
+            await syncBranchConfigToCloud(branchName);
+        }
+
+        function toggleAppsScriptGuide() {
+            document.getElementById("gas-script-guide").classList.toggle("hidden");
+        }
+
+        function copyGasCode() {
+            const codeText = document.getElementById("gas-code-block").textContent;
+            const textarea = document.createElement("textarea");
+            textarea.value = codeText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textarea);
+            showToast("Kod Google Apps Script berjaya disalin!", "success");
+        }
+
+        function getStatusBadgeClass(status) {
+            if (status === "Telah Disahkan") return "bg-emerald-100 text-emerald-800";
+            if (status === "Perlu Baiki") return "bg-rose-100 text-rose-800";
+            return "bg-amber-100 text-amber-800";
+        }
+
+        function formatDateMalay(dateStr) {
+            if (!dateStr) return "-";
+            const parts = dateStr.split("-");
+            if (parts.length !== 3) return dateStr;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        function escapeHtml(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            const styles = {
+                success: "bg-emerald-600 text-white",
+                error: "bg-rose-600 text-white",
+                info: "bg-slate-900 text-white"
+            };
+            const icons = {
+                success: "fa-circle-check",
+                error: "fa-circle-exclamation",
+                info: "fa-circle-info"
+            };
+            toast.className = `${styles[type] || styles.info} px-4 py-3 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2.5 pointer-events-auto fade-in`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm"></i><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transition = "opacity 0.3s";
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        let pendingConfirmCallback = null;
+        function showConfirmModal(title, msg, onYes) {
+            document.getElementById("confirm-modal-title").textContent = title;
+            document.getElementById("confirm-modal-msg").textContent = msg;
+            pendingConfirmCallback = onYes;
+            document.getElementById("confirm-modal").classList.remove("hidden");
+        }
+
+        function closeConfirmModal() {
+            document.getElementById("confirm-modal").classList.add("hidden");
+            pendingConfirmCallback = null;
+        }
+
+        document.getElementById("confirm-modal-yes-btn").addEventListener("click", () => {
+            if (typeof pendingConfirmCallback === "function") {
+                pendingConfirmCallback();
+            }
+            closeConfirmModal();
+        });
+    </script>
+</body>
+</html>
