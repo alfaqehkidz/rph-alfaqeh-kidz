@@ -1965,14 +1965,45 @@ function getOrCreateConfigSheet() {
         function handleWorksheetImageUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
-            aiUploadedImageMime = file.type || "image/jpeg";
+
             const reader = new FileReader();
             reader.onload = function(e) {
-                const dataUrl = e.target.result;
-                aiUploadedImageBase64 = dataUrl.split(",")[1];
-                document.getElementById("ai-image-preview").src = dataUrl;
-                document.getElementById("ai-image-preview-box").classList.remove("hidden");
-                showToast("Gambar lembaran kerja berjaya dimuat naik.", "success");
+                const img = new Image();
+                img.onload = function() {
+                    const maxDim = 1024;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    const canvas = document.createElement("canvas");
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, w, h);
+
+                    const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+                    aiUploadedImageMime = "image/jpeg";
+                    aiUploadedImageBase64 = compressedDataUrl.split(",")[1];
+                    document.getElementById("ai-image-preview").src = compressedDataUrl;
+                    document.getElementById("ai-image-preview-box").classList.remove("hidden");
+                    showToast("Gambar lembaran kerja sedia dianalisis AI.", "success");
+                };
+                img.onerror = function() {
+                    const dataUrl = e.target.result;
+                    aiUploadedImageMime = file.type || "image/jpeg";
+                    aiUploadedImageBase64 = dataUrl.split(",")[1];
+                    document.getElementById("ai-image-preview").src = dataUrl;
+                    document.getElementById("ai-image-preview-box").classList.remove("hidden");
+                    showToast("Gambar lembaran kerja dimuat naik.", "success");
+                };
+                img.src = e.target.result;
             };
             reader.readAsDataURL(file);
         }
@@ -2043,7 +2074,7 @@ ${slotDescriptions}`;
             if (aiUploadedImageBase64) {
                 parts.push({
                     inlineData: {
-                        mimeType: aiUploadedImageMime,
+                        mimeType: aiUploadedImageMime || "image/jpeg",
                         data: aiUploadedImageBase64
                     }
                 });
@@ -2092,10 +2123,14 @@ ${slotDescriptions}`;
                     }
                 );
                 const data = await response.json();
+                if (!response.ok || data.error) {
+                    throw new Error(data?.error?.message || `Ralat API (${response.status})`);
+                }
                 const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
                 if (!rawText) throw new Error("Tiada respons daripada model AI.");
 
-                const parsed = JSON.parse(rawText);
+                const cleanJsonText = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+                const parsed = JSON.parse(cleanJsonText);
                 lastAiGeneratedResult = {
                     tarikh: tarikh,
                     hari: hari,
@@ -2108,7 +2143,7 @@ ${slotDescriptions}`;
             } catch (err) {
                 console.error("Ralat AI:", err);
                 document.getElementById("ai-empty-state").classList.remove("hidden");
-                showToast("Gagal menjana RPH AI. Sila cuba sebentar lagi.", "error");
+                showToast(`Gagal menjana RPH AI: ${err.message || "Sila cuba lagi."}`, "error");
             } finally {
                 document.getElementById("ai-loading-state").classList.add("hidden");
                 document.getElementById("btn-generate-ai").disabled = false;
