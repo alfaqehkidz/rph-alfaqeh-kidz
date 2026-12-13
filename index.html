@@ -267,11 +267,6 @@
 
                     <!-- Info Pengguna & Tindakan Pantas -->
                     <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
-                        <div id="autosave-indicator" class="hidden md:flex items-center gap-1.5 text-xs font-medium text-emerald-600 bg-emerald-50 px-2.5 py-1.5 rounded-lg border border-emerald-200">
-                            <i class="fa-solid fa-cloud-check"></i>
-                            <span id="autosave-text">Draf Auto-Simpan</span>
-                        </div>
-
                         <button type="button" onclick="syncFromGoogleSheets(true)" title="Tarik Data Terkini (Sync)" class="w-9 h-9 sm:w-auto sm:px-3 sm:py-2 rounded-xl text-slate-600 hover:bg-slate-100 border border-slate-200 transition text-xs font-semibold flex items-center justify-center gap-1.5">
                             <i id="sync-icon" class="fa-solid fa-rotate"></i>
                             <span class="hidden md:inline">Segerak</span>
@@ -1480,7 +1475,6 @@ function getOrCreateConfigSheet() {
             const teacherNav = document.getElementById("teacher-nav-tabs");
             const mobileBottomNav = document.getElementById("mobile-bottom-nav");
             const mobileUserStrip = document.getElementById("mobile-user-strip");
-            const autosaveInd = document.getElementById("autosave-indicator");
             const mobileUserName = document.getElementById("mobile-user-name");
             if (mobileUserName) mobileUserName.textContent = `${currentUser.name} (${currentUser.branch})`;
 
@@ -1493,7 +1487,6 @@ function getOrCreateConfigSheet() {
                 teacherNav.classList.remove("hidden");
                 if (mobileBottomNav) mobileBottomNav.classList.remove("hidden");
                 if (mobileUserStrip) mobileUserStrip.classList.remove("hidden");
-                autosaveInd.classList.remove("hidden");
                 document.getElementById("leader-section-panel").classList.add("hidden");
                 document.getElementById("records-teacher-owner").textContent = `${currentUser.name} • ${currentUser.branch}`;
 
@@ -1519,7 +1512,6 @@ function getOrCreateConfigSheet() {
                 if (mobileUserStrip) mobileUserStrip.classList.remove("hidden");
                 const mobAutoText = document.getElementById("mobile-autosave-text");
                 if (mobAutoText) mobAutoText.innerHTML = '<i class="fa-solid fa-shield-halved mr-1"></i>Panel Penyemak';
-                autosaveInd.classList.add("hidden");
                 document.getElementById("teacher-section-editor").classList.add("hidden");
                 document.getElementById("teacher-section-ai").classList.add("hidden");
                 document.getElementById("teacher-section-print").classList.add("hidden");
@@ -1855,8 +1847,6 @@ function getOrCreateConfigSheet() {
             try {
                 localStorage.setItem(getTeacherDraftKey(), JSON.stringify(draft));
                 const timeNow = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-                const textEl = document.getElementById("autosave-text");
-                if (textEl) textEl.textContent = `Auto-simpan (${timeNow})`;
                 const mobTextEl = document.getElementById("mobile-autosave-text");
                 if (mobTextEl) mobTextEl.innerHTML = `<i class="fa-solid fa-cloud-check shrink-0"></i><span>Auto-simpan (${timeNow})</span>`;
             } catch (e) {
@@ -1880,8 +1870,6 @@ function getOrCreateConfigSheet() {
                             ? new Date(draft.lastAutoSavedAt).toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit" })
                             : "";
                         const statusMsg = savedTime ? `Draf Dipulihkan (${savedTime})` : "Draf Auto-Simpan Aktif";
-                        const textEl = document.getElementById("autosave-text");
-                        if (textEl) textEl.textContent = statusMsg;
                         const mobTextEl = document.getElementById("mobile-autosave-text");
                         if (mobTextEl) mobTextEl.innerHTML = `<i class="fa-solid fa-cloud-check shrink-0"></i><span>${statusMsg}</span>`;
                         return;
