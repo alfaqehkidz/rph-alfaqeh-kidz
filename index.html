@@ -308,7 +308,7 @@
                         <i class="fa-solid fa-pen-to-square"></i> Isi RPH
                     </button>
                     <button type="button" onclick="switchTeacherTab('ai')" id="tab-btn-ai" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100 transition">
-                        <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> AI RPH & Snap
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> Penjana AI RPH
                     </button>
                     <button type="button" onclick="switchTeacherTab('print')" id="tab-btn-print" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100 transition">
                         <i class="fa-solid fa-print text-emerald-600"></i> Paparan Cetak
@@ -329,7 +329,7 @@
             </button>
             <button type="button" onclick="switchTeacherTab('ai')" id="mob-tab-btn-ai" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold transition">
                 <i class="fa-solid fa-wand-magic-sparkles text-base mb-0.5 text-amber-500"></i>
-                <span class="text-[10px]">AI & Snap</span>
+                <span class="text-[10px]">AI RPH</span>
             </button>
             <button type="button" onclick="switchTeacherTab('print')" id="mob-tab-btn-print" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold transition">
                 <i class="fa-solid fa-print text-base mb-0.5 text-emerald-600"></i>
@@ -456,10 +456,67 @@
                             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-2">
                                 <i class="fa-solid fa-sparkles text-amber-300"></i> Dikuasakan oleh Gemini AI • KP2026 KPM
                             </span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold">Penjana AI RPH & Analisis Lembaran Kerja</h2>
+                            <h2 class="text-xl sm:text-2xl font-extrabold">Penjana AI RPH Prasekolah (KP2026)</h2>
                             <p class="text-indigo-100 text-xs sm:text-sm mt-1 max-w-2xl">
                                 Jana rancangan pengajaran berpandukan 6 Bidang Pembelajaran KP2026 (Sosioemosi; Fizikal & Kesejahteraan Diri; Kerohanian, Nilai & Kewarganegaraan; Bahasa & Literasi; Kognitif; Kreativiti & Estetika) dengan pendekatan bermain sambil belajar.
                             </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Panel Input AI -->
+                    <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-4">
+                        <h3 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3">1. Tetapan Sasaran & Topik PdP</h3>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Tarikh</label>
+                                <input type="date" id="ai-tarikh" onchange="syncAiDateToDay(this.value)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Hari</label>
+                                <select id="ai-hari" onchange="populateAiSlotOptions()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-indigo-700 bg-indigo-50/50 focus:ring-2 focus:ring-indigo-500 outline-none">
+                                    <option value="ISNIN">ISNIN</option>
+                                    <option value="SELASA">SELASA</option>
+                                    <option value="RABU">RABU</option>
+                                    <option value="KHAMIS">KHAMIS</option>
+                                    <option value="JUMAAT">JUMAAT</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Slot Sasaran</label>
+                            <select id="ai-slot-target" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Topik / Tema / Fokus Aktiviti</label>
+                            <textarea id="ai-topic-input" rows="4" placeholder="Contoh: Mengenal huruf vokal a, e, i, o, u melalui permainan memancing kad huruf..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                        </div>
+
+                        <button type="button" id="btn-generate-ai" onclick="generateAiRph()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>Jana e-RPH KP2026 Sekarang</span>
+                        </button>
+                    </div>
+
+                    <!-- Panel Hasil Janaan AI -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 flex flex-col">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                            <h3 class="text-base font-extrabold text-slate-900">2. Hasil Janaan AI (Pratonton)</h3>
+                            <span id="ai-status-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Sedia Dipindahkan</span>
+                        </div>
+
+                        <!-- Keadaan Kosong -->
+                        <div id="ai-empty-state" class="flex-1 flex flex-col items-center justify-center text-center py-12 px-4 text-slate-400">
+                            <div class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mb-3 text-slate-400 text-2xl">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <p class="text-sm font-bold text-slate-600">Belum ada janaan AI lagi</p>
+                            <p class="text-xs max-w-sm mt-1">Pilih tarikh, hari, slot sasaran, dan masukkan topik pengajaran, kemudian tekan butang Jana.</p>
                         </div>
                     </div>
                 </div>
@@ -1155,8 +1212,6 @@ function getOrCreateConfigSheet() {
         let currentUser = null;
         let allRecords = [];
         let activeReviewRecordId = null;
-        let aiUploadedImageBase64 = null;
-        let aiUploadedImageMime = "image/jpeg";
         let lastAiGeneratedResult = null;
 
         document.addEventListener("DOMContentLoaded", () => {
@@ -1449,7 +1504,6 @@ function getOrCreateConfigSheet() {
 
             const aiTopic = document.getElementById("ai-topic-input");
             if (aiTopic) aiTopic.value = "";
-            clearWorksheetImage();
             lastAiGeneratedResult = null;
             const aiRes = document.getElementById("ai-result-container");
             if (aiRes) aiRes.innerHTML = "";
@@ -1962,68 +2016,14 @@ function getOrCreateConfigSheet() {
             populateAiSlotOptions();
         }
 
-        function handleWorksheetImageUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    const maxDim = 1024;
-                    let w = img.width;
-                    let h = img.height;
-                    if (w > maxDim || h > maxDim) {
-                        if (w > h) {
-                            h = Math.round((h * maxDim) / w);
-                            w = maxDim;
-                        } else {
-                            w = Math.round((w * maxDim) / h);
-                            h = maxDim;
-                        }
-                    }
-                    const canvas = document.createElement("canvas");
-                    canvas.width = w;
-                    canvas.height = h;
-                    const ctx = canvas.getContext("2d");
-                    ctx.drawImage(img, 0, 0, w, h);
-
-                    const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
-                    aiUploadedImageMime = "image/jpeg";
-                    aiUploadedImageBase64 = compressedDataUrl.split(",")[1];
-                    document.getElementById("ai-image-preview").src = compressedDataUrl;
-                    document.getElementById("ai-image-preview-box").classList.remove("hidden");
-                    showToast("Gambar lembaran kerja sedia dianalisis AI.", "success");
-                };
-                img.onerror = function() {
-                    const dataUrl = e.target.result;
-                    aiUploadedImageMime = file.type || "image/jpeg";
-                    aiUploadedImageBase64 = dataUrl.split(",")[1];
-                    document.getElementById("ai-image-preview").src = dataUrl;
-                    document.getElementById("ai-image-preview-box").classList.remove("hidden");
-                    showToast("Gambar lembaran kerja dimuat naik.", "success");
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function clearWorksheetImage() {
-            aiUploadedImageBase64 = null;
-            const inp = document.getElementById("ai-worksheet-input");
-            if (inp) inp.value = "";
-            const box = document.getElementById("ai-image-preview-box");
-            if (box) box.classList.add("hidden");
-        }
-
         async function generateAiRph() {
             const tarikh = document.getElementById("ai-tarikh").value;
             const hari = document.getElementById("ai-hari").value;
             const targetSlotId = document.getElementById("ai-slot-target").value;
             const topic = document.getElementById("ai-topic-input").value.trim();
 
-            if (!topic && !aiUploadedImageBase64) {
-                showToast("Sila taip topik pengajaran atau muat naik gambar lembaran kerja.", "error");
+            if (!topic) {
+                showToast("Sila taip topik atau fokus pengajaran terlebih dahulu.", "error");
                 return;
             }
 
@@ -2064,24 +2064,13 @@ Pulangkan output dalam format JSON sah mengikut skema yang ditetapkan.`;
             const userPrompt = `Sila jana e-RPH KP2026 untuk:
 Cawangan: ${activeBranch}
 Tarikh: ${tarikh} (${hari})
-Topik / Fokus Guru: ${topic || "Rujuk gambar lembaran kerja yang dilampirkan"}
-${aiUploadedImageBase64 ? "Nota: Sila analisis kandungan dalam gambar lembaran kerja yang dilampirkan dan sesuaikan Standard Pembelajaran, Objektif, Aktiviti serta ABM dengan lembaran kerja tersebut." : ""}
+Topik / Fokus Guru: ${topic}
 
 Senarai Slot yang perlu dijana:
 ${slotDescriptions}`;
 
-            const parts = [{ text: userPrompt }];
-            if (aiUploadedImageBase64) {
-                parts.push({
-                    inlineData: {
-                        mimeType: aiUploadedImageMime || "image/jpeg",
-                        data: aiUploadedImageBase64
-                    }
-                });
-            }
-
             const payload = {
-                contents: [{ role: "user", parts: parts }],
+                contents: [{ role: "user", parts: [{ text: userPrompt }] }],
                 systemInstruction: { parts: [{ text: systemPrompt }] },
                 generationConfig: {
                     responseMimeType: "application/json",
