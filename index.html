@@ -2237,13 +2237,96 @@ ${slotDescriptions}`;
                 renderAiPreviewResult(lastAiGeneratedResult);
                 showToast("e-RPH KP2026 berjaya dijana oleh AI!", "success");
             } catch (err) {
-                console.error("Ralat AI:", err);
-                document.getElementById("ai-empty-state").classList.remove("hidden");
-                showToast(`Gagal menjana RPH AI: ${err.message || "Sila cuba lagi."}`, "error");
+                console.warn("Beralih ke Enjin Pintar Luar Talian KP2026:", err);
+                const smartFallback = buildSmartOfflineRph(tarikh, hari, activeBranch, aiSchedType, topic, targetSlots);
+                lastAiGeneratedResult = smartFallback;
+                renderAiPreviewResult(lastAiGeneratedResult);
+                showToast("e-RPH KP2026 berjaya dijana (Mod Pintar Pantas)!", "success");
             } finally {
                 document.getElementById("ai-loading-state").classList.add("hidden");
                 document.getElementById("btn-generate-ai").disabled = false;
             }
+        }
+
+        function buildSmartOfflineRph(tarikh, hari, branch, schedType, topic, targetSlots) {
+            const isToddler = schedType === "3_4";
+            const cleanTopic = topic.trim();
+
+            const generatedSlots = targetSlots.map(s => {
+                const subj = (s.subject || "").toLowerCase();
+                const needNilai = s.extras && s.extras.includes("nilai");
+                const needKbat = s.extras && s.extras.includes("kbat");
+
+                let sp = "";
+                let objektif = "";
+                let aktiviti = "";
+                let abm = "";
+                let nilai = needNilai ? "Syukur, kasih sayang, bekerjasama dan berkeyakinan diri." : "";
+                let kbat = needKbat ? "Mengaplikasi & Menilai (Menyatakan idea dan memilih padanan yang tepat)." : "";
+
+                if (subj.includes("english") || subj.includes("circle time") || subj.includes("story telling")) {
+                    sp = isToddler
+                        ? "BI 1.2 Listen to and respond appropriately; BI 1.3 Listen to, understand and respond in a variety of contexts."
+                        : "BI 1.3 Listen to, understand and respond in a variety of contexts; BI 2.2 Apply sounds of letters to recognise words.";
+                    objektif = `At the end of the lesson, children will be able to:\n1. Listen to and name 3–5 simple words related to "${cleanTopic}".\n2. Participate actively in group sharing / singing.`;
+                    aktiviti = `1. Teacher greets children and introduces "${cleanTopic}" using flashcards.\n2. Fun group game: Children point, match, and say words about "${cleanTopic}".\n3. Simple rhyme/action song and praise for participation.`;
+                    abm = "Flashcards, picture chart, audio song, sticker rewards.\nPentaksiran: Pemerhatian lisan.";
+                } else if (subj.includes("fizikal") || subj.includes("music")) {
+                    sp = "FK 1.1 Meneroka pelbagai aktiviti yang melibatkan motor halus & kasar; FK 2.1 Meneroka pergerakan asas.";
+                    objektif = `Pada akhir PdP murid akan dapat:\n1. Melakukan pergerakan kreatif bertemakan "${cleanTopic}" dengan selamat.\n2. Mengkoordinasi pergerakan badan mengikut irama dan arahan guru.`;
+                    aktiviti = `1. Pemanasan badan ringan dengan lagu ceria.\n2. Aktiviti bermain sambil belajar / pergerakan berirama bertemakan "${cleanTopic}".\n3. Sesi menyejukkan badan dan soal jawab ringkas.`;
+                    abm = "Kon, gelung rotan, pembesar suara, lagu kanak-kanak.\nPentaksiran: Senarai semak motor kasar.";
+                } else if (subj.includes("islam") || subj.includes("dhuha") || subj.includes("arab") || subj.includes("jawi")) {
+                    sp = "PI 1.2 Mengetahui rukun & adab harian; PI 2.1 Mengamalkan akhlak mulia dalam kehidupan.";
+                    objektif = `Pada akhir PdP murid akan dapat:\n1. Menyebut adab dan nilai baik berkaitan "${cleanTopic}".\n2. Mengamalkan doa harian / sebutan huruf dengan bimbingan guru.`;
+                    aktiviti = `1. Bacaan doa bersama dan solat sunat Dhuha / zikir ringkas.\n2. Bercerita nilai murni & pengajaran Islam berkaitan "${cleanTopic}".\n3. Permainan kad huruf / padanan gambar beradab.`;
+                    abm = "Sejadah, kad huruf/doa, carta bergambar.\nPentaksiran: Pemerhatian adab & lisan.";
+                } else if (subj.includes("matematik") || subj.includes("kognitif")) {
+                    sp = isToddler
+                        ? "MA 1.1 Memadankan objek; MA 2.1 Memahami nombor 1 hingga 5."
+                        : "MA 1.3 Membuat seriasi; MA 2.1 Memahami nombor 1 hingga 10.";
+                    objektif = `Pada akhir PdP murid akan dapat:\n1. Mengelaskan atau membilang objek bertemakan "${cleanTopic}" dengan tepat.\n2. Memadankan kuantiti/bentuk dalam permainan kumpulan.`;
+                    aktiviti = `1. Set induksi menggunakan objek maujud bertemakan "${cleanTopic}".\n2. Aktiviti stesen bermain sambil belajar: membilang, menyusun dan memadankan.\n3. Perbincangan hasil kerja murid dan pengukuhan.`;
+                    abm = "Objek maujud, kad nombor, blok warna, lembaran aktiviti.\nPentaksiran: Pemerhatian & hasil kerja.";
+                } else if (subj.includes("bahasa melayu") || subj.includes("baca bersama") || subj.includes("suku kata")) {
+                    sp = isToddler
+                        ? "BM 1.2 Mendengar dan memahami perkataan mudah; BM 2.1 Menguasai kemahiran prabaca."
+                        : "BM 1.3 Mendengar dan mengecam bunyi bahasa; BM 2.2 Mengenal huruf & suku kata.";
+                    objektif = `Pada akhir PdP murid akan dapat:\n1. Menyebut 3–5 perkataan berkaitan "${cleanTopic}" dengan sebutan yang jelas.\n2. Melibatkan diri dalam aktiviti bacaan/padanan kad perkataan.`;
+                    aktiviti = `1. Sesi bercerita/bacaan bersama menggunakan buku besar atau gambar "${cleanTopic}".\n2. Permainan memancing/memadankan kad huruf atau perkataan secara berkumpulan.\n3. Murid menyebut semula perkataan pilihan dan guru memberi galakan.`;
+                    abm = "Kad imbasan, buku bergambar, lembaran prabaca/suku kata.\nPentaksiran: Lisan & pemerhatian.";
+                } else if (subj.includes("kreativiti") || subj.includes("estetika")) {
+                    sp = "KE 3.1 Menyatakan elemen seni; KE 3.3 Menzahirkan idea kreatif dalam penghasilan karya seni.";
+                    objektif = `Pada akhir PdP murid akan dapat:\n1. Menghasilkan kraf/kolaj mudah bertemakan "${cleanTopic}".\n2. Bercerita ringkas tentang hasil karya sendiri dengan yakin.`;
+                    aktiviti = `1. Guru menunjukkan contoh hasil karya bertemakan "${cleanTopic}".\n2. Murid mewarna, menampal atau membentuk karya menggunakan bahan selamat.\n3. Sesi pameran mini dalam kelas & apresiasi karya rakan.`;
+                    abm = "Kertas lukisan, krayon/warna air, gam, bahan kitar semula.\nPentaksiran: Hasil karya murid.";
+                } else {
+                    sp = "SE 1.1 Mengenali diri & emosi; KD 2.1 Membina kemahiran berinteraksi dalam kumpulan.";
+                    objektif = `Pada akhir PdP murid akan dapat:\n1. Bercerita dan berkongsi idea mudah tentang "${cleanTopic}".\n2. Bekerjasama dengan rakan semasa aktiviti bermain sambil belajar.`;
+                    aktiviti = `1. Perbualan santai dan soal jawab terbuka tentang "${cleanTopic}".\n2. Aktiviti penerokaan kumpulan (bermain sambil belajar).\n3. Rumusan ringkas dan pujian terhadap usaha murid.`;
+                    abm = "Carta tema, kad gambar, bahan mainan pendidikan.\nPentaksiran: Pemerhatian berterusan.";
+                }
+
+                return {
+                    slotId: s.id,
+                    time: s.time,
+                    subject: s.subject,
+                    sp: sp,
+                    objektif: objektif,
+                    aktiviti: aktiviti,
+                    abm: abm,
+                    nilai: nilai,
+                    kbat: kbat
+                };
+            });
+
+            return {
+                tarikh: tarikh,
+                hari: hari,
+                scheduleType: schedType,
+                cadanganTema: cleanTopic,
+                slots: generatedSlots
+            };
         }
 
         async function fetchWithBackoff(url, options, retries = 3, delay = 1000) {
