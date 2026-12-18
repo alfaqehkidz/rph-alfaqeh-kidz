@@ -995,6 +995,7 @@ function getOrCreateConfigSheet() {
         };
 
         const DEFAULT_GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxURGEMSfGi663P31Si2KovWSkBtaGprPQKRr6tYphR0kgTUYQvKl-8jT_f3mSbl9ma/exec";
+        const DEFAULT_GEMINI_API_KEY = "AQ.Ab8RN6ILQNRarHt8JRou7UibyUojYXn80uajwOeUZbAUgVrg-w";
 
         const DEFAULT_BRANCHES_CONFIG = {
             "Kg Melayu": {
@@ -2206,7 +2207,7 @@ ${slotDescriptions}`;
             };
 
             try {
-                const savedGeminiKey = (localStorage.getItem("erph_kp2026_gemini_api_key") || "").trim();
+                const savedGeminiKey = (localStorage.getItem("erph_kp2026_gemini_api_key") || DEFAULT_GEMINI_API_KEY || "").trim();
                 const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${savedGeminiKey}`;
                 const response = await fetchWithBackoff(
                     apiUrl,
@@ -2789,7 +2790,7 @@ ${slotDescriptions}`;
             document.getElementById("cfg-leader-name").value = cfg.leaderName || "";
             document.getElementById("cfg-gas-url").value = cfg.gasWebAppUrl || "";
             const geminiKeyEl = document.getElementById("cfg-gemini-api-key");
-            if (geminiKeyEl) geminiKeyEl.value = localStorage.getItem("erph_kp2026_gemini_api_key") || "";
+            if (geminiKeyEl) geminiKeyEl.value = localStorage.getItem("erph_kp2026_gemini_api_key") || DEFAULT_GEMINI_API_KEY;
         }
 
         function closeSettingsModal() {
