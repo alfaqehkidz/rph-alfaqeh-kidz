@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -403,16 +404,23 @@
                             </div>
                         </div>
 
-                        <!-- Kelas (Urus Kelas Sendiri) -->
+                        <!-- Kelas & Jadual Umur (Urus / Rename Kelas Sendiri) -->
                         <div>
                             <div class="flex items-center justify-between mb-1">
                                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Kelas</label>
                                 <button type="button" onclick="openClassManagerModal()" class="text-[11px] font-bold text-indigo-600 hover:underline flex items-center gap-1">
-                                    <i class="fa-solid fa-folder-plus"></i> Urus Kelas
+                                    <i class="fa-solid fa-pen-to-square"></i> Urus / Rename Kelas
                                 </button>
                             </div>
-                            <select id="rph-kelas" onchange="autoSaveDraft()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <select id="rph-kelas" onchange="handleClassChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
                             </select>
+                            <div id="schedule-age-wrapper" class="mt-2">
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-indigo-600 mb-0.5">Format Jadual Umur</label>
+                                <select id="rph-schedule-type" onchange="handleScheduleTypeChange()" class="w-full px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50/60 text-xs font-bold text-indigo-900 focus:ring-2 focus:ring-indigo-500 outline-none">
+                                    <option value="5_6">Jadual 5 & 6 Tahun (KP2026)</option>
+                                    <option value="3_4">Jadual 3 & 4 Tahun (4T & 3T)</option>
+                                </select>
+                            </div>
                         </div>
 
                         <!-- Tema & Kehadiran -->
@@ -457,17 +465,22 @@
                                 <i class="fa-solid fa-sparkles text-amber-300"></i> Dikuasakan oleh Gemini AI • KP2026 KPM
                             </span>
                             <h2 class="text-xl sm:text-2xl font-extrabold">Penjana AI RPH Prasekolah (KP2026)</h2>
-                            <p class="text-indigo-100 text-xs sm:text-sm mt-1 max-w-2xl">
-                                Jana rancangan pengajaran berpandukan 6 Bidang Pembelajaran KP2026 (Sosioemosi; Fizikal & Kesejahteraan Diri; Kerohanian, Nilai & Kewarganegaraan; Bahasa & Literasi; Kognitif; Kreativiti & Estetika) dengan pendekatan bermain sambil belajar.
-                            </p>
+                            <p class="text-indigo-100 text-xs sm:text-sm mt-1 max-w-2xl">Pilih tarikh, hari, dan slot sasaran, kemudian masukkan topik PdP untuk menjana RPH secara automatik.</p>
                         </div>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <!-- Panel Input AI -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
                     <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-4">
                         <h3 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3">1. Tetapan Sasaran & Topik PdP</h3>
+
+                        <div id="ai-schedule-type-wrapper">
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Format Jadual Umur</label>
+                            <select id="ai-schedule-type" onchange="populateAiSlotOptions()" class="w-full px-3.5 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50/50 text-sm font-bold text-indigo-900 focus:ring-2 focus:ring-indigo-500 outline-none">
+                                <option value="5_6">Jadual 5 & 6 Tahun (KP2026)</option>
+                                <option value="3_4">Jadual 3 & 4 Tahun (4T & 3T)</option>
+                            </select>
+                        </div>
 
                         <div class="grid grid-cols-2 gap-3">
                             <div>
@@ -700,37 +713,27 @@
     <!-- MODAL 1: SEMAKAN & PENGESAHAN LEADER                                  -->
     <!-- ===================================================================== -->
     <div id="leader-review-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4 no-print">
-        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl fade-in">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl fade-in">
             <div class="p-4 sm:p-5 bg-teal-700 text-white flex items-center justify-between">
                 <div>
-                    <h3 class="text-base sm:text-lg font-extrabold">Semakan Jadual Penuh & Pengesahan RPH</h3>
-                    <p id="modal-review-meta" class="text-xs text-teal-100 mt-0.5"></p>
+                    <h3 class="text-base font-extrabold">Semakan & Pengesahan RPH Guru</h3>
+                    <p id="modal-review-meta" class="text-xs text-teal-100 mt-0.5">-</p>
                 </div>
-                <button type="button" onclick="closeLeaderReviewModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white">
+                <button type="button" onclick="closeLeaderReviewModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-
-            <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-4">
-                <!-- Pratonton Jadual Penuh -->
-                <div id="modal-review-slots" class="space-y-3"></div>
-
-                <!-- Kotak Ulasan Leader -->
-                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Ulasan / Cadangan Penambahbaikan Leader</label>
-                    <textarea id="modal-leader-comment" rows="3" placeholder="Tulis ulasan semakan atau catatan penambahbaikan kepada guru di sini..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none bg-white"></textarea>
+            <div id="modal-review-slots" class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1 bg-slate-50"></div>
+            <div class="p-4 sm:p-5 bg-white border-t border-slate-200 space-y-3">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Ulasan / Catatan Leader</label>
+                    <textarea id="modal-leader-comment" rows="2" placeholder="Tulis ulasan penyemakan atau cadangan penambahbaikan..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
                 </div>
-            </div>
-
-            <div class="p-4 bg-slate-100 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <button type="button" onclick="closeLeaderReviewModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50">
-                    Tutup
-                </button>
-                <div class="flex flex-col sm:flex-row gap-2.5 w-full sm:w-auto">
-                    <button type="button" onclick="submitLeaderDecision('Perlu Baiki')" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm flex items-center justify-center gap-2">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="submitLeaderDecision('Perlu Baiki')" class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-rotate-left"></i> Minta Baiki
                     </button>
-                    <button type="button" onclick="submitLeaderDecision('Telah Disahkan')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center justify-center gap-2">
+                    <button type="button" onclick="submitLeaderDecision('Telah Disahkan')" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-circle-check"></i> Sah & Semak
                     </button>
                 </div>
@@ -739,24 +742,27 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 2: PENGURUSAN KELAS GURU                                        -->
+    <!-- MODAL 2: PENGURUSAN & RENAME KELAS GURU                               -->
     <!-- ===================================================================== -->
     <div id="class-manager-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-4 no-print">
         <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl fade-in">
             <div class="p-5 bg-indigo-600 text-white flex items-center justify-between">
-                <h3 class="text-base font-extrabold">Urus Senarai Kelas Saya</h3>
+                <div>
+                    <h3 class="text-base font-extrabold">Urus & Rename Senarai Kelas</h3>
+                    <p class="text-[11px] text-indigo-100">Taip terus pada nama kelas untuk rename</p>
+                </div>
                 <button type="button" onclick="closeClassManagerModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
             <div class="p-5 space-y-4">
                 <div class="flex gap-2">
-                    <input type="text" id="new-class-name" placeholder="Cth: 5 Tahun Ibnu Sina" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <input type="text" id="new-class-name" placeholder="Cth: 3 Tahun Al-Farabi / 4 Tahun" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
                     <button type="button" onclick="addTeacherClass()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
                         Tambah
                     </button>
                 </div>
-                <div id="teacher-class-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
+                <div id="teacher-class-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
             </div>
         </div>
     </div>
@@ -816,6 +822,12 @@
                         <input type="checkbox" id="cfg-apply-url-all" checked class="rounded text-indigo-600">
                         <span>Gunakan Web App URL ini untuk kesemua 5 cawangan Tadika Alfaqeh Kidz</span>
                     </label>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Gemini API Key (Untuk GitHub Pages / Hosting Luar)</label>
+                    <input type="password" id="cfg-gemini-api-key" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <p class="text-[11px] text-slate-400 mt-1">Wajib diisi jika dibuka di GitHub Pages. Dapatkan kunci percuma di <b>Google AI Studio</b> (aistudio.google.com).</p>
                 </div>
 
                 <!-- Panduan Kod Apps Script -->
@@ -1126,9 +1138,85 @@ function getOrCreateConfigSheet() {
             ]
         };
 
-        function getTimetableForBranch(branchName) {
+        const TODDLER_3_4_TIMETABLE = {
+            ISNIN: [
+                { id: "t34_isn_1", time: "8.00 - 8.30", subject: "Aktiviti Fizikal", type: "slot", extras: [] },
+                { id: "t34_isn_2", time: "8.30 - 9.00", subject: "Perbualan Awal", type: "slot", extras: [] },
+                { id: "t34_isn_3", time: "9.00 - 9.30", subject: "Baca Bersama", type: "slot", extras: ["abm", "kbat"] },
+                { id: "t34_isn_4", time: "9.30 - 10.00", subject: "REHAT", type: "merge", extras: [] },
+                { id: "t34_isn_5", time: "10.00 - 10.20", subject: "Pend. Islam / Dhuha", type: "slot", extras: [] },
+                { id: "t34_isn_6", time: "10.20 - 10.50", subject: "Thematic (Bertema)", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "t34_isn_7", time: "10.50 - 11.20", subject: "Aktiviti Pembelajaran", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "t34_isn_8", time: "11.20 - 11.50", subject: "Aktiviti Fizikal (Music Movement)", type: "slot", extras: ["abm"] },
+                { id: "t34_isn_9", time: "11.50 - 12.00", subject: "PENUTUP", type: "merge", extras: [] }
+            ],
+            SELASA: [
+                { id: "t34_sel_1", time: "8.00 - 8.30", subject: "Aktiviti Fizikal", type: "slot", extras: [] },
+                { id: "t34_sel_2", time: "8.30 - 9.00", subject: "Perbualan Awal", type: "slot", extras: [] },
+                { id: "t34_sel_3", time: "9.00 - 9.30", subject: "Bahasa Melayu", type: "slot", extras: ["abm", "kbat"] },
+                { id: "t34_sel_4", time: "9.30 - 10.00", subject: "REHAT", type: "merge", extras: [] },
+                { id: "t34_sel_5", time: "10.00 - 10.20", subject: "Pend. Islam / Dhuha", type: "slot", extras: [] },
+                { id: "t34_sel_6", time: "10.20 - 10.50", subject: "Thematic (Bertema)", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "t34_sel_7", time: "10.50 - 11.20", subject: "Aktiviti Pembelajaran", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "t34_sel_8", time: "11.20 - 11.50", subject: "Circle Time", type: "slot", extras: ["abm"] },
+                { id: "t34_sel_9", time: "11.50 - 12.00", subject: "PENUTUP", type: "merge", extras: [] }
+            ],
+            RABU: [
+                { id: "t34_rab_1", time: "8.00 - 8.30", subject: "Aktiviti Fizikal", type: "slot", extras: [] },
+                { id: "t34_rab_2", time: "8.30 - 9.00", subject: "Perbualan Awal", type: "slot", extras: [] },
+                { id: "t34_rab_3", time: "9.00 - 9.30", subject: "Aktiviti Pembelajaran", type: "slot", extras: ["abm", "kbat"] },
+                { id: "t34_rab_4", time: "9.30 - 10.00", subject: "REHAT", type: "merge", extras: [] },
+                { id: "t34_rab_5", time: "10.00 - 10.20", subject: "Pend. Islam / Dhuha", type: "slot", extras: [] },
+                { id: "t34_rab_6", time: "10.20 - 10.50", subject: "Aktiviti Pembelajaran (Kreativiti & Estetika)", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "t34_rab_7", time: "10.50 - 11.30", subject: "Aktiviti Pembelajaran (Kreativiti & Estetika)", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "t34_rab_8", time: "11.30 - 11.50", subject: "Music Movement", type: "slot", extras: ["abm"] },
+                { id: "t34_rab_9", time: "11.50 - 12.00", subject: "PENUTUP", type: "merge", extras: [] }
+            ],
+            KHAMIS: [
+                { id: "t34_kha_1", time: "8.00 - 8.30", subject: "Aktiviti Fizikal", type: "slot", extras: [] },
+                { id: "t34_kha_2", time: "8.30 - 9.00", subject: "Perbualan Awal", type: "slot", extras: [] },
+                { id: "t34_kha_3", time: "9.00 - 9.30", subject: "Baca Bersama", type: "slot", extras: ["abm", "kbat"] },
+                { id: "t34_kha_4", time: "9.30 - 10.00", subject: "REHAT", type: "merge", extras: [] },
+                { id: "t34_kha_5", time: "10.00 - 10.20", subject: "Pend. Islam / Dhuha", type: "slot", extras: [] },
+                { id: "t34_kha_6", time: "10.20 - 10.50", subject: "Thematic (Bertema)", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "t34_kha_7", time: "10.50 - 11.20", subject: "Aktiviti Pembelajaran", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "t34_kha_8", time: "11.20 - 11.50", subject: "Story Telling", type: "slot", extras: ["abm"] },
+                { id: "t34_kha_9", time: "11.50 - 12.00", subject: "PENUTUP", type: "merge", extras: [] }
+            ],
+            JUMAAT: [
+                { id: "t34_jum_1", time: "8.00 - 8.30", subject: "Aktiviti Fizikal", type: "slot", extras: [] },
+                { id: "t34_jum_2", time: "8.30 - 9.00", subject: "Perbualan Awal", type: "slot", extras: [] },
+                { id: "t34_jum_3", time: "9.00 - 9.30", subject: "Bahasa Melayu", type: "slot", extras: ["abm", "kbat"] },
+                { id: "t34_jum_4", time: "9.30 - 10.00", subject: "REHAT", type: "merge", extras: [] },
+                { id: "t34_jum_5", time: "10.00 - 10.20", subject: "Pend. Islam / Dhuha", type: "slot", extras: [] },
+                { id: "t34_jum_6", time: "10.20 - 10.50", subject: "Thematic (Bertema)", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "t34_jum_7", time: "10.50 - 11.20", subject: "Aktiviti Pembelajaran", type: "slot", extras: ["nilai", "abm", "kbat"] },
+                { id: "t34_jum_8", time: "11.20 - 11.50", subject: "Circle Time", type: "slot", extras: ["abm"] },
+                { id: "t34_jum_9", time: "11.50 - 12.00", subject: "PENUTUP", type: "merge", extras: [] }
+            ]
+        };
+
+        function detectScheduleTypeFromClassName(className) {
+            if (!className) return "5_6";
+            const lower = String(className).toLowerCase();
+            if (/(^|\b|\s)(3|4)\s*(t|tahun)\b/.test(lower) || lower.includes("3t") || lower.includes("4t") || lower.includes("toddler")) {
+                return "3_4";
+            }
+            return "5_6";
+        }
+
+        function getActiveScheduleType() {
+            const activeBranch = (currentUser && currentUser.branch) || selectedLoginBranch || "Kg Melayu";
+            if (activeBranch === "Kg Melayu") return "kg_melayu";
+            const sel = document.getElementById("rph-schedule-type");
+            return sel ? sel.value : "5_6";
+        }
+
+        function getTimetableForBranch(branchName, scheduleTypeOverride = null) {
             const activeBranch = branchName || (currentUser && currentUser.branch) || selectedLoginBranch || "Kg Melayu";
-            return activeBranch === "Kg Melayu" ? KG_MELAYU_TIMETABLE : OFFICIAL_TIMETABLE;
+            if (activeBranch === "Kg Melayu") return KG_MELAYU_TIMETABLE;
+            const schedType = scheduleTypeOverride || getActiveScheduleType();
+            return schedType === "3_4" ? TODDLER_3_4_TIMETABLE : OFFICIAL_TIMETABLE;
         }
 
         let branchesConfig = JSON.parse(JSON.stringify(DEFAULT_BRANCHES_CONFIG));
@@ -1469,10 +1557,16 @@ function getOrCreateConfigSheet() {
                 document.getElementById("records-teacher-owner").textContent = `${currentUser.name} • ${currentUser.branch}`;
 
                 const schedSub = document.getElementById("editor-schedule-subtitle");
-                if (schedSub) {
-                    schedSub.textContent = currentUser.branch === "Kg Melayu"
-                        ? "Susunan slot waktu rasmi Cawangan Kg Melayu (7.15 - 10.45) • KP2026"
-                        : "Susunan slot waktu mengikut jadual rasmi Prasekolah KP2026 (8.00 - 12.00)";
+                const schedAgeWrap = document.getElementById("schedule-age-wrapper");
+                const aiSchedWrap = document.getElementById("ai-schedule-type-wrapper");
+                if (currentUser.branch === "Kg Melayu") {
+                    if (schedAgeWrap) schedAgeWrap.classList.add("hidden");
+                    if (aiSchedWrap) aiSchedWrap.classList.add("hidden");
+                    if (schedSub) schedSub.textContent = "Susunan slot waktu rasmi Cawangan Kg Melayu (7.15 - 10.45) • KP2026";
+                } else {
+                    if (schedAgeWrap) schedAgeWrap.classList.remove("hidden");
+                    if (aiSchedWrap) aiSchedWrap.classList.remove("hidden");
+                    if (schedSub) schedSub.textContent = "Sokongan Jadual 3 & 4 Tahun (4T & 3T) serta 5 & 6 Tahun (KP2026)";
                 }
 
                 loadTeacherClasses();
@@ -1544,6 +1638,11 @@ function getOrCreateConfigSheet() {
             } else if (tabName === "records") {
                 renderTeacherRecords();
             } else if (tabName === "ai") {
+                const aiSchedSel = document.getElementById("ai-schedule-type");
+                const edSchedSel = document.getElementById("rph-schedule-type");
+                if (aiSchedSel && edSchedSel && currentUser.branch !== "Kg Melayu") {
+                    aiSchedSel.value = edSchedSel.value;
+                }
                 populateAiSlotOptions();
             }
         }
@@ -1560,7 +1659,32 @@ function getOrCreateConfigSheet() {
                     if (Array.isArray(arr) && arr.length > 0) return arr;
                 } catch (e) {}
             }
-            return ["4 Tahun", "5 Tahun", "6 Tahun"];
+            return currentUser.branch === "Kg Melayu"
+                ? ["4 Tahun", "5 Tahun", "6 Tahun"]
+                : ["3 Tahun", "4 Tahun", "5 Tahun", "6 Tahun"];
+        }
+
+        function handleClassChange() {
+            const kelasVal = document.getElementById("rph-kelas").value;
+            if (currentUser && currentUser.branch !== "Kg Melayu") {
+                const detectedType = detectScheduleTypeFromClassName(kelasVal);
+                const schedSel = document.getElementById("rph-schedule-type");
+                if (schedSel && schedSel.value !== detectedType) {
+                    schedSel.value = detectedType;
+                    const day = document.getElementById("rph-hari").value;
+                    renderScheduleSlots(day, null);
+                }
+            }
+            autoSaveDraft();
+        }
+
+        function handleScheduleTypeChange() {
+            const day = document.getElementById("rph-hari").value;
+            const aiSchedSel = document.getElementById("ai-schedule-type");
+            const edSchedSel = document.getElementById("rph-schedule-type");
+            if (aiSchedSel && edSchedSel) aiSchedSel.value = edSchedSel.value;
+            renderScheduleSlots(day, null);
+            autoSaveDraft();
         }
 
         function loadTeacherClasses(selectedVal = null) {
@@ -1595,17 +1719,44 @@ function getOrCreateConfigSheet() {
             container.innerHTML = "";
             classes.forEach((cls, idx) => {
                 const row = document.createElement("div");
-                row.className = "flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200";
+                row.className = "flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200";
                 row.innerHTML = `
-                    <span class="text-sm font-bold text-slate-800">${escapeHtml(cls)}</span>
+                    <input type="text" id="rename-class-input-${idx}" value="${escapeHtml(cls)}" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-bold text-slate-800 focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <button type="button" onclick="renameTeacherClass(${idx})" title="Simpan Nama Kelas" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0">
+                        <i class="fa-solid fa-check"></i>
+                    </button>
                     ${classes.length > 1 ? `
-                        <button type="button" onclick="removeTeacherClass(${idx})" class="text-rose-500 hover:text-rose-700 text-xs font-bold px-2 py-1">
+                        <button type="button" onclick="removeTeacherClass(${idx})" title="Padam Kelas" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-600 text-xs font-bold shrink-0">
                             <i class="fa-solid fa-trash"></i>
                         </button>
-                    ` : '<span class="text-[11px] text-slate-400">Lalai</span>'}
+                    ` : ''}
                 `;
                 container.appendChild(row);
             });
+        }
+
+        function renameTeacherClass(idx) {
+            const input = document.getElementById(`rename-class-input-${idx}`);
+            if (!input) return;
+            const newName = input.value.trim();
+            if (!newName) {
+                showToast("Nama kelas tidak boleh kosong.", "error");
+                return;
+            }
+            const classes = getTeacherClasses();
+            const oldName = classes[idx];
+            if (oldName === newName) return;
+            if (classes.some((c, i) => i !== idx && c.toLowerCase() === newName.toLowerCase())) {
+                showToast("Nama kelas tersebut sudah wujud.", "error");
+                return;
+            }
+            const currentSelected = document.getElementById("rph-kelas").value;
+            classes[idx] = newName;
+            localStorage.setItem(getTeacherClassStorageKey(), JSON.stringify(classes));
+            renderTeacherClassList();
+            loadTeacherClasses(currentSelected === oldName ? newName : currentSelected);
+            handleClassChange();
+            showToast(`Nama kelas ditukar kepada "${newName}".`, "success");
         }
 
         function addTeacherClass() {
@@ -1619,7 +1770,7 @@ function getOrCreateConfigSheet() {
                 input.value = "";
                 renderTeacherClassList();
                 loadTeacherClasses(val);
-                autoSaveDraft();
+                handleClassChange();
                 showToast(`Kelas "${val}" berjaya ditambah.`, "success");
             }
         }
@@ -1630,7 +1781,7 @@ function getOrCreateConfigSheet() {
             localStorage.setItem(getTeacherClassStorageKey(), JSON.stringify(classes));
             renderTeacherClassList();
             loadTeacherClasses();
-            autoSaveDraft();
+            handleClassChange();
         }
 
         function getMalayDayFromDate(dateStr) {
@@ -1800,6 +1951,7 @@ function getOrCreateConfigSheet() {
             return {
                 id: recordId,
                 cawangan: currentUser.branch,
+                scheduleType: getActiveScheduleType(),
                 tarikh: tarikh,
                 hari: hari,
                 minggu: minggu,
@@ -1862,6 +2014,11 @@ function getOrCreateConfigSheet() {
             document.getElementById("rph-hari").value = day;
             document.getElementById("rph-tema").value = "";
             document.getElementById("rph-kehadiran").value = "";
+            const defaultKelas = document.getElementById("rph-kelas").value;
+            const schedSel = document.getElementById("rph-schedule-type");
+            if (schedSel && currentUser.branch !== "Kg Melayu") {
+                schedSel.value = detectScheduleTypeFromClassName(defaultKelas);
+            }
             renderScheduleSlots(day, null);
             autoSaveDraft();
         }
@@ -1881,6 +2038,16 @@ function getOrCreateConfigSheet() {
             if (!slotsData && rec.slotsJson) {
                 try { slotsData = JSON.parse(rec.slotsJson); } catch (e) {}
             }
+
+            if (currentUser && currentUser.branch !== "Kg Melayu") {
+                const schedSel = document.getElementById("rph-schedule-type");
+                if (schedSel) {
+                    const inferredType = rec.scheduleType
+                        || (Array.isArray(slotsData) && slotsData.some(s => String(s.id || "").startsWith("t34_")) ? "3_4" : detectScheduleTypeFromClassName(kelasVal));
+                    schedSel.value = inferredType === "3_4" ? "3_4" : "5_6";
+                }
+            }
+
             renderScheduleSlots(rec.hari || "ISNIN", slotsData);
 
             const banner = document.getElementById("editor-review-banner");
@@ -1921,7 +2088,10 @@ function getOrCreateConfigSheet() {
             const day = document.getElementById("ai-hari").value;
             const select = document.getElementById("ai-slot-target");
             const activeBranch = (currentUser && currentUser.branch) || selectedLoginBranch;
-            const branchTimetable = getTimetableForBranch(activeBranch);
+            const aiSchedType = activeBranch === "Kg Melayu"
+                ? "kg_melayu"
+                : (document.getElementById("ai-schedule-type")?.value || getActiveScheduleType());
+            const branchTimetable = getTimetableForBranch(activeBranch, aiSchedType);
             const slots = (branchTimetable[day] || []).filter(s => s.type === "slot");
             select.innerHTML = `<option value="ALL">Semua Slot Hari ${day} (Janaan Penuh Sehari)</option>`;
             slots.forEach(s => {
@@ -1952,7 +2122,10 @@ function getOrCreateConfigSheet() {
             }
 
             const activeBranch = (currentUser && currentUser.branch) || selectedLoginBranch;
-            const branchTimetable = getTimetableForBranch(activeBranch);
+            const aiSchedType = activeBranch === "Kg Melayu"
+                ? "kg_melayu"
+                : (document.getElementById("ai-schedule-type")?.value || getActiveScheduleType());
+            const branchTimetable = getTimetableForBranch(activeBranch, aiSchedType);
             const allDaySlots = (branchTimetable[hari] || []).filter(s => s.type === "slot").map(s => {
                 const liveCard = document.querySelector(`#schedule-slots-container .slot-card[data-slot-id="${s.id}"]`);
                 const liveSubj = liveCard?.querySelector(".slot-subject-input")?.value?.trim();
@@ -1969,6 +2142,10 @@ function getOrCreateConfigSheet() {
             document.getElementById("ai-loading-state").classList.remove("hidden");
             document.getElementById("btn-generate-ai").disabled = true;
 
+            const ageContext = aiSchedType === "3_4"
+                ? "Kumpulan Umur: Kanak-kanak 3 & 4 Tahun (aktiviti sensori, motor halus/kasar ringkas, lagu/pergerakan, bercerita dan bermain sambil belajar)."
+                : "Kumpulan Umur: Prasekolah 5 & 6 Tahun (KP2026).";
+
             const systemPrompt = `Anda ialah Pakar Kurikulum Prasekolah 2026 (KP2026) Kementerian Pendidikan Malaysia (KPM).
 Tugas anda ialah menjana Rancangan Pengajaran Harian (e-RPH) Prasekolah dalam Bahasa Melayu (kecuali slot English dalam Bahasa Inggeris, dan slot Bahasa Arab/Jawi bersesuaian) yang berpandukan 6 Bidang Pembelajaran KP2026:
 1. Sosioemosi
@@ -1978,6 +2155,7 @@ Tugas anda ialah menjana Rancangan Pengajaran Harian (e-RPH) Prasekolah dalam Ba
 5. Kognitif
 6. Kreativiti & Estetika
 
+${ageContext}
 Setiap RPH mesti menerapkan pendekatan Bermain Sambil Belajar, aktiviti berpusatkan murid, dan pentaksiran berterusan.
 Pulangkan output dalam format JSON sah mengikut skema yang ditetapkan.`;
 
@@ -1987,6 +2165,7 @@ Pulangkan output dalam format JSON sah mengikut skema yang ditetapkan.`;
 
             const userPrompt = `Sila jana e-RPH KP2026 untuk:
 Cawangan: ${activeBranch}
+${ageContext}
 Tarikh: ${tarikh} (${hari})
 Topik / Fokus Guru: ${topic}
 
@@ -2027,8 +2206,10 @@ ${slotDescriptions}`;
             };
 
             try {
+                const savedGeminiKey = (localStorage.getItem("erph_kp2026_gemini_api_key") || "").trim();
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${savedGeminiKey}`;
                 const response = await fetchWithBackoff(
-                    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=",
+                    apiUrl,
                     {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
@@ -2037,7 +2218,11 @@ ${slotDescriptions}`;
                 );
                 const data = await response.json();
                 if (!response.ok || data.error) {
-                    throw new Error(data?.error?.message || `Ralat API (${response.status})`);
+                    const errMsg = data?.error?.message || `Ralat API (${response.status})`;
+                    if (errMsg.toLowerCase().includes("permission denied") || errMsg.toLowerCase().includes("api key")) {
+                        throw new Error("Sila masukkan Gemini API Key yang sah di menu Tetapan (ikon gear) untuk guna di GitHub Pages.");
+                    }
+                    throw new Error(errMsg);
                 }
                 const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
                 if (!rawText) throw new Error("Tiada respons daripada model AI.");
@@ -2047,6 +2232,7 @@ ${slotDescriptions}`;
                 lastAiGeneratedResult = {
                     tarikh: tarikh,
                     hari: hari,
+                    scheduleType: aiSchedType,
                     cadanganTema: parsed.cadanganTema || topic,
                     slots: parsed.slots || []
                 };
@@ -2117,9 +2303,15 @@ ${slotDescriptions}`;
                 document.getElementById("rph-tema").value = lastAiGeneratedResult.cadanganTema;
             }
 
-            const existingCurrent = collectFormAsRecord().slots;
             const activeBranch = (currentUser && currentUser.branch) || selectedLoginBranch;
-            const branchTimetable = getTimetableForBranch(activeBranch);
+            const targetSchedType = lastAiGeneratedResult.scheduleType || getActiveScheduleType();
+            const edSchedSel = document.getElementById("rph-schedule-type");
+            if (edSchedSel && activeBranch !== "Kg Melayu" && (targetSchedType === "3_4" || targetSchedType === "5_6")) {
+                edSchedSel.value = targetSchedType;
+            }
+
+            const existingCurrent = collectFormAsRecord().slots;
+            const branchTimetable = getTimetableForBranch(activeBranch, targetSchedType);
             const dayTemplate = branchTimetable[lastAiGeneratedResult.hari] || [];
 
             const mergedSlots = dayTemplate.map(tpl => {
@@ -2596,6 +2788,8 @@ ${slotDescriptions}`;
             document.getElementById("cfg-teachers-list").value = (cfg.teachers || []).join(", ");
             document.getElementById("cfg-leader-name").value = cfg.leaderName || "";
             document.getElementById("cfg-gas-url").value = cfg.gasWebAppUrl || "";
+            const geminiKeyEl = document.getElementById("cfg-gemini-api-key");
+            if (geminiKeyEl) geminiKeyEl.value = localStorage.getItem("erph_kp2026_gemini_api_key") || "";
         }
 
         function closeSettingsModal() {
@@ -2609,20 +2803,26 @@ ${slotDescriptions}`;
             const leader = document.getElementById("cfg-leader-name").value.trim();
             const gasUrl = document.getElementById("cfg-gas-url").value.trim();
             const applyUrlAll = document.getElementById("cfg-apply-url-all").checked;
+            const geminiKeyEl = document.getElementById("cfg-gemini-api-key");
+            if (geminiKeyEl) {
+                localStorage.setItem("erph_kp2026_gemini_api_key", geminiKeyEl.value.trim());
+            }
 
-            const teachers = teachersRaw.split(",").map(s => s.trim()).filter(Boolean);
+            const teachersArr = teachersRaw
+                .split(",")
+                .map(t => t.trim())
+                .filter(Boolean);
 
-            branchesConfig[branchName] = {
-                institutionName: inst || `Tadika Alfaqeh Kidz — Cawangan ${branchName}`,
-                teachers: teachers,
-                leaderName: leader,
-                gasWebAppUrl: gasUrl
-            };
-
-            if (applyUrlAll) {
+            const cfg = getBranchConfig(branchName);
+            cfg.institutionName = inst || DEFAULT_BRANCHES_CONFIG[branchName].institutionName;
+            cfg.teachers = teachersArr;
+            cfg.leaderName = leader;
+            if (applyUrlAll && gasUrl) {
                 BRANCH_NAMES.forEach(b => {
                     branchesConfig[b].gasWebAppUrl = gasUrl;
                 });
+            } else if (gasUrl) {
+                cfg.gasWebAppUrl = gasUrl;
             }
 
             saveAppConfigToStorage();
