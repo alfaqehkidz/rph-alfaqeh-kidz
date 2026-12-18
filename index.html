@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -995,7 +994,7 @@ function getOrCreateConfigSheet() {
         };
 
         const DEFAULT_GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxURGEMSfGi663P31Si2KovWSkBtaGprPQKRr6tYphR0kgTUYQvKl-8jT_f3mSbl9ma/exec";
-        const DEFAULT_GEMINI_API_KEY = "AQ.Ab8RN6ILQNRarHt8JRou7UibyUojYXn80uajwOeUZbAUgVrg-w";
+        const DEFAULT_GEMINI_API_KEY = "AQ.Ab8RN6LRauTr1NctXP3g2zr9LlxUHbLxS6lLLg0xTiBO5Y25zw";
 
         const DEFAULT_BRANCHES_CONFIG = {
             "Kg Melayu": {
@@ -2220,9 +2219,6 @@ ${slotDescriptions}`;
                 const data = await response.json();
                 if (!response.ok || data.error) {
                     const errMsg = data?.error?.message || `Ralat API (${response.status})`;
-                    if (errMsg.toLowerCase().includes("permission denied") || errMsg.toLowerCase().includes("api key")) {
-                        throw new Error("Sila masukkan Gemini API Key yang sah di menu Tetapan (ikon gear) untuk guna di GitHub Pages.");
-                    }
                     throw new Error(errMsg);
                 }
                 const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
