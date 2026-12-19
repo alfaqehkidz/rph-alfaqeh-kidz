@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -141,6 +142,7 @@
                             <option value="BRP">Cawangan BRP</option>
                             <option value="DK">Cawangan DK</option>
                             <option value="DK (Bangunan Kedai)">Cawangan DK (Bangunan Kedai)</option>
+                            <option value="Villa Putra">Cawangan Villa Putra</option>
                         </select>
                         <i class="fa-solid fa-building-user absolute left-3.5 top-3.5 text-indigo-600"></i>
                         <i class="fa-solid fa-chevron-down absolute right-3.5 top-3.5 text-indigo-400 text-xs pointer-events-none"></i>
@@ -161,8 +163,9 @@
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-1.5">
                             <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Pilih Nama Guru</label>
-                            <button type="button" onclick="toggleQuickAddTeacher()" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
-                                <i class="fa-solid fa-user-plus"></i> + Tambah Guru
+                            <button type="button" onclick="toggleQuickAddTeacher()" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/70 text-[11px] font-bold text-indigo-700 hover:text-indigo-900 transition flex items-center gap-1.5 shrink-0">
+                                <i class="fa-solid fa-user-plus text-[10px]"></i>
+                                <span>Tambah Guru</span>
                             </button>
                         </div>
                         <div class="relative">
@@ -173,71 +176,56 @@
                         </div>
 
                         <!-- Kotak Tambah Nama Guru Pantas di Login -->
-                        <div id="quick-add-teacher-box" class="hidden mt-2.5 p-3 rounded-xl bg-indigo-50 border border-indigo-200 space-y-2 fade-in">
+                        <div id="quick-add-teacher-box" class="hidden mt-2.5 p-3 rounded-xl bg-indigo-50 border border-indigo-200 space-y-2.5 fade-in">
                             <label class="block text-[11px] font-bold text-indigo-800">Tambah Nama Cikgu Baharu (<span id="quick-add-branch-label">Kg Melayu</span>):</label>
-                            <div class="flex gap-2">
-                                <input type="text" id="quick-teacher-name-input" placeholder="Taip nama penuh cikgu..." class="flex-1 px-3 py-2 rounded-lg border border-indigo-300 bg-white text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
-                                <button type="button" onclick="quickAddTeacherFromLogin()" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0">Simpan</button>
-                            </div>
+                            <input type="text" id="quick-teacher-name-input" placeholder="Taip nama penuh cikgu..." class="w-full px-3 py-2.5 rounded-lg border border-indigo-300 bg-white text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <button type="button" onclick="quickAddTeacherFromLogin()" class="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-floppy-disk"></i> Simpan Nama Guru
+                            </button>
                         </div>
                     </div>
 
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Kata Laluan Guru</label>
-                        <div class="relative">
-                            <input type="password" id="login-teacher-password" placeholder="Masukkan kata laluan (12345)" required class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
-                            <i class="fa-solid fa-lock absolute left-3.5 top-3.5 text-slate-400"></i>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white font-bold text-sm shadow-lg shadow-indigo-500/30 transition transform active:scale-[0.99] flex items-center justify-center gap-2">
-                        <span>Masuk ke Ruang Kerja Guru</span>
-                        <i class="fa-solid fa-arrow-right"></i>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-right-to-bracket"></i> Masuk sebagai Guru
                     </button>
                 </form>
 
                 <!-- Borang Login Leader -->
-                <form id="leader-login-form" onsubmit="handleLeaderLogin(event)" class="space-y-4 hidden">
+                <form id="leader-login-form" onsubmit="handleLeaderLogin(event)" class="hidden space-y-4">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-1.5">
                             <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Nama Leader / Penyemak</label>
-                            <button type="button" onclick="toggleQuickAddLeader()" class="px-2.5 py-1 rounded-lg bg-teal-50 text-xs font-bold text-teal-600 hover:text-teal-800 flex items-center gap-1">
-                                <i class="fa-solid fa-user-pen"></i> Tetapkan Leader
+                            <button type="button" onclick="toggleQuickAddLeader()" class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200/70 text-[11px] font-bold text-teal-700 hover:text-teal-900 transition flex items-center gap-1.5 shrink-0">
+                                <i class="fa-solid fa-user-gear text-[10px]"></i>
+                                <span>Tetapkan Leader</span>
                             </button>
                         </div>
                         <div class="relative">
-                            <input type="text" id="login-leader-name" readonly placeholder="Tiada nama Leader ditetapkan" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold text-slate-700 outline-none">
-                            <i class="fa-solid fa-user-check absolute left-3.5 top-3.5 text-teal-600"></i>
+                            <input type="text" id="login-leader-name" readonly class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-slate-700 outline-none">
+                            <i class="fa-solid fa-user-shield absolute left-3.5 top-3.5 text-teal-600"></i>
                         </div>
 
-                        <!-- Kotak Tetapkan Nama Leader Pantas di Login -->
-                        <div id="quick-add-leader-box" class="hidden mt-2.5 p-3 rounded-xl bg-teal-50 border border-teal-200 space-y-2 fade-in">
+                        <div id="quick-add-leader-box" class="hidden mt-2.5 p-3 rounded-xl bg-teal-50 border border-teal-200 space-y-2.5 fade-in">
                             <label class="block text-[11px] font-bold text-teal-800">Tetapkan Nama Leader (<span id="quick-leader-branch-label">Kg Melayu</span>):</label>
-                            <div class="flex gap-2">
-                                <input type="text" id="quick-leader-name-input" placeholder="Taip nama penuh Leader..." class="flex-1 px-3 py-2 rounded-lg border border-teal-300 bg-white text-sm font-medium focus:ring-2 focus:ring-teal-500 outline-none">
-                                <button type="button" onclick="quickSaveLeaderFromLogin()" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shrink-0">Simpan</button>
-                            </div>
+                            <input type="text" id="quick-leader-name-input" placeholder="Taip nama penuh Leader..." class="w-full px-3 py-2.5 rounded-lg border border-teal-300 bg-white text-sm font-medium focus:ring-2 focus:ring-teal-500 outline-none">
+                            <button type="button" onclick="quickSaveLeaderFromLogin()" class="w-full py-2.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-floppy-disk"></i> Simpan Nama Leader
+                            </button>
                         </div>
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Kata Laluan Leader</label>
                         <div class="relative">
-                            <input type="password" id="login-leader-password" placeholder="Masukkan kata laluan Leader" required class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none">
+                            <input type="password" id="login-leader-password" placeholder="Masukkan kata laluan Leader..." required class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-sm font-medium focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none">
                             <i class="fa-solid fa-key absolute left-3.5 top-3.5 text-slate-400"></i>
                         </div>
                     </div>
 
-                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-bold text-sm shadow-lg shadow-teal-500/30 transition transform active:scale-[0.99] flex items-center justify-center gap-2">
-                        <span>Masuk ke Panel Pengesahan</span>
-                        <i class="fa-solid fa-shield-halved"></i>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm shadow-lg shadow-teal-500/25 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-shield-halved"></i> Masuk sebagai Leader
                     </button>
                 </form>
-
-                <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-                    <span><i class="fa-solid fa-database mr-1 text-emerald-500"></i> Auto-Simpan & Cloud</span>
-                    <button type="button" onclick="openSettingsModal()" class="text-indigo-600 hover:underline font-semibold">Tetapan Lanjut</button>
-                </div>
             </div>
         </div>
     </div>
@@ -245,133 +233,116 @@
     <!-- ===================================================================== -->
     <!-- SKRIN 2: RUANG KERJA UTAMA (GURU & LEADER)                            -->
     <!-- ===================================================================== -->
-    <div id="app-workspace" class="hidden flex-col min-h-screen pb-20 sm:pb-0">
-
-        <!-- BAR NAVIGASI ATAS (Disembunyikan semasa mencetak) -->
-        <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
-            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-                <div class="flex items-center justify-between py-2.5 sm:py-3 gap-2">
-                    <!-- Logo & Nama Institusi -->
-                    <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                        <div id="header-role-icon" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
-                            <i class="fa-solid fa-shapes text-base sm:text-lg"></i>
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 leading-tight truncate">e-RPH <span class="text-indigo-600">KP2026</span></h1>
-                                <span id="header-role-badge" class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-indigo-100 text-indigo-700 shrink-0">GURU</span>
-                            </div>
-                            <p id="header-institution-subtitle" class="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Tadika Alfaqeh Kidz</p>
-                        </div>
+    <div id="app-workspace" class="hidden min-h-screen flex-col pb-20 md:pb-8">
+        <!-- Header Utama -->
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div id="header-role-icon" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                        <i class="fa-solid fa-chalkboard-user text-base sm:text-lg"></i>
                     </div>
-
-                    <!-- Info Pengguna & Tindakan Pantas -->
-                    <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
-                        <button type="button" onclick="syncFromGoogleSheets(true)" title="Tarik Data Terkini (Sync)" class="w-9 h-9 sm:w-auto sm:px-3 sm:py-2 rounded-xl text-slate-600 hover:bg-slate-100 border border-slate-200 transition text-xs font-semibold flex items-center justify-center gap-1.5">
-                            <i id="sync-icon" class="fa-solid fa-rotate"></i>
-                            <span class="hidden md:inline">Segerak</span>
-                        </button>
-
-                        <button type="button" onclick="openSettingsModal()" title="Tetapan" class="w-9 h-9 sm:w-auto sm:p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 border border-slate-200 transition flex items-center justify-center">
-                            <i class="fa-solid fa-gear"></i>
-                        </button>
-
-                        <div class="hidden sm:block h-6 w-px bg-slate-200 mx-0.5"></div>
-
-                        <div class="text-right hidden sm:block">
-                            <p id="header-user-name" class="text-xs font-bold text-slate-800">Guru</p>
-                            <p class="text-[11px] text-slate-400">Sesi Aktif</p>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">e-RPH KP2026</h1>
+                            <span id="header-role-badge" class="hidden sm:inline-block px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-indigo-100 text-indigo-700 shrink-0">GURU</span>
                         </div>
-
-                        <button type="button" onclick="logoutUser()" title="Log Keluar" class="px-2.5 sm:px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold border border-rose-200 transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-right-from-bracket"></i>
-                            <span class="hidden sm:inline">Keluar</span>
-                        </button>
+                        <p id="header-institution-subtitle" class="text-[10px] sm:text-xs text-slate-500 truncate">Tadika Alfaqeh Kidz</p>
                     </div>
                 </div>
 
-                <!-- Bar Status Mini Telefon (2 Baris Kemas Tanpa Bertindih) -->
-                <div id="mobile-user-strip" class="sm:hidden flex flex-col gap-1 py-1.5 px-2.5 mb-2 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] leading-tight">
-                    <div class="flex items-center gap-1.5 font-bold text-slate-700 truncate">
-                        <i class="fa-solid fa-user-circle text-indigo-600 shrink-0"></i>
-                        <span id="mobile-user-name" class="truncate">Guru</span>
-                    </div>
-                    <div id="mobile-autosave-text" class="text-[10px] text-emerald-600 font-semibold flex items-center gap-1">
-                        <i class="fa-solid fa-cloud-check shrink-0"></i>
-                        <span>Auto-Simpan Aktif</span>
-                    </div>
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <span id="header-user-name" class="hidden md:inline-block text-xs font-bold text-slate-700 mr-2"></span>
+                    <button type="button" onclick="syncFromGoogleSheets(true)" title="Segerak Google Sheets" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition">
+                        <i id="sync-icon" class="fa-solid fa-rotate text-sm"></i>
+                    </button>
+                    <button type="button" onclick="openSettingsModal()" title="Tetapan" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition">
+                        <i class="fa-solid fa-gear text-sm"></i>
+                    </button>
+                    <button type="button" onclick="logoutUser()" class="px-3 h-9 sm:h-10 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span class="hidden sm:inline">Keluar</span>
+                    </button>
                 </div>
+            </div>
 
-                <!-- NAVIGASI TAB GURU DESKTOP -->
-                <nav id="teacher-nav-tabs" class="hidden sm:flex gap-1.5 overflow-x-auto pb-2 pt-1">
-                    <button type="button" onclick="switchTeacherTab('editor')" id="tab-btn-editor" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap bg-indigo-600 text-white shadow-sm transition">
-                        <i class="fa-solid fa-pen-to-square"></i> Isi RPH
-                    </button>
-                    <button type="button" onclick="switchTeacherTab('ai')" id="tab-btn-ai" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100 transition">
-                        <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> Penjana AI RPH
-                    </button>
-                    <button type="button" onclick="switchTeacherTab('print')" id="tab-btn-print" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100 transition">
-                        <i class="fa-solid fa-print text-emerald-600"></i> Paparan Cetak
-                    </button>
-                    <button type="button" onclick="switchTeacherTab('records')" id="tab-btn-records" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100 transition">
-                        <i class="fa-solid fa-folder-open text-sky-600"></i> Rekod Saya
-                        <span id="teacher-record-count" class="ml-1 px-2 py-0.5 text-[10px] rounded-full bg-slate-200 text-slate-700">0</span>
-                    </button>
-                </nav>
+            <!-- Bar Pengguna Mudah Alih -->
+            <div id="mobile-user-strip" class="hidden md:hidden px-3 py-1.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                <span id="mobile-user-name" class="font-bold text-slate-700 truncate"></span>
+                <span id="mobile-autosave-text" class="text-emerald-600 font-semibold flex items-center gap-1 shrink-0">
+                    <i class="fa-solid fa-cloud-check"></i><span>Auto-simpan Aktif</span>
+                </span>
+            </div>
+
+            <!-- Navigasi Tab Desktop (Mod Guru) -->
+            <div id="teacher-nav-tabs" class="hidden max-w-7xl mx-auto px-3 sm:px-6 pb-2.5 pt-1 hidden md:flex items-center gap-2 overflow-x-auto">
+                <button type="button" id="tab-btn-editor" onclick="switchTeacherTab('editor')" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap bg-indigo-600 text-white shadow-sm transition">
+                    <i class="fa-solid fa-pen-to-square"></i> Isi RPH
+                </button>
+                <button type="button" id="tab-btn-ai" onclick="switchTeacherTab('ai')" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100 transition">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Penjana AI RPH
+                </button>
+                <button type="button" id="tab-btn-print" onclick="switchTeacherTab('print')" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100 transition">
+                    <i class="fa-solid fa-print"></i> Cetak / PDF
+                </button>
+                <button type="button" id="tab-btn-records" onclick="switchTeacherTab('records')" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100 transition">
+                    <i class="fa-solid fa-folder-open"></i> Rekod Saya
+                    <span id="teacher-record-count" class="px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-extrabold">0</span>
+                </button>
             </div>
         </header>
 
-        <!-- BAR NAVIGASI BAWAH KHUSUS TELEFON (GURU) -->
-        <nav id="mobile-bottom-nav" class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] grid grid-cols-4 px-1 py-1.5 no-print">
-            <button type="button" onclick="switchTeacherTab('editor')" id="mob-tab-btn-editor" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-indigo-600 bg-indigo-50/80 font-bold transition">
+        <!-- Navigasi Bawah Mudah Alih (Mod Guru) -->
+        <nav id="mobile-bottom-nav" class="hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 px-2 py-1.5 grid grid-cols-4 gap-1 no-print shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+            <button type="button" id="mob-tab-btn-editor" onclick="switchTeacherTab('editor')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-indigo-600 bg-indigo-50/90 font-bold transition">
                 <i class="fa-solid fa-pen-to-square text-base mb-0.5"></i>
                 <span class="text-[10px]">Isi RPH</span>
             </button>
-            <button type="button" onclick="switchTeacherTab('ai')" id="mob-tab-btn-ai" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold transition">
-                <i class="fa-solid fa-wand-magic-sparkles text-base mb-0.5 text-amber-500"></i>
+            <button type="button" id="mob-tab-btn-ai" onclick="switchTeacherTab('ai')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold transition">
+                <i class="fa-solid fa-wand-magic-sparkles text-base mb-0.5"></i>
                 <span class="text-[10px]">AI RPH</span>
             </button>
-            <button type="button" onclick="switchTeacherTab('print')" id="mob-tab-btn-print" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold transition">
-                <i class="fa-solid fa-print text-base mb-0.5 text-emerald-600"></i>
+            <button type="button" id="mob-tab-btn-print" onclick="switchTeacherTab('print')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold transition">
+                <i class="fa-solid fa-print text-base mb-0.5"></i>
                 <span class="text-[10px]">Cetak</span>
             </button>
-            <button type="button" onclick="switchTeacherTab('records')" id="mob-tab-btn-records" class="relative flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold transition">
-                <i class="fa-solid fa-folder-open text-base mb-0.5 text-sky-600"></i>
+            <button type="button" id="mob-tab-btn-records" onclick="switchTeacherTab('records')" class="relative flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold transition">
+                <i class="fa-solid fa-folder-open text-base mb-0.5"></i>
                 <span class="text-[10px]">Rekod</span>
-                <span id="mobile-teacher-record-count" class="absolute top-1 right-4 px-1.5 py-0.2 text-[9px] font-extrabold rounded-full bg-indigo-600 text-white">0</span>
+                <span id="mobile-teacher-record-count" class="absolute top-0.5 right-3 px-1.5 py-0.2 rounded-full bg-indigo-600 text-white text-[9px] font-bold">0</span>
             </button>
         </nav>
 
-        <!-- KANDUNGAN UTAMA -->
-        <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
-
+        <!-- Kandungan Utama -->
+        <main class="max-w-7xl mx-auto w-full px-3 sm:px-6 py-4 sm:py-6 flex-1">
             <!-- ================================================================= -->
-            <!-- MOD GURU 1: TAB ISI RPH (EDITOR JADUAL WAKTU RASMI)               -->
+            <!-- MOD GURU 1: EDITOR RPH HARIAN                                     -->
             <!-- ================================================================= -->
             <section id="teacher-section-editor" class="space-y-4 sm:space-y-6 fade-in no-print">
-
-                <!-- Banner Status Ulasan Leader (Jika ada ulasan / perlu baiki) -->
+                <!-- Banner Ulasan Leader -->
                 <div id="editor-review-banner" class="hidden rounded-2xl p-4 border flex items-start gap-3">
                     <i id="editor-review-icon" class="fa-solid fa-circle-info text-lg mt-0.5"></i>
-                    <div class="flex-1">
-                        <h4 id="editor-review-title" class="text-sm font-bold">Status Semakan Leader</h4>
-                        <p id="editor-review-comment" class="text-xs mt-1 whitespace-pre-line"></p>
+                    <div>
+                        <h4 id="editor-review-title" class="text-sm font-extrabold">Status Semakan Leader</h4>
+                        <p id="editor-review-comment" class="text-xs mt-0.5"></p>
                     </div>
                 </div>
 
                 <!-- Kad Maklumat Asas RPH -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4 sm:mb-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
                         <div>
-                            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Maklumat Rancangan Pengajaran Harian</h2>
-                            <p id="editor-schedule-subtitle" class="text-xs text-slate-500">Susunan slot waktu mengikut jadual rasmi Prasekolah KP2026</p>
+                            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Borang e-RPH Harian (KP2026)</h2>
+                            <p id="editor-schedule-subtitle" class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Susunan slot waktu rasmi mengikut cawangan • KP2026</p>
                         </div>
-                        <div class="grid grid-cols-2 sm:flex gap-2 w-full sm:w-auto">
-                            <button type="button" onclick="resetNewRphForm()" class="px-3.5 py-2.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-file-circle-plus"></i> RPH Baharu
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="resetNewRphForm()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-file-circle-plus"></i> Baharu
                             </button>
-                            <button type="button" onclick="saveRphRecord()" class="px-4 py-2.5 sm:py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-floppy-disk"></i> Simpan Cloud
+                            <button type="button" onclick="previewAndPrintCurrent()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                                <i class="fa-solid fa-print"></i> Cetak
+                            </button>
+                            <button type="button" onclick="saveRphRecord()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                                <i class="fa-solid fa-floppy-disk"></i> Simpan RPH
                             </button>
                         </div>
                     </div>
@@ -434,23 +405,57 @@
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Bekas Slot Jadual Waktu Harian Dinamik -->
-                <div id="schedule-slots-container" class="space-y-4"></div>
-
-                <!-- Bar Tindakan Bawah Editor -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <p class="text-xs text-slate-500"><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i> Semua perubahan disimpan secara automatik sebagai draf tempatan.</p>
-                    <div class="grid grid-cols-2 sm:flex gap-2 w-full sm:w-auto">
-                        <button type="button" onclick="previewAndPrintCurrent()" class="px-4 py-3 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-print"></i> Paparan Cetak
-                        </button>
-                        <button type="button" onclick="saveRphRecord()" class="px-5 py-3 sm:py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-md transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-cloud-arrow-up"></i> Hantar & Simpan
-                        </button>
+                    <!-- Panel Rujukan Modul 12 Months Developmental Journey 3 Tahun -->
+                    <div id="journey-3t-panel" class="hidden mt-4 p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-book-open-reader"></i></span>
+                                <div>
+                                    <h3 class="text-xs sm:text-sm font-extrabold text-amber-950">Modul 12 Months Developmental Journey — 3 Tahun</h3>
+                                    <p class="text-[11px] text-amber-800">Explore • Play • Learn • Grow (Alfaqeh Kidz)</p>
+                                </div>
+                            </div>
+                            <span id="journey-3t-theme-badge" class="inline-block px-2.5 py-1 rounded-full bg-amber-200/80 text-amber-950 text-[10px] font-extrabold">Tema: Happy at School</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                            <select id="journey-3t-month" onchange="updateJourney3TPreview()" class="px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-amber-500">
+                                <option value="JANUARI">JANUARI — Happy at School</option>
+                                <option value="FEBRUARI">FEBRUARI — All About Me</option>
+                                <option value="MAC">MAC — Move My Body</option>
+                                <option value="APRIL">APRIL — Let's Talk</option>
+                                <option value="MEI">MEI — My Magical Fingers</option>
+                                <option value="JUN">JUN — My Feelings, My Friends</option>
+                                <option value="JULAI">JULAI — Little Scientists</option>
+                                <option value="OGOS">OGOS — Little Thinkers</option>
+                                <option value="SEPTEMBER">SEPTEMBER — Little Readers</option>
+                                <option value="OKTOBER">OKTOBER — Little Mathematicians</option>
+                                <option value="NOVEMBER">NOVEMBER — Yes, I Can!</option>
+                                <option value="DISEMBER">DISEMBER — Look How I've Grown!</option>
+                            </select>
+                            <select id="journey-3t-week" onchange="updateJourney3TPreview()" class="px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-amber-500">
+                                <option value="1">Minggu 1</option>
+                                <option value="2">Minggu 2</option>
+                                <option value="3">Minggu 3</option>
+                                <option value="4">Minggu 4</option>
+                            </select>
+                            <select id="journey-3t-day" onchange="updateJourney3TPreview()" class="px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-amber-500">
+                                <option value="ISNIN">ISNIN (Aktiviti Utama)</option>
+                                <option value="SELASA">SELASA (Motor Halus)</option>
+                                <option value="RABU">RABU (Motor Kasar)</option>
+                                <option value="KHAMIS">KHAMIS (Sosioemosi)</option>
+                                <option value="JUMAAT">JUMAAT (Kemahiran Hidup & Nilai Islam)</option>
+                            </select>
+                            <button type="button" onclick="applyJourney3TToEditor()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-bolt"></i> Muatkan ke Editor
+                            </button>
+                        </div>
+                        <div id="journey-3t-preview" class="text-[11px] text-amber-950 bg-white/80 rounded-xl p-2.5 border border-amber-200/80"></div>
                     </div>
                 </div>
+
+                <!-- Bekas Kad Slot Jadual Waktu Harian -->
+                <div id="schedule-slots-container" class="space-y-4"></div>
             </section>
 
             <!-- ================================================================= -->
@@ -773,7 +778,7 @@
         <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl fade-in">
             <div class="p-4 sm:p-5 bg-slate-900 text-white flex items-center justify-between">
                 <div>
-                    <h3 class="text-base font-extrabold">Tetapan 5 Cawangan Tadika Alfaqeh Kidz</h3>
+                    <h3 class="text-base font-extrabold">Tetapan 6 Cawangan Tadika Alfaqeh Kidz</h3>
                     <p class="text-xs text-slate-300">Urus Senarai Cikgu, Leader & URL Google Sheets setiap cawangan</p>
                 </div>
                 <button type="button" onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
@@ -791,6 +796,7 @@
                         <option value="BRP">Cawangan BRP</option>
                         <option value="DK">Cawangan DK</option>
                         <option value="DK (Bangunan Kedai)">Cawangan DK (Bangunan Kedai)</option>
+                        <option value="Villa Putra">Cawangan Villa Putra</option>
                     </select>
                 </div>
 
@@ -819,7 +825,7 @@
                     <input type="url" id="cfg-gas-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-indigo-500 outline-none">
                     <label class="inline-flex items-center gap-2 mt-2 text-xs text-slate-600 cursor-pointer">
                         <input type="checkbox" id="cfg-apply-url-all" checked class="rounded text-indigo-600">
-                        <span>Gunakan Web App URL ini untuk kesemua 5 cawangan Tadika Alfaqeh Kidz</span>
+                        <span>Gunakan Web App URL ini untuk kesemua 6 cawangan Tadika Alfaqeh Kidz</span>
                     </label>
                 </div>
 
@@ -985,7 +991,8 @@ function getOrCreateConfigSheet() {
             "U19",
             "BRP",
             "DK",
-            "DK (Bangunan Kedai)"
+            "DK (Bangunan Kedai)",
+            "Villa Putra"
         ];
 
         const GLOBAL_AUTH = {
@@ -1023,6 +1030,12 @@ function getOrCreateConfigSheet() {
             },
             "DK (Bangunan Kedai)": {
                 institutionName: "Tadika Alfaqeh Kidz — Cawangan DK (Bangunan Kedai)",
+                teachers: [],
+                leaderName: "",
+                gasWebAppUrl: DEFAULT_GAS_WEB_APP_URL
+            },
+            "Villa Putra": {
+                institutionName: "Tadika Alfaqeh Kidz — Cawangan Villa Putra",
                 teachers: [],
                 leaderName: "",
                 gasWebAppUrl: DEFAULT_GAS_WEB_APP_URL
@@ -1196,10 +1209,544 @@ function getOrCreateConfigSheet() {
             ]
         };
 
+        // Pangkalan Data Modul Rasmi: 12 Months Developmental Journey 3 Tahun (Alfaqeh Kidz)
+        const JOURNEY_3T_DATA = {
+            "JANUARI": {
+                tema: "Happy at School",
+                fokus: "Adaptasi, rasa selamat & rutin",
+                weeks: {
+                    1: {
+                        tajuk: "Minggu 1 - My School",
+                        ISNIN: { akt: "Magic School Bus", bidang: "Kognitif / Bahasa dan Literasi", obj: "Mengenali ruang tadika dan rasa selamat", bahan: "Pinggan kertas", langkah: "1. Susun pelajar seperti di dalam bas.\n2. Guru jadi pemandu.\n3. Singgah di stesen kelas dan rak beg.\n4. Murid melambai di setiap hentian.\nSoalan: Nak cuba? Apa yang kamu lihat atau buat?", hasil: "Mengenali ruang tadika dan rasa selamat. Variasi: Guru tunjuk dahulu; murid cuba sendiri jika bersedia." },
+                        SELASA: { akt: "Rainbow Paper Party", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Meramas dan menampal dengan koordinasi", bahan: "Kertas warna, gam", langkah: "1. Ramas kertas menjadi bebola besar.\n2. Pilih warna.\n3. Tampal pada pelangi besar.\nSoalan: Nak cuba? Apa yang kamu lihat atau buat?", hasil: "Meramas dan menampal dengan koordinasi." },
+                        RABU: { akt: "Rainbow Footsteps", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Berjalan dengan yakin", bahan: "Tapak kaki kertas, pita lantai", langkah: "1. Lekat tapak kaki dengan kemas.\n2. Berjalan mengikut jejak.\n3. Berhenti dan tepuk tangan.", hasil: "Berjalan dengan yakin." },
+                        KHAMIS: { akt: "Teddy Needs a Friend", bidang: "Sosioemosi", obj: "Mengenali perasaan dan menunjukkan empati", bahan: "Patung beruang", langkah: "1. Lakonkan teddy sedih.\n2. Murid memilih cara menyapa @ menenangkan teddy.\n3. Namakan perasaan.", hasil: "Mengenali perasaan dan menunjukkan empati." },
+                        JUMAAT: { akt: "Toy Rescue Mission", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mengemas bersama guru", bahan: "Bakul, permainan besar", langkah: "1. Berikan misi mencari permainan.\n2. Bawa ke bakul.\n3. Ucap alhamdulillah selepas mengemas.", hasil: "Mengemas bersama guru." }
+                    },
+                    2: {
+                        tajuk: "Minggu 2 - My Lovely Teacher",
+                        ISNIN: { akt: "Peekaboo Teacher", bidang: "Kognitif / Bahasa dan Literasi", obj: "Berinteraksi dengan guru", bahan: "Kain kecil", langkah: "1. Guru tutup wajah sendiri.\n2. Tanya Where is teacher?\n3. Buka sambil senyum.\n4. Sebut nama murid.", hasil: "Berinteraksi dengan guru." },
+                        SELASA: { akt: "Colourful Paper Party", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Menggunakan jari untuk mengoyak dan menampal", bahan: "Kertas warna, gam tidak toksik", langkah: "1. Tunjuk cara koyak.\n2. Murid koyak kertas.\n3. Pilih warna dan tampal.", hasil: "Menggunakan jari untuk mengoyak dan menampal." },
+                        RABU: { akt: "Animal Parade", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Meniru pergerakan haiwan", bahan: "Tiada", langkah: "1. Tiru gajah berjalan.\n2. Arnab melompat.\n3. Kucing merangkak.", hasil: "Meniru pergerakan haiwan." },
+                        KHAMIS: { akt: "Funny Face Mirror", bidang: "Sosioemosi", obj: "Mengenali emosi asas", bahan: "Cermin keselamatan", langkah: "1. Tunjuk wajah gembira.\n2. Murid lihat wajah sendiri.\n3. Cuba ekspresi sedih dan terkejut.", hasil: "Mengenali emosi asas." },
+                        JUMAAT: { akt: "Thank You Teacher", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Menunjukkan penghargaan", bahan: "Kertas, krayon", langkah: "1. Conteng bebas.\n2. Bantu murid serahkan hasil kepada guru.\n3. Modelkan ucapan terima kasih.", hasil: "Menunjukkan penghargaan." }
+                    },
+                    3: {
+                        tajuk: "Minggu 3 - My Wonderful Classroom",
+                        ISNIN: { akt: "Classroom Treasure Hunt", bidang: "Kognitif / Bahasa dan Literasi", obj: "Mengenali ruang dan objek kelas", bahan: "Permainan kelas", langkah: "1. Letak permainan di tempat mudah dilihat.\n2. Beri arahan mencari.\n3. Murid bawa objek dan namakan.", hasil: "Mengenali ruang dan objek kelas." },
+                        SELASA: { akt: "Super Cup Tower", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Menyusun objek dengan koordinasi tangan", bahan: "Cawan plastik", langkah: "1. Tunjuk cara menyusun.\n2. Murid susun tiga cawan.\n3. Tambah jika mampu.", hasil: "Menyusun objek dengan koordinasi tangan." },
+                        RABU: { akt: "Little Tunnel Adventure", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Merangkak dengan yakin", bahan: "Kotak besar tanpa kokot", langkah: "1. Pastikan kedua hujung terbuka.\n2. Tunjuk merangkak.\n3. Murid lalu seorang demi seorang.", hasil: "Merangkak dengan yakin." },
+                        KHAMIS: { akt: "Friendship Ball", bidang: "Sosioemosi", obj: "Berinteraksi secara bergilir", bahan: "Bola lembut", langkah: "1. Duduk berpasangan.\n2. Tunjuk cara golek.\n3. Bimbing menunggu giliran.", hasil: "Berinteraksi secara bergilir." },
+                        JUMAAT: { akt: "My Things, My Place", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mengenali dan menyimpan barang sendiri", bahan: "Beg, kasut, rak", langkah: "1. Cari beg sendiri.\n2. Tunjuk tempat simpan.\n3. Susun kasut.", hasil: "Mengenali dan menyimpan barang sendiri." }
+                    },
+                    4: {
+                        tajuk: "Minggu 4 - My Happy Routine",
+                        ISNIN: { akt: "Teddy Goes to School", bidang: "Kognitif / Bahasa dan Literasi", obj: "Mengenali rutin harian", bahan: "Patung, beg, sudu", langkah: "1. Lakonkan Teddy tiba.\n2. Simpan beg.\n3. Makan dan bermain.", hasil: "Mengenali rutin harian." },
+                        SELASA: { akt: "Magic Sponge", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Menguatkan genggaman", bahan: "Span, air, mangkuk", langkah: "1. Sediakan sedikit air.\n2. Celup span dan picit.\n3. Pindah air ke mangkuk lain.", hasil: "Menguatkan genggaman." },
+                        RABU: { akt: "Freeze Dance Party", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mengawal pergerakan badan", bahan: "Muzik", langkah: "1. Main lagu.\n2. Murid bergerak bebas.\n3. Hentikan muzik, murid berhenti.", hasil: "Mengawal pergerakan badan." },
+                        KHAMIS: { akt: "Happy or Sad?", bidang: "Sosioemosi", obj: "Menyatakan perasaan", bahan: "Kertas, krayon", langkah: "1. Lukis wajah gembira dan sedih.\n2. Murid tiru.\n3. Tanya perasaan.", hasil: "Menyatakan perasaan." },
+                        JUMAAT: { akt: "Bubble Hands", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mengamalkan kebersihan tangan", bahan: "Air, sabun", langkah: "1. Basahkan tangan.\n2. Gosok sabun sambil menyanyi.\n3. Bilas dan keringkan.", hasil: "Mengamalkan kebersihan tangan." }
+                    }
+                }
+            },
+            "FEBRUARI": {
+                tema: "All About Me",
+                fokus: "Diri saya & pengurusan diri",
+                weeks: {
+                    1: {
+                        tajuk: "Minggu 1 - This Is Me",
+                        ISNIN: { akt: "Baby Spa", bidang: "Kognitif / Bahasa dan Literasi", obj: "Mengenali anggota dan penjagaan diri", bahan: "Patung, besen, kain", langkah: "1. Namakan anggota patung.\n2. Basuh dengan sedikit air.\n3. Lap dan selimutkan.", hasil: "Mengenali anggota dan penjagaan diri." },
+                        SELASA: { akt: "Little Laundry", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Menguatkan genggaman", bahan: "Kain kecil, besen, air", langkah: "1. Celup kain.\n2. Perah dengan dua tangan.\n3. Letak pada rak rendah.", hasil: "Menguatkan genggaman." },
+                        RABU: { akt: "Super Delivery Hero", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mengimbang badan ketika membawa barang", bahan: "Bakul, permainan ringan", langkah: "1. Bawa bakul melalui laluan pendek.\n2. Hantar barang ke stesen.\n3. Kembali berjalan.", hasil: "Mengimbang badan ketika membawa barang." },
+                        KHAMIS: { akt: "Friendship Café", bidang: "Sosioemosi", obj: "Berinteraksi dengan sopan", bahan: "Pinggan & cawan plastik", langkah: "1. Lakonkan pelanggan dan pelayan.\n2. Minta cawan.\n3. Ucap terima kasih.", hasil: "Berinteraksi dengan sopan." },
+                        JUMAAT: { akt: "Super Clean Heroes", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Menjaga kebersihan", bahan: "Kain lembap", langkah: "1. Tunjuk cara mengelap meja.\n2. Murid lap ruang sendiri.\n3. Simpan kain.", hasil: "Menjaga kebersihan." }
+                    },
+                    2: {
+                        tajuk: "Minggu 2 - My Personal Belongings",
+                        ISNIN: { akt: "Find My Treasure", bidang: "Kognitif / Bahasa dan Literasi", obj: "Mengenali barang sendiri", bahan: "Beg, kasut, botol", langkah: "1. Susun barang.\n2. Murid cari miliknya.\n3. Pulangkan ke tempat asal.", hasil: "Mengenali barang sendiri." },
+                        SELASA: { akt: "Zip Zip Hooray", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Mengawal jari ketika menarik zip", bahan: "Beg murid", langkah: "1. Tunjuk cara buka zip.\n2. Murid cuba buka dan tutup.", hasil: "Mengawal jari ketika menarik zip." },
+                        RABU: { akt: "Delivery Hero", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Berjalan sambil membawa objek", bahan: "Bakul, beg ringan", langkah: "1. Tunjuk destinasi.\n2. Murid bawa barang ringan ke tempat ditetapkan.", hasil: "Berjalan sambil membawa objek." },
+                        KHAMIS: { akt: "Mine and Yours", bidang: "Sosioemosi", obj: "Menghormati barang rakan", bahan: "Barangan murid", langkah: "1. Kenal pasti barang sendiri dan rakan.\n2. Modelkan meminta izin.", hasil: "Menghormati barang rakan." },
+                        JUMAAT: { akt: "My Shoe Station", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mencuba mengurus kasut sendiri", bahan: "Kasut, rak", langkah: "1. Cari pasangan kasut.\n2. Susun di rak.\n3. Cuba memakai kasut dengan bantuan.", hasil: "Mencuba mengurus kasut sendiri." }
+                    },
+                    3: {
+                        tajuk: "Minggu 3 - Clean and Healthy",
+                        ISNIN: { akt: "Teddy's Bath Time", bidang: "Kognitif / Bahasa dan Literasi", obj: "Mengenali rutin membersihkan diri", bahan: "Patung, air, kain", langkah: "1. Tunjuk Teddy.\n2. Basahkan kain dan lap patung.\n3. Keringkan.", hasil: "Mengenali rutin membersihkan diri." },
+                        SELASA: { akt: "Brush Brush Brush", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Mengawal pergerakan tangan", bahan: "Berus bersih, gambar gigi besar", langkah: "1. Tunjuk gerakan berus.\n2. Murid meniru pada gambar.", hasil: "Mengawal pergerakan tangan." },
+                        RABU: { akt: "Germs Go Away", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Bergerak dan membawa objek dengan terkawal", bahan: "Bola lembut, bakul", langkah: "1. Letak bola di ruang selamat.\n2. Murid ambil dan bawa ke bakul.", hasil: "Bergerak dan membawa objek dengan terkawal." },
+                        KHAMIS: { akt: "Caring for Teddy", bidang: "Sosioemosi", obj: "Menunjukkan empati melalui lakonan", bahan: "Patung, kain", langkah: "1. Lakonkan Teddy kurang sihat.\n2. Murid selimutkan dan pujuk Teddy.", hasil: "Menunjukkan empati melalui lakonan." },
+                        JUMAAT: { akt: "Little Cleaning Crew", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Membantu menjaga kebersihan", bahan: "Kain lembap", langkah: "1. Tunjuk cara lap meja.\n2. Murid lap kawasan kecil dan simpan kain.", hasil: "Membantu menjaga kebersihan." }
+                    },
+                    4: {
+                        tajuk: "Minggu 4 - I Can Do It",
+                        ISNIN: { akt: "Little Café", bidang: "Kognitif / Bahasa dan Literasi", obj: "Membuat pilihan dan bermain imaginatif", bahan: "Cawan, pinggan plastik", langkah: "1. Susun hidangan olok-olok.\n2. Murid memilih dan menghidang.", hasil: "Membuat pilihan dan bermain imaginatif." },
+                        SELASA: { akt: "Open Sesame", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Menggunakan kedua tangan untuk membuka bekas", bahan: "Bekas plastik", langkah: "1. Tunjuk cara membuka bekas.\n2. Murid cuba buka dan tutup.", hasil: "Menggunakan kedua tangan untuk membuka bekas." },
+                        RABU: { akt: "Carry and Balance", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mengimbang badan ketika membawa objek", bahan: "Dulang ringan, blok besar", langkah: "1. Letak blok di dulang.\n2. Bawa melalui laluan pendek.", hasil: "Mengimbang badan ketika membawa objek." },
+                        KHAMIS: { akt: "I Can Try Again", bidang: "Sosioemosi", obj: "Mencuba semula dengan sokongan", bahan: "Blok", langkah: "1. Bina menara.\n2. Jika jatuh, tenangkan murid dan galakkan bina semula.", hasil: "Mencuba semula dengan sokongan." },
+                        JUMAAT: { akt: "Little Water Server", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mencuba menuang air dengan terkawal", bahan: "Cawan, air", langkah: "1. Tunjuk cara menuang sedikit air.\n2. Murid cuba dengan bantuan dan lap tumpahan.", hasil: "Mencuba menuang air dengan terkawal." }
+                    }
+                }
+            },
+            "MAC": {
+                tema: "Move My Body",
+                fokus: "Tubuh badan & gross motor",
+                weeks: {
+                    1: {
+                        tajuk: "Minggu 1 - My Body",
+                        ISNIN: { akt: "Animal Safari", bidang: "Kognitif / Bahasa dan Literasi", obj: "Mengenali cara tubuh bergerak", bahan: "Tiada", langkah: "1. Guru lakonkan gajah, kucing dan arnab.\n2. Murid meneka dan meniru gerakan.", hasil: "Mengenali cara tubuh bergerak." },
+                        SELASA: { akt: "Dinosaur Tracks", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Mengawal tekanan jari", bahan: "Doh permainan", langkah: "1. Tekan jari pada doh untuk membuat jejak.\n2. Ramas dan ulang.", hasil: "Mengawal tekanan jari." },
+                        RABU: { akt: "Mini Ninja Warrior", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Menggabungkan pergerakan asas", bahan: "Pita lantai, kusyen rata", langkah: "1. Berjalan atas garisan.\n2. Langkah melepasi kusyen rendah.\n3. Merangkak di ruang lapang.", hasil: "Menggabungkan pergerakan asas." },
+                        KHAMIS: { akt: "Rescue Buddy", bidang: "Sosioemosi", obj: "Meminta dan menawarkan bantuan", bahan: "Patung lembut", langkah: "1. Lakonkan patung memerlukan bantuan.\n2. Murid meminta bantuan rakan.", hasil: "Meminta dan menawarkan bantuan." },
+                        JUMAAT: { akt: "Healthy Hero", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mengenali keperluan rehat dan air", bahan: "Air, cawan sendiri", langkah: "1. Berhenti selepas bergerak.\n2. Minum air dan ucap alhamdulillah.", hasil: "Mengenali keperluan rehat dan air." }
+                    },
+                    2: {
+                        tajuk: "Minggu 2 - Walk and Jump",
+                        ISNIN: { akt: "Animal Walk", bidang: "Kognitif / Bahasa dan Literasi", obj: "Meniru gaya berjalan", bahan: "Tiada", langkah: "1. Tiru langkah gajah dan itik di ruang lapang.", hasil: "Meniru gaya berjalan." },
+                        SELASA: { akt: "Footprint Art", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Mengenali bentuk kaki", bahan: "Kertas, krayon", langkah: "1. Guru lukis tapak kaki.\n2. Murid warna bebas.", hasil: "Mengenali bentuk kaki." },
+                        RABU: { akt: "Jumping Islands", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mencuba lompatan", bahan: "Pita lantai", langkah: "1. Tampal dua tanda rata.\n2. Murid melompat atau melangkah antara tanda.", hasil: "Mencuba lompatan." },
+                        KHAMIS: { akt: "I Can Try", bidang: "Sosioemosi", obj: "Menerima sokongan ketika mencuba", bahan: "Tiada", langkah: "1. Guru melakonkan gagal melompat.\n2. Sebut cuba lagi.", hasil: "Menerima sokongan ketika mencuba." },
+                        JUMAAT: { akt: "Jump Stars", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mencuba lompat atau langkah", bahan: "Pita lantai", langkah: "1. Lompat di tempat atau melangkah antara tanda.", hasil: "Mencuba lompat atau langkah." }
+                    },
+                    3: {
+                        tajuk: "Minggu 3 - Balance and Move",
+                        ISNIN: { akt: "Line Walk", bidang: "Kognitif / Bahasa dan Literasi", obj: "Mencuba imbangan", bahan: "Pita lantai", langkah: "1. Berjalan perlahan atas garisan lebar.", hasil: "Mencuba imbangan." },
+                        SELASA: { akt: "Road Art", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Menggerakkan tangan sepanjang garis", bahan: "Kertas, krayon", langkah: "1. Lukis jalan panjang.\n2. Murid conteng mengikut laluan.", hasil: "Menggerakkan tangan sepanjang garis." },
+                        RABU: { akt: "Balance Trail", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mengawal keseimbangan", bahan: "Pita lantai", langkah: "1. Buat garisan pendek.\n2. Murid berjalan perlahan dan berhenti di hujung.", hasil: "Mengawal keseimbangan." },
+                        KHAMIS: { akt: "Help Me Please", bidang: "Sosioemosi", obj: "Meminta bantuan", bahan: "Tiada", langkah: "1. Guru tunjuk aksi meminta bantuan.\n2. Latih sebut tolong atau isyarat.", hasil: "Meminta bantuan." },
+                        JUMAAT: { akt: "Safe Walking", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Bergerak tanpa menolak", bahan: "Tiada", langkah: "1. Berlatih berjalan perlahan dan memberi ruang kepada rakan.", hasil: "Bergerak tanpa menolak." }
+                    },
+                    4: {
+                        tajuk: "Minggu 4 - Roll Throw Kick",
+                        ISNIN: { akt: "Roll Ball", bidang: "Kognitif / Bahasa dan Literasi", obj: "Menggolek ke arah rakan", bahan: "Bola lembut", langkah: "1. Duduk dan golek bola kepada rakan.", hasil: "Menggolek ke arah rakan." },
+                        SELASA: { akt: "Ball Painting", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Mengawal gerakan bola", bahan: "Bola, cat, kertas", langkah: "1. Golek bola bercat di atas kertas dalam dulang.", hasil: "Mengawal gerakan bola." },
+                        RABU: { akt: "Bottle Bowling", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Menggolek bola ke sasaran", bahan: "Bola lembut, botol plastik kosong", langkah: "1. Susun tiga botol.\n2. Murid golek bola dari tanda.", hasil: "Menggolek bola ke sasaran." },
+                        KHAMIS: { akt: "Cheer My Friend", bidang: "Sosioemosi", obj: "Menghargai usaha rakan", bahan: "Tiada", langkah: "1. Guru tunjuk tepukan lembut.\n2. Beri pujian tanpa membandingkan.", hasil: "Menghargai usaha rakan." },
+                        JUMAAT: { akt: "Mini Sports", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Menyertai satu stesen", bahan: "Bola, pita", langkah: "1. Ulang berjalan, golek dan tendang mengikut pilihan.", hasil: "Menyertai satu stesen." }
+                    }
+                }
+            },
+            "APRIL": {
+                tema: "Let's Talk",
+                fokus: "Bahasa & komunikasi",
+                weeks: {
+                    1: {
+                        tajuk: "Minggu 1 - Listen To Me",
+                        ISNIN: { akt: "Puppet Theatre", bidang: "Kognitif / Bahasa dan Literasi", obj: "Berkomunikasi dengan yakin", bahan: "Patung tangan", langkah: "1. Patung menyapa dan tanya nama.\n2. Murid menjawab dengan perkataan atau isyarat.", hasil: "Berkomunikasi dengan yakin." },
+                        SELASA: { akt: "Talking Fingers", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Mengawal krayon sambil menamakan objek", bahan: "Kertas, krayon besar", langkah: "1. Conteng wajah.\n2. Tunjuk mata dan mulut.\n3. Namakan bahagian.", hasil: "Mengawal krayon sambil menamakan objek." },
+                        RABU: { akt: "Sound Safari", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mengikut arahan bunyi", bahan: "Tiada", langkah: "1. Guru buat bunyi haiwan.\n2. Murid bergerak dan berhenti apabila senyap.", hasil: "Mengikut arahan bunyi." },
+                        KHAMIS: { akt: "Magic Microphone", bidang: "Sosioemosi", obj: "Mendengar dan menyatakan pilihan", bahan: "Gulungan kadbod besar", langkah: "1. Guru bercakap melalui mikrofon olok-olok.\n2. Murid bergilir menyatakan pilihan.", hasil: "Mendengar dan menyatakan pilihan." },
+                        JUMAAT: { akt: "Magic Words", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Menggunakan kata sopan", bahan: "Patung", langkah: "1. Lakonkan meminta bantuan.\n2. Murid cuba sebut tolong dan terima kasih.", hasil: "Menggunakan kata sopan." }
+                    },
+                    2: {
+                        tajuk: "Minggu 2 - My First Words",
+                        ISNIN: { akt: "Find and Say", bidang: "Kognitif / Bahasa dan Literasi", obj: "Menunjuk atau menamakan objek", bahan: "Mainan besar", langkah: "1. Cari satu mainan.\n2. Guru sebut nama dan murid cuba ikut.", hasil: "Menunjuk atau menamakan objek." },
+                        SELASA: { akt: "Picture Drawing", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Mengaitkan gambar dengan objek", bahan: "Kertas, krayon", langkah: "1. Guru lukis bola dan cawan.\n2. Murid pilih gambar untuk warna.", hasil: "Mengaitkan gambar dengan objek." },
+                        RABU: { akt: "Picture Delivery", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Berjalan membawa objek", bahan: "Kad gambar besar, bakul", langkah: "1. Letak bakul di hujung laluan.\n2. Murid bawa satu kad dan berjalan kembali.", hasil: "Berjalan membawa objek." },
+                        KHAMIS: { akt: "Show My Favourite", bidang: "Sosioemosi", obj: "Menyatakan pilihan", bahan: "Dua gambar", langkah: "1. Tunjuk dua gambar.\n2. Murid memilih dan guru menyebut pilihan.", hasil: "Menyatakan pilihan." },
+                        JUMAAT: { akt: "Magic Words", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Meniru perkataan sopan", bahan: "Tiada", langkah: "1. Lakon meminta dan menerima bantuan.\n2. Model tolong dan terima kasih.", hasil: "Meniru perkataan sopan." }
+                    },
+                    3: {
+                        tajuk: "Minggu 3 - Let's Talk",
+                        ISNIN: { akt: "Action Words", bidang: "Kognitif / Bahasa dan Literasi", obj: "Memadankan aksi dengan perkataan", bahan: "Tiada", langkah: "1. Tiru aksi makan, minum dan tidur sambil menyebut kata kerja.", hasil: "Memadankan aksi dengan perkataan." },
+                        SELASA: { akt: "Talking Face", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Memberi respons kepada dialog", bahan: "Kertas, krayon", langkah: "1. Lukis wajah.\n2. Guru model dialog ringkas.", hasil: "Memberi respons kepada dialog." },
+                        RABU: { akt: "Action Parade", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Meniru aksi mudah", bahan: "Tiada", langkah: "1. Guru sebut jalan, lompat, duduk.\n2. Murid meniru satu aksi pada satu masa.", hasil: "Meniru aksi mudah." },
+                        KHAMIS: { akt: "I Want Please", bidang: "Sosioemosi", obj: "Menyatakan kehendak", bahan: "Dua permainan", langkah: "1. Tawarkan dua permainan.\n2. Murid menunjuk atau menyebut mahu.", hasil: "Menyatakan kehendak." },
+                        JUMAAT: { akt: "Ask Permission", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mencuba meminta izin", bahan: "Mainan", langkah: "1. Guru model boleh saya pinjam.\n2. Murid berlatih bergilir.", hasil: "Mencuba meminta izin." }
+                    },
+                    4: {
+                        tajuk: "Minggu 4 - Story Time",
+                        ISNIN: { akt: "Act the Story", bidang: "Kognitif / Bahasa dan Literasi", obj: "Meniru aksi cerita", bahan: "Buku", langkah: "1. Baca cerita ringkas.\n2. Tiru aksi watak.", hasil: "Meniru aksi cerita." },
+                        SELASA: { akt: "Story Drawing", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Menunjuk watak cerita", bahan: "Kertas, krayon", langkah: "1. Lukis satu watak.\n2. Murid warna bebas.", hasil: "Menunjuk watak cerita." },
+                        RABU: { akt: "Story Adventure", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Menggabung pergerakan mudah", bahan: "Pita lantai", langkah: "1. Ceritakan arnab berjalan dan melompat.\n2. Murid meniru aksi.", hasil: "Menggabung pergerakan mudah." },
+                        KHAMIS: { akt: "Story Feelings", bidang: "Sosioemosi", obj: "Mengenali perasaan watak", bahan: "Tiada", langkah: "1. Ceritakan watak kehilangan mainan.\n2. Murid pilih wajah sedih atau gembira.", hasil: "Mengenali perasaan watak." },
+                        JUMAAT: { akt: "Little Storyteller", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Berkongsi perhatian pada gambar", bahan: "Buku", langkah: "1. Murid pilih halaman.\n2. Guru bantu ceritakan gambar.", hasil: "Berkongsi perhatian pada gambar." }
+                    }
+                }
+            },
+            "MEI": {
+                tema: "My Magical Fingers",
+                fokus: "Fine motor & koordinasi",
+                weeks: {
+                    1: {
+                        tajuk: "Minggu 1 - Squeeze and Tear",
+                        ISNIN: { akt: "Little Pizza Chef", bidang: "Kognitif / Bahasa dan Literasi", obj: "Menggunakan kedua-dua tangan", bahan: "Doh permainan", langkah: "1. Ratakan doh.\n2. Tekan bentuk besar.\n3. Lakonkan menyediakan pizza.", hasil: "Menggunakan kedua-dua tangan." },
+                        SELASA: { akt: "Sponge Bakery", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Mengawal genggaman dan tekanan", bahan: "Span besar, cat tidak toksik, kertas", langkah: "1. Celup span.\n2. Cap pada kertas.\n3. Ulang dengan warna lain.", hasil: "Mengawal genggaman dan tekanan." },
+                        RABU: { akt: "Colour Delivery", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Koordinasi badan dan mata", bahan: "Bola lembut, bakul", langkah: "1. Ambil bola.\n2. Berjalan ke bakul sewarna.\n3. Letakkan bola.", hasil: "Koordinasi badan dan mata." },
+                        KHAMIS: { akt: "Our Big Picture", bidang: "Sosioemosi", obj: "Bekerjasama tanpa berebut", bahan: "Kertas besar, krayon", langkah: "1. Murid menconteng bersama.\n2. Guru bantu berkongsi ruang dan warna.", hasil: "Bekerjasama tanpa berebut." },
+                        JUMAAT: { akt: "Little Helper Hands", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mengurus bahan sendiri", bahan: "Kain, bakul", langkah: "1. Lipat kain secara mudah.\n2. Masukkan ke bakul.", hasil: "Mengurus bahan sendiri." }
+                    },
+                    2: {
+                        tajuk: "Minggu 2 - Pick and Drop",
+                        ISNIN: { akt: "Pick Up", bidang: "Kognitif / Bahasa dan Literasi", obj: "Memindahkan bola", bahan: "Bola besar, bakul", langkah: "1. Ambil bola satu demi satu.\n2. Masukkan ke dalam bakul.", hasil: "Memindahkan bola." },
+                        SELASA: { akt: "Paper Collage", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Menampal satu cebisan", bahan: "Kertas, gam", langkah: "1. Tampal cebisan besar pada kertas.", hasil: "Menampal satu cebisan." },
+                        RABU: { akt: "Cup Delivery", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mengawal pergerakan membawa objek", bahan: "Cawan plastik, bakul", langkah: "1. Bawa cawan kosong satu demi satu ke bakul.", hasil: "Mengawal pergerakan membawa objek." },
+                        KHAMIS: { akt: "My Turn to Build", bidang: "Sosioemosi", obj: "Cuba bergilir", bahan: "Cawan / objek kelas", langkah: "1. Dua murid tambah satu cawan setiap giliran.", hasil: "Cuba bergilir." },
+                        JUMAAT: { akt: "Open Close", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mengendalikan penutup", bahan: "Bekas plastik", langkah: "1. Buka dan tutup penutup mudah.", hasil: "Mengendalikan penutup." }
+                    },
+                    3: {
+                        tajuk: "Minggu 3 - My Creative Hands",
+                        ISNIN: { akt: "Finger Song", bidang: "Kognitif / Bahasa dan Literasi", obj: "Meniru aksi jari", bahan: "Tiada", langkah: "1. Gerakkan jari mengikut lagu ringkas.", hasil: "Meniru aksi jari." },
+                        SELASA: { akt: "Finger Paint", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Mencuba menghasilkan tanda", bahan: "Cat, kertas", langkah: "1. Pilih warna.\n2. Buat tanda dengan jari atau span.", hasil: "Mencuba menghasilkan tanda." },
+                        RABU: { akt: "Sponge Relay", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Bergerak sambil membawa objek", bahan: "Span kering, bakul", langkah: "1. Ambil span besar dan berjalan ke bakul.", hasil: "Bergerak sambil membawa objek." },
+                        KHAMIS: { akt: "Proud of My Art", bidang: "Sosioemosi", obj: "Menghargai usaha sendiri", bahan: "Hasil seni murid", langkah: "1. Murid pilih hasil seni sendiri.\n2. Guru puji usaha.", hasil: "Menghargai usaha sendiri." },
+                        JUMAAT: { akt: "Fold Towel", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mencuba melipat", bahan: "Tuala", langkah: "1. Guru lipat dua.\n2. Murid cuba ikut.", hasil: "Mencuba melipat." }
+                    },
+                    4: {
+                        tajuk: "Minggu 4 - Let's Scribble",
+                        ISNIN: { akt: "Air Drawing", bidang: "Kognitif / Bahasa dan Literasi", obj: "Meniru garis", bahan: "Tiada", langkah: "1. Lukis garis besar di udara dengan tangan.", hasil: "Meniru garis." },
+                        SELASA: { akt: "Free Scribble", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Membuat tanda sendiri", bahan: "Krayon tebal, kertas", langkah: "1. Pilih krayon tebal dan conteng bebas.", hasil: "Membuat tanda sendiri." },
+                        RABU: { akt: "Rainbow Road", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mengikut laluan", bahan: "Pita lantai", langkah: "1. Buat laluan lurus dan lengkung.\n2. Murid ikut laluan perlahan.", hasil: "Mengikut laluan." },
+                        KHAMIS: { akt: "Try Again Together", bidang: "Sosioemosi", obj: "Mencuba semula", bahan: "Blok / cawan", langkah: "1. Bina menara dan jatuhkan.\n2. Tarik nafas dan bina semula.", hasil: "Mencuba semula." },
+                        JUMAAT: { akt: "Art Gallery", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Menunjukkan hasil sendiri", bahan: "Hasil kerja", langkah: "1. Murid pilih satu karya untuk dipamerkan.", hasil: "Menunjukkan hasil sendiri." }
+                    }
+                }
+            },
+            "JUN": {
+                tema: "My Feelings, My Friends",
+                fokus: "Emosi & hubungan sosial",
+                weeks: {
+                    1: {
+                        tajuk: "Minggu 1 - My Feelings",
+                        ISNIN: { akt: "Emotion Monster", bidang: "Kognitif / Bahasa dan Literasi", obj: "Mengenali emosi asas", bahan: "Kertas, krayon", langkah: "1. Lukis wajah gembira dan sedih.\n2. Murid pilih dan namakan emosi.", hasil: "Mengenali emosi asas." },
+                        SELASA: { akt: "Happy Heart", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Mengawal tangan dan menyatakan pilihan", bahan: "Kertas besar, krayon", langkah: "1. Conteng bentuk hati.\n2. Pilih warna dan tunjuk kepada rakan.", hasil: "Mengawal tangan dan menyatakan pilihan." },
+                        RABU: { akt: "Friendship Train", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mengawal pergerakan dalam kumpulan", bahan: "Tiada", langkah: "1. Berjalan sebaris tanpa menarik rakan.\n2. Berhenti di stesen.", hasil: "Mengawal pergerakan dalam kumpulan." },
+                        KHAMIS: { akt: "Calm Like a Flower", bidang: "Sosioemosi", obj: "Mencuba strategi menenangkan diri", bahan: "Tiada", langkah: "1. Guru tunjuk menghidu bunga imaginasi dan menghembus perlahan.", hasil: "Mencuba strategi menenangkan diri." },
+                        JUMAAT: { akt: "Kindness Mission", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Menunjukkan kerjasama", bahan: "Bakul, permainan", langkah: "1. Pilih permainan untuk dikemas bersama rakan. Ucap terima kasih.", hasil: "Menunjukkan kerjasama." }
+                    },
+                    2: {
+                        tajuk: "Minggu 2 - Calm My Body",
+                        ISNIN: { akt: "Flower Breathing", bidang: "Kognitif / Bahasa dan Literasi", obj: "Mencuba nafas perlahan", bahan: "Tiada", langkah: "1. Pura-pura hidu bunga dan hembus perlahan.", hasil: "Mencuba nafas perlahan." },
+                        SELASA: { akt: "Calm Colours", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Memilih cara menenangkan diri", bahan: "Kertas, krayon", langkah: "1. Conteng perlahan dengan warna pilihan.", hasil: "Memilih cara menenangkan diri." },
+                        RABU: { akt: "Slow Motion Safari", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mengawal kelajuan badan", bahan: "Tiada", langkah: "1. Berjalan perlahan seperti kura-kura.\n2. Berhenti dan duduk.", hasil: "Mengawal kelajuan badan." },
+                        KHAMIS: { akt: "Calm Like a Flower", bidang: "Sosioemosi", obj: "Mencuba strategi menenangkan diri", bahan: "Tiada", langkah: "1. Model menghidu bunga khayalan dan meniup perlahan.", hasil: "Mencuba strategi menenangkan diri." },
+                        JUMAAT: { akt: "Sorry Friend", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mencuba respons baik", bahan: "Mainan", langkah: "1. Lakon mainan terjatuh.\n2. Model maaf dan membaiki keadaan.", hasil: "Mencuba respons baik." }
+                    },
+                    3: {
+                        tajuk: "Minggu 3 - My Friends",
+                        ISNIN: { akt: "Partner Ball", bidang: "Kognitif / Bahasa dan Literasi", obj: "Menghantar bola kepada rakan", bahan: "Bola", langkah: "1. Golek bola berpasangan dengan bimbingan guru.", hasil: "Menghantar bola kepada rakan." },
+                        SELASA: { akt: "Together Art", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Bermain berdekatan rakan", bahan: "Kertas, krayon", langkah: "1. Dua murid conteng pada ruang berasingan satu kertas.", hasil: "Bermain berdekatan rakan." },
+                        RABU: { akt: "Friendship Train", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Bergerak dalam kumpulan", bahan: "Pita lantai", langkah: "1. Berjalan sebaris dengan jarak selamat dan tukar pemimpin.", hasil: "Bergerak dalam kumpulan." },
+                        KHAMIS: { akt: "Hello My Friend", bidang: "Sosioemosi", obj: "Memulakan interaksi sosial", bahan: "Tiada", langkah: "1. Model melambai dan menyebut nama.", hasil: "Memulakan interaksi sosial." },
+                        JUMAAT: { akt: "Help Clean", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Menyertai tugas bersama", bahan: "Bakul, mainan", langkah: "1. Kemas bersama rakan.", hasil: "Menyertai tugas bersama." }
+                    },
+                    4: {
+                        tajuk: "Minggu 4 - Sharing and Caring",
+                        ISNIN: { akt: "Pass Ball", bidang: "Kognitif / Bahasa dan Literasi", obj: "Mencuba menunggu giliran", bahan: "Bola", langkah: "1. Hantar bola mengikut giliran pendek.", hasil: "Mencuba menunggu giliran." },
+                        SELASA: { akt: "Shared Colours", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Mencuba berkongsi bahan", bahan: "Kertas, krayon", langkah: "1. Sediakan krayon mencukupi dan model bertukar.", hasil: "Mencuba berkongsi bahan." },
+                        RABU: { akt: "Partner Ball", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Menggolek bola terkawal", bahan: "Bola lembut", langkah: "1. Dua murid duduk berhadapan dan golek bola perlahan.", hasil: "Menggolek bola terkawal." },
+                        KHAMIS: { akt: "Sharing Basket", bidang: "Sosioemosi", obj: "Belajar berkongsi", bahan: "Dua permainan besar", langkah: "1. Murid pilih dan bertukar apabila bersedia.", hasil: "Belajar berkongsi." },
+                        JUMAAT: { akt: "Kindness Day", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Melakukan satu tindakan membantu", bahan: "Tiada", langkah: "1. Pilih tugas membantu seperti mengambil buku atau mengemas.", hasil: "Melakukan satu tindakan membantu." }
+                    }
+                }
+            },
+            "JULAI": {
+                tema: "Little Scientists",
+                fokus: "Sensory & exploration",
+                weeks: {
+                    1: {
+                        tajuk: "Minggu 1 - Touch and Feel",
+                        ISNIN: { akt: "Rainbow Rain", bidang: "Kognitif / Bahasa dan Literasi", obj: "Meneroka perubahan visual", bahan: "Cawan plastik, air berwarna makanan", langkah: "1. Guru tuang air perlahan.\n2. Perhatikan warna dan bunyi.", hasil: "Meneroka perubahan visual." },
+                        SELASA: { akt: "Little Car Wash", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Menguatkan genggaman sambil meneroka basah dan kering", bahan: "Kereta mainan besar, span, air", langkah: "1. Celup span, perah, dan lap kereta.", hasil: "Menguatkan genggaman." },
+                        RABU: { akt: "Nature Detective Walk", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Meneroka alam sambil bergerak", bahan: "Daun besar selamat", langkah: "1. Berjalan mencari daun bersama guru dan lihat tekstur.", hasil: "Meneroka alam sambil bergerak." },
+                        KHAMIS: { akt: "Texture Friends", bidang: "Sosioemosi", obj: "Menyatakan pilihan dan menghormati batas", bahan: "Kain lembut dan kasar", langkah: "1. Murid memilih kain dan menghormati pilihan rakan.", hasil: "Menyatakan pilihan." },
+                        JUMAAT: { akt: "Little Gardener", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Menjaga alam", bahan: "Pasu, cawan air", langkah: "1. Tuang sedikit air pada pokok dan ucap alhamdulillah.", hasil: "Menjaga alam." }
+                    },
+                    2: {
+                        tajuk: "Minggu 2 - Fun With Water",
+                        ISNIN: { akt: "Water Carry", bidang: "Kognitif / Bahasa dan Literasi", obj: "Membawa cawan terkawal", bahan: "Cawan, air cetek", langkah: "1. Bawa sedikit air jarak dekat.", hasil: "Membawa cawan terkawal." },
+                        SELASA: { akt: "Water Painting", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Memerhati perubahan", bahan: "Air, span, dulang", langkah: "1. Buat tanda basah di dulang dan lihat mengering.", hasil: "Memerhati perubahan." },
+                        RABU: { akt: "Water Delivery", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Membawa objek dengan stabil", bahan: "Cawan plastik, bakul", langkah: "1. Bawa cawan kosong ke stesen air.", hasil: "Membawa objek dengan stabil." },
+                        KHAMIS: { akt: "Explore Together", bidang: "Sosioemosi", obj: "Meneroka bersama rakan", bahan: "Bekas air cetek, objek besar", langkah: "1. Memerhati objek terapung bersama guru.", hasil: "Meneroka bersama rakan." },
+                        JUMAAT: { akt: "Save Water", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mencuba menutup paip dengan bantuan", bahan: "Paip, sabun", langkah: "1. Cuci tangan dan tutup paip selepas guna.", hasil: "Mencuba menutup paip." }
+                    },
+                    3: {
+                        tajuk: "Minggu 3 - Sounds and Smells",
+                        ISNIN: { akt: "Sound Move", bidang: "Kognitif / Bahasa dan Literasi", obj: "Memberi respons bunyi", bahan: "Tiada", langkah: "1. Bergerak ketika guru tepuk perlahan dan berhenti bila senyap.", hasil: "Memberi respons bunyi." },
+                        SELASA: { akt: "Sound Cups", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Menghasilkan bunyi", bahan: "Cawan plastik", langkah: "1. Ketuk cawan perlahan dan cuba bunyi berbeza.", hasil: "Menghasilkan bunyi." },
+                        RABU: { akt: "Sound and Stop", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mengawal gerakan mengikut bunyi", bahan: "Tiada", langkah: "1. Guru tepuk irama perlahan; berhenti apabila senyap.", hasil: "Mengawal gerakan mengikut bunyi." },
+                        KHAMIS: { akt: "Quiet or Loud", bidang: "Sosioemosi", obj: "Menyatakan keperluan deria", bahan: "Tiada", langkah: "1. Model suara perlahan dan biasa.", hasil: "Menyatakan keperluan deria." },
+                        JUMAAT: { akt: "Quiet Voice", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mencuba suara perlahan", bahan: "Tiada", langkah: "1. Model suara perlahan dalam kelas.", hasil: "Mencuba suara perlahan." }
+                    },
+                    4: {
+                        tajuk: "Minggu 4 - Explore Nature",
+                        ISNIN: { akt: "Nature Walk", bidang: "Kognitif / Bahasa dan Literasi", obj: "Menunjuk satu unsur alam", bahan: "Tiada", langkah: "1. Berjalan melihat pokok tanpa memetik sembarangan.", hasil: "Menunjuk satu unsur alam." },
+                        SELASA: { akt: "Leaf Print", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Memerhati bentuk daun", bahan: "Daun selamat, cat, kertas", langkah: "1. Guru tunjuk cap daun dan murid cuba.", hasil: "Memerhati bentuk daun." },
+                        RABU: { akt: "Nature Walk", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Berjalan terkawal di luar", bahan: "Tiada", langkah: "1. Berjalan di kawasan selamat bersama guru.", hasil: "Berjalan terkawal di luar." },
+                        KHAMIS: { akt: "Nature Buddy", bidang: "Sosioemosi", obj: "Berkongsi pengalaman", bahan: "Tiada", langkah: "1. Dua murid melihat daun bersama secara bergilir.", hasil: "Berkongsi pengalaman." },
+                        JUMAAT: { akt: "Care for Nature", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Menyertai penjagaan ruang", bahan: "Kain, bakul", langkah: "1. Kemas ruang aktiviti dan lap meja.", hasil: "Menyertai penjagaan ruang." }
+                    }
+                }
+            },
+            "OGOS": {
+                tema: "Little Thinkers",
+                fokus: "Kognitif & problem solving",
+                weeks: {
+                    1: {
+                        tajuk: "Minggu 1 - Match It",
+                        ISNIN: { akt: "Missing Treasure", bidang: "Kognitif / Bahasa dan Literasi", obj: "Mencari objek tersembunyi", bahan: "Cawan plastik, mainan besar", langkah: "1. Sorok mainan di bawah cawan.\n2. Murid mencari.", hasil: "Mencari objek tersembunyi." },
+                        SELASA: { akt: "Sock Detective", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Memadan dan mengendalikan kain", bahan: "Stoking bersih", langkah: "1. Padankan dua stoking dan masukkan ke bakul.", hasil: "Memadan kain." },
+                        RABU: { akt: "Build a Bridge", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Merancang pergerakan mudah", bahan: "Blok besar, pita lantai", langkah: "1. Bina jambatan olok-olok dan berjalan di garisan.", hasil: "Merancang pergerakan mudah." },
+                        KHAMIS: { akt: "Little Builder Team", bidang: "Sosioemosi", obj: "Menyelesaikan masalah bersama", bahan: "Blok besar", langkah: "1. Bina menara bersama secara bergilir.", hasil: "Menyelesaikan masalah bersama." },
+                        JUMAAT: { akt: "Sort and Save", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mengelas dan mengemas", bahan: "Bakul, permainan besar", langkah: "1. Asingkan permainan mengikut jenis.", hasil: "Mengelas dan mengemas." }
+                    },
+                    2: {
+                        tajuk: "Minggu 2 - Sort It",
+                        ISNIN: { akt: "Shape Hunt", bidang: "Kognitif / Bahasa dan Literasi", obj: "Menunjuk satu bentuk", bahan: "Cawan, kotak", langkah: "1. Cari objek bulat dan bersudut di kelas.", hasil: "Menunjuk satu bentuk." },
+                        SELASA: { akt: "Shape Collage", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Mengasingkan satu bentuk", bahan: "Kertas, gam", langkah: "1. Tampal bentuk besar mengikut kumpulan.", hasil: "Mengasingkan satu bentuk." },
+                        RABU: { akt: "Shape Islands", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Melangkah mengikut sasaran", bahan: "Pita lantai", langkah: "1. Buat bulatan dan petak rata. Langkah masuk/keluar.", hasil: "Melangkah mengikut sasaran." },
+                        KHAMIS: { akt: "Sort Together", bidang: "Sosioemosi", obj: "Bekerjasama", bahan: "Blok besar", langkah: "1. Dua murid mengasingkan blok besar.", hasil: "Bekerjasama." },
+                        JUMAAT: { akt: "Toy Home", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mengasingkan jenis mainan", bahan: "Mainan, bakul", langkah: "1. Simpan bola dan blok dalam bakul berlainan.", hasil: "Mengasingkan jenis mainan." }
+                    },
+                    3: {
+                        tajuk: "Minggu 3 - Stack and Build",
+                        ISNIN: { akt: "Carry Blocks", bidang: "Kognitif / Bahasa dan Literasi", obj: "Memindahkan blok untuk binaan", bahan: "Blok, bakul", langkah: "1. Bawa blok satu demi satu ke ruang binaan.", hasil: "Memindahkan blok." },
+                        SELASA: { akt: "House Art", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Menyusun bentuk", bahan: "Kertas, gam", langkah: "1. Tampal bentuk besar menjadi rumah bebas.", hasil: "Menyusun bentuk." },
+                        RABU: { akt: "Block Builders", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mengangkat dan membawa objek ringan", bahan: "Blok besar, bakul", langkah: "1. Bawa blok ringan ke tempat binaan.", hasil: "Mengangkat objek ringan." },
+                        KHAMIS: { akt: "Build Together", bidang: "Sosioemosi", obj: "Mencuba kerjasama", bahan: "Blok", langkah: "1. Dua murid bina menara bersama.", hasil: "Mencuba kerjasama." },
+                        JUMAAT: { akt: "Team Build", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Menyertai binaan bersama", bahan: "Blok", langkah: "1. Bergilir tambah blok pada menara.", hasil: "Menyertai binaan bersama." }
+                    },
+                    4: {
+                        tajuk: "Minggu 4 - Find and Solve",
+                        ISNIN: { akt: "Hidden Toy", bidang: "Kognitif / Bahasa dan Literasi", obj: "Menemui objek tersembunyi", bahan: "Kain, mainan", langkah: "1. Sembunyikan sebahagian mainan di bawah kain.", hasil: "Menemui objek tersembunyi." },
+                        SELASA: { akt: "Two Piece Picture", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Mencuba mencantum gambar", bahan: "Kertas tebal", langkah: "1. Cantum gambar besar dua bahagian.", hasil: "Mencuba mencantum gambar." },
+                        RABU: { akt: "Find and Move", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Bergerak menuju sasaran", bahan: "Permainan besar", langkah: "1. Murid berjalan mencari permainan dan kembali.", hasil: "Bergerak menuju sasaran." },
+                        KHAMIS: { akt: "What Can We Do?", bidang: "Sosioemosi", obj: "Mencuba penyelesaian dengan sokongan", bahan: "Kotak, mainan", langkah: "1. Tunjuk mainan tidak muat kotak; pilih kotak lain.", hasil: "Mencuba penyelesaian." },
+                        JUMAAT: { akt: "Try Again", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mencuba semula selepas gagal", bahan: "Blok, cawan", langkah: "1. Pilih tugasan susun dan cuba semula.", hasil: "Mencuba semula selepas gagal." }
+                    }
+                }
+            },
+            "SEPTEMBER": {
+                tema: "Little Readers",
+                fokus: "Early literacy",
+                weeks: {
+                    1: {
+                        tajuk: "Minggu 1 - I Love Books",
+                        ISNIN: { akt: "Story Basket", bidang: "Kognitif / Bahasa dan Literasi", obj: "Menghubungkan objek dengan cerita", bahan: "Buku bergambar, patung", langkah: "1. Keluarkan patung berkaitan cerita dan baca pendek.", hasil: "Menghubungkan objek dengan cerita." },
+                        SELASA: { akt: "Magic Scribble", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Meneroka tanda awal tulisan", bahan: "Kertas, krayon", langkah: "1. Conteng laluan watak cerita dan ikut dengan jari.", hasil: "Meneroka tanda awal tulisan." },
+                        RABU: { akt: "Animal Sound Hunt", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Menghubungkan gambar, bunyi dan gerak", bahan: "Gambar haiwan besar", langkah: "1. Tunjuk gambar; murid bergerak dan tiru bunyi.", hasil: "Menghubungkan gambar dan bunyi." },
+                        KHAMIS: { akt: "Picture Detective", bidang: "Sosioemosi", obj: "Berkongsi perhatian pada buku", bahan: "Buku bergambar", langkah: "1. Murid pilih gambar dan tunjuk kepada rakan.", hasil: "Berkongsi perhatian pada buku." },
+                        JUMAAT: { akt: "Book Hospital", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Menjaga bahan bacaan", bahan: "Buku, kain kering", langkah: "1. Tunjuk cara memegang buku, lap dan simpan.", hasil: "Menjaga bahan bacaan." }
+                    },
+                    2: {
+                        tajuk: "Minggu 2 - Listen to Sounds",
+                        ISNIN: { akt: "Sound Action", bidang: "Kognitif / Bahasa dan Literasi", obj: "Meniru satu bunyi", bahan: "Tiada", langkah: "1. Tiru bunyi dan aksi haiwan.", hasil: "Meniru satu bunyi." },
+                        SELASA: { akt: "Animal Drawing", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Mengaitkan gambar dan bunyi", bahan: "Kertas, krayon", langkah: "1. Guru lukis haiwan; murid warna dan tiru bunyi.", hasil: "Mengaitkan gambar dan bunyi." },
+                        RABU: { akt: "Animal Sound Moves", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Meniru pergerakan haiwan", bahan: "Tiada", langkah: "1. Guru buat bunyi haiwan; murid meniru gerakan.", hasil: "Meniru pergerakan haiwan." },
+                        KHAMIS: { akt: "My Sound Your Sound", bidang: "Sosioemosi", obj: "Menghormati giliran komunikasi", bahan: "Tiada", langkah: "1. Murid memilih bunyi; rakan mendengar.", hasil: "Menghormati giliran komunikasi." },
+                        JUMAAT: { akt: "Islamic Rhyme", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Memberi respons kepada lagu", bahan: "Tiada", langkah: "1. Nyanyi lagu ringkas tentang salam dan kasih sayang.", hasil: "Memberi respons kepada lagu." }
+                    },
+                    3: {
+                        tajuk: "Minggu 3 - Fun With Letters",
+                        ISNIN: { akt: "Letter Hunt", bidang: "Kognitif / Bahasa dan Literasi", obj: "Menunjuk bentuk sama", bahan: "Kertas, krayon", langkah: "1. Cari huruf awal nama yang sama pada kertas.", hasil: "Menunjuk bentuk sama." },
+                        SELASA: { akt: "My Letter", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Meneroka bentuk huruf", bahan: "Kertas, krayon", langkah: "1. Guru tulis huruf besar; murid conteng atau warna.", hasil: "Meneroka bentuk huruf." },
+                        RABU: { akt: "Letter Road", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mengikuti laluan dengan stabil", bahan: "Pita lantai", langkah: "1. Bina laluan bentuk garisan besar dan berjalan.", hasil: "Mengikuti laluan dengan stabil." },
+                        KHAMIS: { akt: "My Name Matters", bidang: "Sosioemosi", obj: "Membina identiti diri", bahan: "Kad nama murid", langkah: "1. Tunjuk kad nama; murid menunjuk diri.", hasil: "Membina identiti diri." },
+                        JUMAAT: { akt: "Name Card", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mengenali kad sendiri dengan bantuan", bahan: "Kertas", langkah: "1. Tunjuk nama murid bersama simbol biasa.", hasil: "Mengenali kad sendiri." }
+                    },
+                    4: {
+                        tajuk: "Minggu 4 - Picture Stories",
+                        ISNIN: { akt: "Story Move", bidang: "Kognitif / Bahasa dan Literasi", obj: "Meniru aksi watak", bahan: "Buku", langkah: "1. Tiru aksi watak dalam cerita.", hasil: "Meniru aksi watak." },
+                        SELASA: { akt: "Mini Book", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Menghasilkan tanda bermakna", bahan: "Kertas, krayon", langkah: "1. Lipat kertas dan conteng dua halaman.", hasil: "Menghasilkan tanda bermakna." },
+                        RABU: { akt: "Story Steps", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Meniru aksi cerita", bahan: "Tiada", langkah: "1. Melangkah, merangkak atau berhenti mengikut cerita.", hasil: "Meniru aksi cerita." },
+                        KHAMIS: { akt: "Choose the Ending", bidang: "Sosioemosi", obj: "Menyatakan pendapat", bahan: "Tiada", langkah: "1. Beri dua pilihan akhir cerita dan murid memilih.", hasil: "Menyatakan pendapat." },
+                        JUMAAT: { akt: "Book Day", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Berkongsi minat buku", bahan: "Buku", langkah: "1. Pilih buku kegemaran dan tunjuk gambar.", hasil: "Berkongsi minat buku." }
+                    }
+                }
+            },
+            "OKTOBER": {
+                tema: "Little Mathematicians",
+                fokus: "Early numeracy",
+                weeks: {
+                    1: {
+                        tajuk: "Minggu 1 - Let's Count",
+                        ISNIN: { akt: "Feed the Monster", bidang: "Kognitif / Bahasa dan Literasi", obj: "Memadankan kuantiti dengan sebutan", bahan: "Kotak berlubang besar, blok besar", langkah: "1. Masukkan blok sambil kira 1 hingga 3.", hasil: "Memadankan kuantiti dengan sebutan." },
+                        SELASA: { akt: "Shape Bakery", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Meneroka bentuk melalui tangan", bahan: "Doh permainan", langkah: "1. Ramas dan bentuk bulat; bandingkan saiz.", hasil: "Meneroka bentuk melalui tangan." },
+                        RABU: { akt: "Shape Islands", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mengenali bentuk sambil bergerak", bahan: "Bentuk kertas besar, pita lantai", langkah: "1. Lekat bentuk pada lantai; berjalan ke bentuk disebut.", hasil: "Mengenali bentuk sambil bergerak." },
+                        KHAMIS: { akt: "Mini Market Friends", bidang: "Sosioemosi", obj: "Bergilir dan menggunakan kuantiti mudah", bahan: "Bakul, buah mainan besar", langkah: "1. Bergilir menjadi pelanggan meminta 1 atau 2 buah.", hasil: "Bergilir dan menggunakan kuantiti mudah." },
+                        JUMAAT: { akt: "Number Delivery", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Padanan satu dengan satu", bahan: "Cawan, sudu plastik", langkah: "1. Letak satu sudu bagi setiap cawan.", hasil: "Padanan satu dengan satu." }
+                    },
+                    2: {
+                        tajuk: "Minggu 2 - Colours and Shapes",
+                        ISNIN: { akt: "Shape Walk", bidang: "Kognitif / Bahasa dan Literasi", obj: "Menunjuk satu bentuk", bahan: "Pita lantai", langkah: "1. Berjalan ke bentuk besar di lantai yang disebut.", hasil: "Menunjuk satu bentuk." },
+                        SELASA: { akt: "Shape Print", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Mengenali bentuk bulat", bahan: "Cawan, cat, kertas", langkah: "1. Cap tapak cawan untuk lihat bulatan.", hasil: "Mengenali bentuk bulat." },
+                        RABU: { akt: "Shape Walk", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mengawal arah pergerakan", bahan: "Pita lantai", langkah: "1. Berjalan mengikut laluan bulat dan lurus.", hasil: "Mengawal arah pergerakan." },
+                        KHAMIS: { akt: "Different Choices", bidang: "Sosioemosi", obj: "Menghormati pilihan", bahan: "Tiada", langkah: "1. Tawarkan dua bentuk; murid memilih.", hasil: "Menghormati pilihan." },
+                        JUMAAT: { akt: "Shapes Around", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Menunjuk bentuk pada objek", bahan: "Objek kelas", langkah: "1. Cari cawan bulat dan kotak bersudut.", hasil: "Menunjuk bentuk pada objek." }
+                    },
+                    3: {
+                        tajuk: "Minggu 3 - Big and Small",
+                        ISNIN: { akt: "Big Steps", bidang: "Kognitif / Bahasa dan Literasi", obj: "Membezakan dua aksi", bahan: "Tiada", langkah: "1. Tiru langkah besar dan kecil.", hasil: "Membezakan dua aksi." },
+                        SELASA: { akt: "Size Art", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Menunjuk saiz disebut", bahan: "Kertas, krayon", langkah: "1. Lukis bulatan besar dan kecil untuk diwarna.", hasil: "Menunjuk saiz disebut." },
+                        RABU: { akt: "Big and Small Steps", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mengubah panjang langkah", bahan: "Tiada", langkah: "1. Tunjuk langkah kecil dan besar hingga ke tanda.", hasil: "Mengubah panjang langkah." },
+                        KHAMIS: { akt: "Help With Big Things", bidang: "Sosioemosi", obj: "Meminta dan menerima bantuan", bahan: "Blok besar ringan", langkah: "1. Murid meminta bantuan jika perlu.", hasil: "Meminta dan menerima bantuan." },
+                        JUMAAT: { akt: "More Less", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Menunjuk kumpulan lebih banyak", bahan: "Blok", langkah: "1. Banding satu blok dengan tiga blok.", hasil: "Menunjuk kumpulan lebih banyak." }
+                    },
+                    4: {
+                        tajuk: "Minggu 4 - Numbers Around Me",
+                        ISNIN: { akt: "Number Hunt", bidang: "Kognitif / Bahasa dan Literasi", obj: "Menunjuk simbol sama", bahan: "Kertas", langkah: "1. Cari kad nombor 1 dan 2 yang guru tulis.", hasil: "Menunjuk simbol sama." },
+                        SELASA: { akt: "Number Art", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Meneroka simbol nombor", bahan: "Kertas, krayon", langkah: "1. Conteng atau warna angka besar pilihan.", hasil: "Meneroka simbol nombor." },
+                        RABU: { akt: "Mini Market Delivery", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Membawa objek sambil berjalan", bahan: "Bakul, blok besar", langkah: "1. Bawa barang olok-olok ke kaunter.", hasil: "Membawa objek sambil berjalan." },
+                        KHAMIS: { akt: "Market Friends", bidang: "Sosioemosi", obj: "Berkomunikasi secara sopan", bahan: "Tiada", langkah: "1. Lakon pembeli dan penjual secara bergilir.", hasil: "Berkomunikasi secara sopan." },
+                        JUMAAT: { akt: "Math Play", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Menunjukkan satu kemahiran numerasi", bahan: "Blok, cawan", langkah: "1. Ulang aktiviti kira, padan dan susun.", hasil: "Menunjukkan satu kemahiran numerasi." }
+                    }
+                }
+            },
+            "NOVEMBER": {
+                tema: "Yes, I Can!",
+                fokus: "Independence & confidence",
+                weeks: {
+                    1: {
+                        tajuk: "Minggu 1 - I Can Choose",
+                        ISNIN: { akt: "Independent Heroes", bidang: "Kognitif / Bahasa dan Literasi", obj: "Membuat pilihan dan mencuba sendiri", bahan: "Beg, kasut", langkah: "1. Pilih satu tugas menyimpan beg atau kasut.", hasil: "Membuat pilihan dan mencuba sendiri." },
+                        SELASA: { akt: "Dress Up Challenge", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Mengurus pakaian dengan bantuan", bahan: "Baju longgar, beg berzip", langkah: "1. Cuba buka zip atau sarung lengan baju.", hasil: "Mengurus pakaian dengan bantuan." },
+                        RABU: { akt: "Little Waiter", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mengimbang badan secara kendiri", bahan: "Dulang ringan, cawan kosong", langkah: "1. Bawa dulang melalui laluan pendek.", hasil: "Mengimbang badan secara kendiri." },
+                        KHAMIS: { akt: "My Own Choice", bidang: "Sosioemosi", obj: "Membina keyakinan dan autonomi", bahan: "Dua permainan besar", langkah: "1. Pilih permainan dan hormati pilihan rakan.", hasil: "Membina keyakinan dan autonomi." },
+                        JUMAAT: { akt: "Super Helper", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Melaksanakan tanggungjawab mudah", bahan: "Kain, bakul", langkah: "1. Pilih tugas mengelap atau mengemas. Ucap alhamdulillah.", hasil: "Melaksanakan tanggungjawab mudah." }
+                    },
+                    2: {
+                        tajuk: "Minggu 2 - I Can Help",
+                        ISNIN: { akt: "Little Helper", bidang: "Kognitif / Bahasa dan Literasi", obj: "Melakukan tugasan mudah", bahan: "Blok, bakul", langkah: "1. Bawa satu blok ringan kepada guru.", hasil: "Melakukan tugasan mudah." },
+                        SELASA: { akt: "Helping Art", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Menunjuk tugas yang disukai", bahan: "Kertas, krayon", langkah: "1. Lukis tangan dan guru tulis tugas pilihan murid.", hasil: "Menunjuk tugas yang disukai." },
+                        RABU: { akt: "Helper Delivery", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Membawa objek dengan terkawal", bahan: "Bakul, kain", langkah: "1. Bawa kain bersih ke bakul.", hasil: "Membawa objek dengan terkawal." },
+                        KHAMIS: { akt: "Helping Hands", bidang: "Sosioemosi", obj: "Menunjukkan sikap membantu", bahan: "Tiada", langkah: "1. Murid memilih satu tugas mengemas.", hasil: "Menunjukkan sikap membantu." },
+                        JUMAAT: { akt: "Little Gardener", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Menyertai penjagaan pokok", bahan: "Pokok, cawan", langkah: "1. Siram sedikit air dengan guru.", hasil: "Menyertai penjagaan pokok." }
+                    },
+                    3: {
+                        tajuk: "Minggu 3 - I Can Speak",
+                        ISNIN: { akt: "Follow Leader", bidang: "Kognitif / Bahasa dan Literasi", obj: "Memilih atau memimpin satu aksi", bahan: "Tiada", langkah: "1. Murid pilih aksi dan rakan meniru.", hasil: "Memilih atau memimpin satu aksi." },
+                        SELASA: { akt: "My Crown Art", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Menunjukkan hasil sendiri", bahan: "Kertas, krayon", langkah: "1. Hias gambar mahkota bebas.", hasil: "Menunjukkan hasil sendiri." },
+                        RABU: { akt: "Superhero Walk", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mengawal pergerakan badan", bahan: "Pita lantai", langkah: "1. Berjalan ke tanda dan regang tangan seperti wira.", hasil: "Mengawal pergerakan badan." },
+                        KHAMIS: { akt: "Show My Work", bidang: "Sosioemosi", obj: "Membina keyakinan", bahan: "Hasil kerja", langkah: "1. Murid memilih hasil kerja untuk ditunjukkan.", hasil: "Membina keyakinan." },
+                        JUMAAT: { akt: "I Can Try", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mencuba aksi dengan yakin", bahan: "Tiada", langkah: "1. Sebut saya boleh cuba sambil buat aksi pilihan.", hasil: "Mencuba aksi dengan yakin." }
+                    },
+                    4: {
+                        tajuk: "Minggu 4 - I Can Try",
+                        ISNIN: { akt: "My Shoes", bidang: "Kognitif / Bahasa dan Literasi", obj: "Mencuba satu langkah kendiri", bahan: "Kasut", langkah: "1. Cuba sarung kasut dengan bantuan jika perlu.", hasil: "Mencuba satu langkah kendiri." },
+                        SELASA: { akt: "My Bag", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Mencuba mengurus beg", bahan: "Beg", langkah: "1. Buka beg dan masukkan barang sendiri.", hasil: "Mencuba mengurus beg." },
+                        RABU: { akt: "Mini Obstacle Trail", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mengatasi halangan mudah", bahan: "Pita lantai, bantal rata", langkah: "1. Berjalan ikut garisan dan langkah keliling bantal.", hasil: "Mengatasi halangan mudah." },
+                        KHAMIS: { akt: "I Can Ask", bidang: "Sosioemosi", obj: "Menyatakan keperluan bantuan", bahan: "Bekas plastik", langkah: "1. Model meminta bantuan membuka bekas.", hasil: "Menyatakan keperluan bantuan." },
+                        JUMAAT: { akt: "Superstar Day", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Menunjukkan usaha kendiri", bahan: "Bahan pilihan", langkah: "1. Pilih satu kemahiran untuk ditunjukkan tanpa paksaan.", hasil: "Menunjukkan usaha kendiri." }
+                    }
+                }
+            },
+            "DISEMBER": {
+                tema: "Look How I've Grown!",
+                fokus: "Integration & mastery",
+                weeks: {
+                    1: {
+                        tajuk: "Minggu 1 - My Amazing Body",
+                        ISNIN: { akt: "Little Explorers Carnival", bidang: "Kognitif / Bahasa dan Literasi", obj: "Menggabungkan kemahiran sepanjang tahun", bahan: "Buku, blok besar, bola lembut", langkah: "1. Sediakan tiga stesen.\n2. Murid memilih dan meneroka bersama guru.", hasil: "Menggabungkan kemahiran sepanjang tahun." },
+                        SELASA: { akt: "My Art Gallery", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Menggunakan kemahiran tangan dan membuat pilihan", bahan: "Kertas, krayon", langkah: "1. Hasilkan contengan pilihan dan pamerkan.", hasil: "Menggunakan kemahiran tangan." },
+                        RABU: { akt: "Superhero Mission", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Menggabungkan keseimbangan dan koordinasi", bahan: "Pita lantai, bola lembut", langkah: "1. Berjalan atas garisan dan golek bola ke sasaran.", hasil: "Menggabungkan keseimbangan dan koordinasi." },
+                        KHAMIS: { akt: "Little Champion Circle", bidang: "Sosioemosi", obj: "Menyatakan pilihan dan menghargai rakan", bahan: "Patung lembut", langkah: "1. Kongsi aktiviti kegemaran melalui kata atau isyarat.", hasil: "Menyatakan pilihan." },
+                        JUMAAT: { akt: "Celebration of Growth", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Menghargai usaha dan mengurus bahan", bahan: "Bakul, hasil kerja murid", langkah: "1. Pilih hasil kerja, kemas bersama dan ucap alhamdulillah.", hasil: "Menghargai usaha." }
+                    },
+                    2: {
+                        tajuk: "Minggu 2 - My Amazing Mind",
+                        ISNIN: { akt: "Colour Hunt", bidang: "Kognitif / Bahasa dan Literasi", obj: "Menunjukkan padanan warna", bahan: "Blok", langkah: "1. Cari warna sama seperti contoh guru.", hasil: "Menunjukkan padanan warna." },
+                        SELASA: { akt: "Best Artwork", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Menghasilkan karya sendiri", bahan: "Kertas, krayon", langkah: "1. Pilih teknik conteng atau warna bebas.", hasil: "Menghasilkan karya sendiri." },
+                        RABU: { akt: "Colour Adventure", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Bergerak menuju sasaran", bahan: "Blok besar, bakul", langkah: "1. Cari satu blok warna pilihan dan bawa ke bakul.", hasil: "Bergerak menuju sasaran." },
+                        KHAMIS: { akt: "My Favourite Discovery", bidang: "Sosioemosi", obj: "Berkongsi pengalaman", bahan: "Objek kelas", langkah: "1. Pilih objek daripada aktiviti lalu.", hasil: "Berkongsi pengalaman." },
+                        JUMAAT: { akt: "Thinking Station", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Mencuba menyelesaikan tugasan", bahan: "Blok, cawan", langkah: "1. Pilih susun, padan atau bina menara.", hasil: "Mencuba menyelesaikan tugasan." }
+                    },
+                    3: {
+                        tajuk: "Minggu 3 - My Amazing Heart",
+                        ISNIN: { akt: "Friend Ball", bidang: "Kognitif / Bahasa dan Literasi", obj: "Menunjukkan interaksi sosial", bahan: "Bola", langkah: "1. Golek bola kepada rakan secara bergilir.", hasil: "Menunjukkan interaksi sosial." },
+                        SELASA: { akt: "Friend Art", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Menunjukkan tindakan penghargaan", bahan: "Kertas, krayon", langkah: "1. Conteng kad untuk rakan jika mahu.", hasil: "Menunjukkan tindakan penghargaan." },
+                        RABU: { akt: "Friendship Walk", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Bergerak bersama rakan", bahan: "Pita lantai", langkah: "1. Dua murid berjalan bersebelahan dengan jarak selamat.", hasil: "Bergerak bersama rakan." },
+                        KHAMIS: { akt: "My Happy Memory", bidang: "Sosioemosi", obj: "Mengingati pengalaman positif", bahan: "Hasil kerja kelas", langkah: "1. Tunjuk hasil kerja dan pilih kenangan positif.", hasil: "Mengingati pengalaman positif." },
+                        JUMAAT: { akt: "Thank You Allah", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Memberi respons kepada amalan syukur", bahan: "Tiada", langkah: "1. Sebut perkara disyukuri dan murid boleh ikut.", hasil: "Memberi respons syukur." }
+                    },
+                    4: {
+                        tajuk: "Minggu 4 - Celebrate My Growth",
+                        ISNIN: { akt: "Physical Review", bidang: "Kognitif / Bahasa dan Literasi", obj: "Menunjukkan kemajuan motor", bahan: "Bola, pita", langkah: "1. Ulang aktiviti fizikal pilihan.", hasil: "Menunjukkan kemajuan motor." },
+                        SELASA: { akt: "My Portfolio", bidang: "Fizikal dan Kesejahteraan Diri / Kreativiti", obj: "Menunjukkan pilihan sendiri", bahan: "Hasil kerja", langkah: "1. Pilih satu atau dua karya untuk fail murid.", hasil: "Menunjukkan pilihan sendiri." },
+                        RABU: { akt: "Little Explorers Carnival", bidang: "Fizikal dan Kesejahteraan Diri", obj: "Mengulang kemahiran motor pilihan", bahan: "Bola lembut, pita lantai", langkah: "1. Sediakan dua stesen berjalan dan golek bola.", hasil: "Mengulang kemahiran motor." },
+                        KHAMIS: { akt: "Look How I Have Grown", bidang: "Sosioemosi", obj: "Membina penghargaan diri", bahan: "Hasil kerja awal & terkini", langkah: "1. Tunjuk hasil kerja awal dan terkini. Puji usaha.", hasil: "Membina penghargaan diri." },
+                        JUMAAT: { akt: "Celebration", bidang: "Kerohanian, Nilai dan Kewarganegaraan / Fizikal", obj: "Menyertai penghargaan mengikut keselesaan", bahan: "Hasil kerja", langkah: "1. Pamer karya, nyanyi dan puji usaha setiap murid.", hasil: "Menyertai penghargaan." }
+                    }
+                }
+            }
+        };
+
+        function updateJourney3TVisibility() {
+            const panel = document.getElementById("journey-3t-panel");
+            if (!panel) return;
+            const activeBranch = (currentUser && currentUser.branch) || selectedLoginBranch;
+            const kelasVal = String(document.getElementById("rph-kelas")?.value || "").toLowerCase();
+            const schedType = document.getElementById("rph-schedule-type")?.value || "5_6";
+            const isClass3Tahun = (kelasVal.includes("3") || kelasVal.includes("toddler") || kelasVal.includes("playgroup")) && !kelasVal.includes("5") && !kelasVal.includes("6");
+            if (activeBranch === "Kg Melayu" || !isClass3Tahun || schedType === "5_6") {
+                panel.classList.add("hidden");
+                return;
+            }
+            panel.classList.remove("hidden");
+            updateJourney3TPreview();
+        }
+
+        function updateJourney3TPreview() {
+            const month = document.getElementById("journey-3t-month")?.value || "JANUARI";
+            const week = document.getElementById("journey-3t-week")?.value || "1";
+            const day = document.getElementById("journey-3t-day")?.value || "ISNIN";
+            const mData = JOURNEY_3T_DATA[month];
+            const wData = mData?.weeks?.[week];
+            const dData = wData?.[day];
+            const badge = document.getElementById("journey-3t-theme-badge");
+            if (badge && mData) badge.textContent = `Tema: ${mData.tema} (${mData.fokus})`;
+            const prev = document.getElementById("journey-3t-preview");
+            if (prev && dData) {
+                prev.innerHTML = `<b>${escapeHtml(wData.tajuk)} • ${day} — ${escapeHtml(dData.akt)}</b><br><span class="text-slate-600">Bidang: ${escapeHtml(dData.bidang)} | Sasaran: ${escapeHtml(dData.obj)} | Bahan: ${escapeHtml(dData.bahan)}</span>`;
+            }
+        }
+
+        function applyJourney3TToEditor() {
+            const activeBranch = (currentUser && currentUser.branch) || selectedLoginBranch;
+            if (activeBranch === "Kg Melayu") return;
+
+            const month = document.getElementById("journey-3t-month").value;
+            const week = document.getElementById("journey-3t-week").value;
+            const day = document.getElementById("journey-3t-day").value;
+            const mData = JOURNEY_3T_DATA[month];
+            const wData = mData?.weeks?.[week];
+            const dData = wData?.[day];
+            if (!dData) return;
+
+            // Tukar jadual kepada 3 & 4 tahun secara automatik
+            const schedSel = document.getElementById("rph-schedule-type");
+            if (schedSel) schedSel.value = "3_4";
+            document.getElementById("rph-hari").value = day;
+            document.getElementById("rph-minggu").value = wData.tajuk;
+            document.getElementById("rph-tema").value = `${mData.tema} (${dData.akt})`;
+
+            const branchTimetable = getTimetableForBranch(activeBranch, "3_4");
+            const dayTemplate = branchTimetable[day] || [];
+
+            const slots = dayTemplate.map(tpl => {
+                if (tpl.type === "merge") return { id: tpl.id, time: tpl.time, subject: tpl.subject, type: "merge" };
+                const isMain = tpl.time === "10.20 - 10.50" || tpl.time === "10.50 - 11.20" || tpl.subject.toLowerCase().includes("thematic");
+                return {
+                    id: tpl.id,
+                    time: tpl.time,
+                    subject: tpl.subject,
+                    type: "slot",
+                    extras: tpl.extras,
+                    sp: isMain ? `${dData.bidang}` : `${dData.bidang} (${mData.tema})`,
+                    objektif: `Pada akhir PdP murid dapat:\n${dData.obj}.`,
+                    aktiviti: isMain ? `${dData.akt}\n${dData.langkah}` : `Pengukuhan tema "${dData.akt}" secara bermain sambil belajar mengikut kesediaan murid.`,
+                    abm: isMain ? `Bahan: ${dData.bahan}\nHasil/Variasi: ${dData.hasil}` : `Bahan: ${dData.bahan}`,
+                    nilai: tpl.extras.includes("nilai") ? "Adab, syukur, kasih sayang dan bekerjasama." : "",
+                    kbat: tpl.extras.includes("kbat") ? "Meneroka & membuat pilihan mudah." : ""
+                };
+            });
+
+            renderScheduleSlots(day, slots);
+            autoSaveDraft();
+            showToast(`Modul 3 Tahun (${wData.tajuk} - ${dData.akt}) dimuatkan ke Editor RPH!`, "success");
+        }
+
         function detectScheduleTypeFromClassName(className) {
-            if (!className) return "5_6";
-            const lower = String(className).toLowerCase();
-            if (/(^|\b|\s)(3|4)\s*(t|tahun)\b/.test(lower) || lower.includes("3t") || lower.includes("4t") || lower.includes("toddler")) {
+            const name = String(className || "").toLowerCase();
+            if (name.includes("3") || name.includes("4") || name.includes("toddler") || name.includes("playgroup")) {
                 return "3_4";
             }
             return "5_6";
@@ -1461,19 +2008,13 @@ function getOrCreateConfigSheet() {
             e.preventDefault();
             const branch = document.getElementById("login-branch-select").value;
             const teacherName = document.getElementById("login-teacher-select").value;
-            const pwd = document.getElementById("login-teacher-password").value;
 
             if (!teacherName) {
                 showToast("Sila tambah nama cikgu terlebih dahulu menggunakan butang + Tambah Guru.", "error");
                 return;
             }
-            if (pwd !== GLOBAL_AUTH.teacherPassword) {
-                showToast("Kata laluan guru tidak sah!", "error");
-                return;
-            }
 
             currentUser = { role: "teacher", name: teacherName, branch: branch };
-            document.getElementById("login-teacher-password").value = "";
             enterWorkspace();
         }
 
@@ -1571,6 +2112,7 @@ function getOrCreateConfigSheet() {
 
                 loadTeacherClasses();
                 loadDraftOrInitForm();
+                updateJourney3TVisibility();
                 renderTeacherRecords();
                 switchTeacherTab("editor");
             } else {
@@ -1675,6 +2217,7 @@ function getOrCreateConfigSheet() {
                     renderScheduleSlots(day, null);
                 }
             }
+            updateJourney3TVisibility();
             autoSaveDraft();
         }
 
@@ -1684,6 +2227,7 @@ function getOrCreateConfigSheet() {
             const edSchedSel = document.getElementById("rph-schedule-type");
             if (aiSchedSel && edSchedSel) aiSchedSel.value = edSchedSel.value;
             renderScheduleSlots(day, null);
+            updateJourney3TVisibility();
             autoSaveDraft();
         }
 
@@ -2049,6 +2593,7 @@ function getOrCreateConfigSheet() {
             }
 
             renderScheduleSlots(rec.hari || "ISNIN", slotsData);
+            updateJourney3TVisibility();
 
             const banner = document.getElementById("editor-review-banner");
             if (rec.ulasanLeader || rec.status === "Perlu Baiki" || rec.status === "Telah Disahkan") {
