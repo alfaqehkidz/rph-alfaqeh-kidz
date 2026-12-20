@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -689,12 +690,23 @@
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
                             <h2 class="text-lg font-extrabold text-slate-900">Panel Pengesahan e-RPH Leader</h2>
-                            <p id="leader-branch-subtitle" class="text-xs text-slate-500">Tapis rekod mengikut nama guru dan status semakan cawangan</p>
+                            <p id="leader-branch-subtitle" class="text-xs text-slate-500">Tapis rekod mengikut cawangan, nama guru dan status semakan</p>
                         </div>
 
-                        <div class="flex flex-col sm:flex-row gap-3">
+                        <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
+                            <select id="leader-filter-branch" onchange="populateLeaderTeacherFilter(); renderLeaderRecords();" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:ring-2 focus:ring-teal-500 outline-none">
+                                <option value="CURRENT">Cawangan Semasa</option>
+                                <option value="ALL">Semua Cawangan</option>
+                                <option value="Kg Melayu">Kg Melayu</option>
+                                <option value="U19">U19</option>
+                                <option value="BRP">BRP</option>
+                                <option value="DK">DK</option>
+                                <option value="DK (Bangunan Kedai)">DK (Bangunan Kedai)</option>
+                                <option value="Villa Putra">Villa Putra</option>
+                            </select>
+
                             <select id="leader-filter-teacher" onchange="renderLeaderRecords()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:ring-2 focus:ring-teal-500 outline-none">
-                                <option value="ALL">Semua Guru Cawangan</option>
+                                <option value="ALL">Semua Guru</option>
                             </select>
 
                             <select id="leader-filter-status" onchange="renderLeaderRecords()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:ring-2 focus:ring-teal-500 outline-none">
@@ -2130,8 +2142,10 @@ function getOrCreateConfigSheet() {
                 document.getElementById("teacher-section-print").classList.add("hidden");
                 document.getElementById("teacher-section-records").classList.add("hidden");
                 document.getElementById("leader-section-panel").classList.remove("hidden");
-                document.getElementById("leader-branch-subtitle").textContent = `Menyemak & mengesahkan rekod e-RPH bagi Cawangan ${currentUser.branch}`;
+                document.getElementById("leader-branch-subtitle").textContent = `Menyemak & mengesahkan rekod e-RPH bagi Cawangan ${currentUser.branch} (boleh tukar ke Semua Cawangan)`;
 
+                const branchFilterEl = document.getElementById("leader-filter-branch");
+                if (branchFilterEl) branchFilterEl.value = "ALL";
                 populateLeaderTeacherFilter();
                 renderLeaderRecords();
             }
@@ -3090,6 +3104,10 @@ ${slotDescriptions}`;
             }
         }
 
+        function normalizeKey(str) {
+            return String(str || "").trim().toLowerCase().replace(/\s+/g, " ");
+        }
+
         async function syncFromGoogleSheets(notify = true) {
             const activeBranch = (currentUser && currentUser.branch) || selectedLoginBranch;
             const url = getBranchConfig(activeBranch).gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL;
@@ -3124,18 +3142,42 @@ ${slotDescriptions}`;
                     }
                 }
                 if (data && Array.isArray(data.records)) {
-                    const normalized = data.records.map(r => {
+                    const cloudNormalized = data.records.map(r => {
                         let parsedSlots = [];
                         if (r.slotsJson) {
                             try { parsedSlots = JSON.parse(r.slotsJson); } catch (e) {}
                         }
                         return {
                             ...r,
-                            cawangan: r.cawangan || "Kg Melayu",
+                            cawangan: String(r.cawangan || "Kg Melayu").trim(),
+                            namaGuru: String(r.namaGuru || "").trim(),
                             slots: parsedSlots
                         };
                     });
-                    allRecords = normalized;
+
+                    // Gabungkan (merge) rekod tempatan & Google Sheets supaya rekod baru tidak hilang
+                    const mergedMap = new Map();
+                    cloudNormalized.forEach(r => {
+                        if (r.id) mergedMap.set(String(r.id), r);
+                    });
+                    allRecords.forEach(localRec => {
+                        if (!localRec.id) return;
+                        const idKey = String(localRec.id);
+                        const cloudRec = mergedMap.get(idKey);
+                        if (!cloudRec) {
+                            mergedMap.set(idKey, localRec);
+                        } else {
+                            const localTime = new Date(localRec.updatedAt || 0).getTime();
+                            const cloudTime = new Date(cloudRec.updatedAt || 0).getTime();
+                            if (localTime > cloudTime) {
+                                mergedMap.set(idKey, localRec);
+                            }
+                        }
+                    });
+                    allRecords = Array.from(mergedMap.values()).sort((a, b) =>
+                        new Date(b.updatedAt || b.tarikh || 0).getTime() - new Date(a.updatedAt || a.tarikh || 0).getTime()
+                    );
+
                     saveLocalRecords();
                     if (currentUser) {
                         if (currentUser.role === "teacher") renderTeacherRecords();
@@ -3156,8 +3198,8 @@ ${slotDescriptions}`;
         function renderTeacherRecords() {
             if (!currentUser || currentUser.role !== "teacher") return;
             const myRecords = allRecords.filter(r =>
-                r.namaGuru === currentUser.name &&
-                r.cawangan === currentUser.branch
+                normalizeKey(r.namaGuru) === normalizeKey(currentUser.name) &&
+                normalizeKey(r.cawangan) === normalizeKey(currentUser.branch)
             );
 
             document.getElementById("teacher-record-count").textContent = myRecords.length;
@@ -3253,10 +3295,27 @@ ${slotDescriptions}`;
 
         function populateLeaderTeacherFilter() {
             const select = document.getElementById("leader-filter-teacher");
-            select.innerHTML = `<option value="ALL">Semua Guru (${escapeHtml(currentUser.branch)})</option>`;
-            const branchRecords = allRecords.filter(r => r.cawangan === currentUser.branch);
-            const branchCfg = getBranchConfig(currentUser.branch);
-            const names = new Set([...(branchCfg.teachers || []), ...branchRecords.map(r => r.namaGuru).filter(Boolean)]);
+            const branchFilter = document.getElementById("leader-filter-branch")?.value || "CURRENT";
+            const targetBranch = branchFilter === "CURRENT" ? currentUser.branch : branchFilter;
+
+            const branchLabel = targetBranch === "ALL" ? "Semua Cawangan" : targetBranch;
+            select.innerHTML = `<option value="ALL">Semua Guru (${escapeHtml(branchLabel)})</option>`;
+
+            let relevantRecords = allRecords;
+            let configuredTeachers = [];
+
+            if (targetBranch === "ALL") {
+                BRANCH_NAMES.forEach(b => {
+                    const cfg = getBranchConfig(b);
+                    if (Array.isArray(cfg.teachers)) configuredTeachers.push(...cfg.teachers);
+                });
+            } else {
+                relevantRecords = allRecords.filter(r => normalizeKey(r.cawangan) === normalizeKey(targetBranch));
+                const branchCfg = getBranchConfig(targetBranch);
+                if (Array.isArray(branchCfg.teachers)) configuredTeachers.push(...branchCfg.teachers);
+            }
+
+            const names = new Set([...configuredTeachers, ...relevantRecords.map(r => r.namaGuru).filter(Boolean)]);
             names.forEach(name => {
                 const opt = document.createElement("option");
                 opt.value = name;
@@ -3268,7 +3327,11 @@ ${slotDescriptions}`;
         function renderLeaderRecords() {
             if (!currentUser || currentUser.role !== "leader") return;
 
-            const branchRecords = allRecords.filter(r => r.cawangan === currentUser.branch);
+            const branchFilter = document.getElementById("leader-filter-branch")?.value || "CURRENT";
+            const targetBranch = branchFilter === "CURRENT" ? currentUser.branch : branchFilter;
+            const branchRecords = targetBranch === "ALL"
+                ? allRecords
+                : allRecords.filter(r => normalizeKey(r.cawangan) === normalizeKey(targetBranch));
 
             document.getElementById("stat-total").textContent = branchRecords.length;
             document.getElementById("stat-pending").textContent = branchRecords.filter(r => (r.status || "Belum Disemak") === "Belum Disemak").length;
@@ -3279,7 +3342,7 @@ ${slotDescriptions}`;
             const statusFilter = document.getElementById("leader-filter-status").value;
 
             const filtered = branchRecords.filter(r => {
-                const matchT = teacherFilter === "ALL" || r.namaGuru === teacherFilter;
+                const matchT = teacherFilter === "ALL" || normalizeKey(r.namaGuru) === normalizeKey(teacherFilter);
                 const st = r.status || "Belum Disemak";
                 const matchS = statusFilter === "ALL" || st === statusFilter;
                 return matchT && matchS;
@@ -3309,9 +3372,17 @@ ${slotDescriptions}`;
                             <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeClass}">${escapeHtml(st)}</span>
                             <span class="text-xs font-bold text-teal-700">${escapeHtml(rec.hari)}</span>
                         </div>
-                        <h4 class="text-sm font-extrabold text-slate-900">${escapeHtml(rec.namaGuru)}</h4>
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="text-sm font-extrabold text-slate-900">${escapeHtml(rec.namaGuru)}</h4>
+                            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold">${escapeHtml(rec.cawangan || "-")}</span>
+                        </div>
                         <p class="text-xs font-semibold text-slate-700 mt-0.5">${formatDateMalay(rec.tarikh)} • ${escapeHtml(rec.minggu || "-")}</p>
                         <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(rec.kelasTema || "-")}</p>
+                        ${rec.ulasanLeader ? `
+                            <div class="mt-2 p-2 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+                                <b>Komen Leader:</b> ${escapeHtml(rec.ulasanLeader)}
+                            </div>
+                        ` : ''}
                     </div>
 
                     <button type="button" onclick="openLeaderReviewModal('${rec.id}')" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition flex items-center justify-center gap-2">
@@ -3323,11 +3394,11 @@ ${slotDescriptions}`;
         }
 
         function openLeaderReviewModal(id) {
-            const rec = allRecords.find(r => r.id === id && r.cawangan === currentUser.branch);
+            const rec = allRecords.find(r => r.id === id);
             if (!rec) return;
             activeReviewRecordId = id;
 
-            document.getElementById("modal-review-meta").textContent = `${rec.namaGuru} • ${rec.hari}, ${formatDateMalay(rec.tarikh)} • ${rec.kelasTema || "-"}`;
+            document.getElementById("modal-review-meta").textContent = `${rec.namaGuru} (${rec.cawangan || "-"}) • ${rec.hari}, ${formatDateMalay(rec.tarikh)} • ${rec.kelasTema || "-"}`;
             document.getElementById("modal-leader-comment").value = rec.ulasanLeader || "";
 
             const container = document.getElementById("modal-review-slots");
@@ -3366,7 +3437,7 @@ ${slotDescriptions}`;
 
         async function submitLeaderDecision(decisionStatus) {
             if (!activeReviewRecordId) return;
-            const idx = allRecords.findIndex(r => r.id === activeReviewRecordId && r.cawangan === currentUser.branch);
+            const idx = allRecords.findIndex(r => r.id === activeReviewRecordId);
             if (idx === -1) return;
 
             const comment = document.getElementById("modal-leader-comment").value.trim();
