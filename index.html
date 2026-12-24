@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -274,7 +273,7 @@
             </div>
 
             <!-- Navigasi Tab Desktop (Mod Guru) -->
-            <div id="teacher-nav-tabs" class="hidden max-w-7xl mx-auto px-3 sm:px-6 pb-2.5 pt-1 hidden md:flex items-center gap-2 overflow-x-auto">
+            <div id="teacher-nav-tabs" class="hidden max-w-7xl mx-auto px-3 sm:px-6 pb-2.5 pt-1 items-center gap-2 overflow-x-auto">
                 <button type="button" id="tab-btn-editor" onclick="switchTeacherTab('editor')" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap bg-indigo-600 text-white shadow-sm transition">
                     <i class="fa-solid fa-pen-to-square"></i> Isi RPH
                 </button>
@@ -335,6 +334,9 @@
                             <p id="editor-schedule-subtitle" class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Susunan slot waktu rasmi mengikut cawangan • KP2026</p>
                         </div>
                         <div class="flex flex-wrap gap-2">
+                            <button type="button" id="btn-merge-subject-slots" onclick="mergeSubjectTeacherSlotsIntoEditor()" class="hidden px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-bold flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-arrows-rotate"></i> Gabung Slot Guru Subjek
+                            </button>
                             <button type="button" onclick="resetNewRphForm()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
                                 <i class="fa-solid fa-file-circle-plus"></i> Baharu
                             </button>
@@ -452,6 +454,40 @@
                         </div>
                         <div id="journey-3t-preview" class="text-[11px] text-amber-950 bg-white/80 rounded-xl p-2.5 border border-amber-200/80"></div>
                     </div>
+                    <!-- Panel Modul Orientasi 2027 (Hari 1 - Hari 20) — Rujukan & Tick Selesai -->
+                    <div id="orientasi-2027-panel" class="mt-4 p-4 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-seedling"></i></span>
+                                <div>
+                                    <h3 class="text-xs sm:text-sm font-extrabold text-emerald-950">Rujukan Modul Orientasi 2027 (Alfaqeh Kidz)</h3>
+                                    <p class="text-[11px] text-emerald-800">Sebagai rujukan guru sahaja — tandakan (tick) jika aktiviti sudah dibuat</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span id="orientasi-progress-badge" class="inline-block px-2.5 py-1 rounded-full bg-emerald-200/80 text-emerald-950 text-[10px] font-extrabold">Baki: 20 / 20 Hari</span>
+                                <button type="button" onclick="resetOrientasiProgress()" title="Papar semula semua 20 hari" class="text-[10px] font-bold text-emerald-700 hover:underline">Reset</button>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+                            <select id="orientasi-day-select" onchange="updateOrientasiPreview()" class="flex-1 px-3 py-2 rounded-xl border border-emerald-300 bg-white text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-emerald-500">
+                            </select>
+                            <select id="orientasi-part-select" class="px-3 py-2 rounded-xl border border-indigo-300 bg-white text-xs font-bold text-indigo-900 outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="bahasa">Bahasa / Penerokaan / Kognitif</option>
+                                <option value="fizikal">Aktiviti Fizikal</option>
+                                <option value="craft">Art &amp; Craft</option>
+                                <option value="ALL">Semua Bahagian (Sehari)</option>
+                            </select>
+                            <button type="button" onclick="generateAiFromOrientasi()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-xs font-extrabold shadow-sm transition flex items-center justify-center gap-1.5 shrink-0">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Jana AI RPH
+                            </button>
+                            <label class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-emerald-300 cursor-pointer hover:bg-emerald-50 transition shrink-0">
+                                <input type="checkbox" id="orientasi-done-checkbox" onchange="toggleOrientasiDayDone()" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer">
+                                <span class="text-xs font-extrabold text-emerald-900">Sudah dibuat (Tick)</span>
+                            </label>
+                        </div>
+                        <div id="orientasi-preview" class="text-[11px] text-emerald-950 bg-white/80 rounded-xl p-2.5 border border-emerald-200/80"></div>
+                    </div>
                 </div>
 
                 <!-- Bekas Kad Slot Jadual Waktu Harian -->
@@ -477,6 +513,12 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
                     <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-4">
                         <h3 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3">1. Tetapan Sasaran & Topik PdP</h3>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Pilih Nama Kelas</label>
+                            <select id="ai-kelas" onchange="handleAiClassChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </select>
+                        </div>
 
                         <div id="ai-schedule-type-wrapper">
                             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Format Jadual Umur</label>
@@ -657,7 +699,14 @@
                         </button>
                     </div>
 
-                    <div id="teacher-records-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    <div id="teacher-records-dropdown-wrap" class="space-y-4">
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <select id="teacher-records-select" onchange="renderSelectedTeacherRecordPreview()" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 focus:ring-2 focus:ring-indigo-500 outline-none">
+                                <option value="">-- Pilih Rekod e-RPH --</option>
+                            </select>
+                        </div>
+                        <div id="teacher-records-list"></div>
+                    </div>
                 </div>
             </section>
 
@@ -666,9 +715,9 @@
             <!-- ================================================================= -->
             <section id="leader-section-panel" class="hidden space-y-4 sm:space-y-6 fade-in">
                 <!-- Ringkasan Statistik Leader -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 no-print">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 no-print">
                     <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-sm">
-                        <p class="text-[11px] sm:text-xs font-bold text-slate-400 uppercase">Jumlah Rekod</p>
+                        <p class="text-[11px] sm:text-xs font-bold text-slate-400 uppercase">Jumlah Rekod RPH</p>
                         <p id="stat-total" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0</p>
                     </div>
                     <div class="bg-amber-50 p-3.5 sm:p-4 rounded-2xl border border-amber-200 shadow-sm">
@@ -689,8 +738,8 @@
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 no-print">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
-                            <h2 class="text-lg font-extrabold text-slate-900">Panel Pengesahan e-RPH Leader</h2>
-                            <p id="leader-branch-subtitle" class="text-xs text-slate-500">Tapis rekod mengikut cawangan, nama guru dan status semakan</p>
+                            <h2 class="text-lg font-extrabold text-slate-900">Panel Semakan & Pengesahan Leader</h2>
+                            <p id="leader-branch-subtitle" class="text-xs text-slate-500">Tapis rekod mengikut cawangan, nama guru, dan status semakan</p>
                         </div>
 
                         <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
@@ -718,14 +767,21 @@
                         </div>
                     </div>
 
-                    <div id="leader-records-list" class="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    <div class="mt-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <select id="leader-records-select" onchange="renderSelectedLeaderRecordPreview()" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 focus:ring-2 focus:ring-teal-500 outline-none">
+                                <option value="">-- Pilih Rekod e-RPH Guru --</option>
+                            </select>
+                        </div>
+                        <div id="leader-records-list"></div>
+                    </div>
                 </div>
             </section>
         </main>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 1: SEMAKAN & PENGESAHAN LEADER                                  -->
+    <!-- MODAL 1: PAPARAN & SEMAKAN REKOD RPH LEADER                           -->
     <!-- ===================================================================== -->
     <div id="leader-review-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4 no-print">
         <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl fade-in">
@@ -741,10 +797,13 @@
             <div id="modal-review-slots" class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1 bg-slate-50"></div>
             <div class="p-4 sm:p-5 bg-white border-t border-slate-200 space-y-3">
                 <div>
-                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Ulasan / Catatan Leader</label>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Ulasan / Komen Pembetulan Leader</label>
                     <textarea id="modal-leader-comment" rows="2" placeholder="Tulis ulasan penyemakan atau cadangan penambahbaikan..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
                 </div>
-                <div class="grid grid-cols-2 gap-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <button type="button" onclick="closeLeaderReviewModal()" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-xmark"></i> Tutup
+                    </button>
                     <button type="button" onclick="submitLeaderDecision('Perlu Baiki')" class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-rotate-left"></i> Minta Baiki
                     </button>
@@ -1047,7 +1106,13 @@ function getOrCreateConfigSheet() {
             },
             "Villa Putra": {
                 institutionName: "Tadika Alfaqeh Kidz — Cawangan Villa Putra",
-                teachers: [],
+                teachers: [
+                    "Cikgu Hanis",
+                    "Cikgu Farhanna",
+                    "Cikgu Syaza",
+                    "Cikgu Mimi",
+                    "Cikgu Laila"
+                ],
                 leaderName: "",
                 gasWebAppUrl: DEFAULT_GAS_WEB_APP_URL
             }
@@ -1755,6 +1820,212 @@ function getOrCreateConfigSheet() {
             showToast(`Modul 3 Tahun (${wData.tajuk} - ${dData.akt}) dimuatkan ke Editor RPH!`, "success");
         }
 
+        // =========================================================================
+        // Pangkalan Data Rasmi: SET MODUL ORIENTASI 2027 (ALFAQEH KIDZ - 20 HARI)
+        // Bermula 4 Jan 2027 (Isnin) hingga 29 Jan 2027 (Jumaat)
+        // =========================================================================
+        const ORIENTASI_2027_DATA = [
+            { day: 1, tarikh: "2027-01-04", hari: "ISNIN", tarikhLabel: "4 Jan 2027 (Isnin)", title: "DAY 1 — Hello Little Friends", bahasaLabel: "Aktiviti Bahasa", bahasa: "1. Magic Ball: Kenalkan nama sambil pegang bola.\n2. Find Your Partner: Cari kawan yang mempunyai warna yang sama.", fizikal: "1. Colour Hunt: Cari gambar mengikut warna yang disebut oleh guru.", craft: "1. My Happy Face: Hias muka sendiri.", bahan: "Bola, kertas warna (potong 4), bahan hiasan muka." },
+            { day: 2, tarikh: "2027-01-05", hari: "SELASA", tarikhLabel: "5 Jan 2027 (Selasa)", title: "DAY 2 — Little Explorer", bahasaLabel: "Aktiviti Bahasa", bahasa: "1. Roleplay peraturan kelas (kad gambar peraturan kelas).\n2. Simon Says: Ikut arahan hanya apabila guru menyebut 'Simon Says'.", fizikal: "1. Treasure Hunt: Cari bahan tersembunyi dalam kelas.", craft: "1. My Name Crown: Hias mahkota & nama pelajar.", bahan: "Kad gambar peraturan kelas, gambar crown & nama pelajar." },
+            { day: 3, tarikh: "2027-01-06", hari: "RABU", tarikhLabel: "6 Jan 2027 (Rabu)", title: "DAY 3 — Colour Splash", bahasaLabel: "Aktiviti Bahasa", bahasa: "1. Colour Song: Menyanyi lagu Pelangi.\n2. What's Missing?: Teka warna bola yang hilang (Red, blue, green).", fizikal: "1. Colour Hop: Lompat atas kertas warna.", craft: "1. Rainbow 3D: Hasilkan pelangi 3D bersama kapas.", bahan: "Bola kecil 3 warna, 7 kertas warna pelangi, kapas." },
+            { day: 4, tarikh: "2027-01-07", hari: "KHAMIS", tarikhLabel: "7 Jan 2027 (Khamis)", title: "DAY 4 — Little Superheroes", bahasaLabel: "Aktiviti Bahasa", bahasa: "1. Action Freeze (The Dance Freeze Song by Scratch Garden).\n2. Guess The Animal: Teka bunyi haiwan (Walking in the Jungle song).", fizikal: "1. Pom Pom Race: Tiup pom pom menggunakan straw hingga masuk cawan.", craft: "1. My Superhero Mask: Hias topeng sendiri.", bahan: "Speaker/radio, pom pom, straw, cawan, gambar topeng." },
+            { day: 5, tarikh: "2027-01-08", hari: "JUMAAT", tarikhLabel: "8 Jan 2027 (Jumaat)", title: "DAY 5 — Little Chef", bahasaLabel: "Aktiviti Bahasa", bahasa: "1. Guess The Fruit: Teka buah melalui sentuhan.\n2. Fruit Market: Roleplay jual beli buah-buahan.", fizikal: "1. Fruit Basket Relay: Pindahkan buah mengikut warna ke dalam bekas.", craft: "1. My Fruit Salad: Sediakan salad buah bersama guru.", bahan: "Buah replika, gambar buah, bekas, kertas warna, anggur, epal, tembikai, pisang, yogurt." },
+            { day: 6, tarikh: "2027-01-11", hari: "ISNIN", tarikhLabel: "11 Jan 2027 (Isnin)", title: "DAY 6 — Mini Sport Day", bahasaLabel: "Aktiviti Bahasa", bahasa: "1. Sport Action: Kenali aksi sukan (Bowling, Zig Zag Run & Ring Toss).", fizikal: "1. Follow My Movement: Murid ikut pergerakan cikgu (roleplay).", craft: "1. My Sport Medal: Hasilkan pingat sendiri.", bahan: "Set bowling, kon, gelung, gambar pingat." },
+            { day: 7, tarikh: "2027-01-12", hari: "SELASA", tarikhLabel: "12 Jan 2027 (Selasa)", title: "DAY 7 — Music and Movement", bahasaLabel: "Aktiviti Bahasa", bahasa: "1. Guess The Sound!: Teka bunyi alat muzik (Piano, Gitar, Drum, Seruling, Kerincing).", fizikal: "1. Musical Chair.\n2. Move And Count The Bell: Gerak dalam gelung, berhenti bila muzik berhenti & kira bola.", craft: "1. DIY Musical Shaker.", bahan: "Gambar alat muzik, kerusi, radio, gelung, bola, botol kecil, kacang hijau." },
+            { day: 8, tarikh: "2027-01-13", hari: "RABU", tarikhLabel: "13 Jan 2027 (Rabu)", title: "DAY 8 — Little Scientists!", bahasaLabel: "Aktiviti Penerokaan", bahasa: "1. Sink and Float: Uji objek yang tenggelam atau timbul.", fizikal: "1. Colour Mixing.\n2. Water Transfer.", craft: "1. Bubble Painting.", bahan: "Besen, objek timbul/tenggelam, pewarna makanan, 5 cawan lut sinar, pipet, tisu, straw, getah, drawing book, water colour." },
+            { day: 9, tarikh: "2027-01-14", hari: "KHAMIS", tarikhLabel: "14 Jan 2027 (Khamis)", title: "DAY 9 — My Body and My Feeling", bahasaLabel: "Aktiviti Bahasa", bahasa: "1. Emotion Charades: Tunjukkan ekspresi wajah (gembira, sedih, tenang, terkejut, marah, risau).\n2. Touch Your Body: Nyanyi lagu anggota badan beserta gaya.", fizikal: "1. Mirror Me: Ikut pergerakan guru.", craft: "1. My Emotion Wheel.", bahan: "Gambar emosi, pinggan kertas, marker." },
+            { day: 10, tarikh: "2027-01-15", hari: "JUMAAT", tarikhLabel: "15 Jan 2027 (Jumaat)", title: "DAY 10 — Welcome To My School!", bahasaLabel: "Aktiviti Bahasa", bahasa: "1. School Treasure Hunt: Kenali tempat di sekolah.", fizikal: "1. My Best Friend (aktiviti berkumpulan).\n2. Adventure Race: Gabungan zig zag, lompat gelung dan baling bola.", craft: "1. My Dream School: Susun bentuk bina sekolah.", bahan: "Kertas manila, bola, bakul, kon, gelung, kertas lukisan, bentuk kertas warna." },
+            { day: 11, tarikh: "2027-01-18", hari: "ISNIN", tarikhLabel: "18 Jan 2027 (Isnin)", title: "DAY 11 — Little Animal Adventure", bahasaLabel: "Aktiviti Bahasa", bahasa: "1. Guess The Animal: Teka haiwan melalui bunyi.\n2. Where Do Animals Live?: Kenali habitat haiwan (udara, darat, air).", fizikal: "1. Animal Hop: Lompat seperti katak, arnab dan kanggaru.", craft: "1. Paper Plate Animal: Hasilkan haiwan menggunakan pinggan kertas.", bahan: "Speaker/radio, kertas manila, gambar haiwan, velcro, pinggan kertas, mata, kertas warna, gam, gunting." },
+            { day: 12, tarikh: "2027-01-19", hari: "SELASA", tarikhLabel: "19 Jan 2027 (Selasa)", title: "DAY 12 — Water Fun Day", bahasaLabel: "Aktiviti Penerokaan", bahasa: "1. Water Discovery: Kenali sifat air.\n2. Full or Empty: Kenali konsep penuh dan kosong (serap air).", fizikal: "1. Sorting Water Colour: Mengasingkan warna titisan air.", craft: "1. Paint with Straw: Tiup warna atas kertas menggunakan straw.", bahan: "Peta minda, 2 bekas, air, span, tisu, minyak, pewarna makanan, lidi, plastik A4, kertas A4, water colour, straw." },
+            { day: 13, tarikh: "2027-01-20", hari: "RABU", tarikhLabel: "20 Jan 2027 (Rabu)", title: "DAY 13 — Little Builders", bahasaLabel: "Aktiviti Pemikiran", bahasa: "1. Build The Tallest Tower: Susun menara cawan.\n2. Cup Stacking Race: Susun dan buka cawan ikut masa.", fizikal: "1. Shape Detective: Kenali dan cari bentuk di sekeliling kelas.", craft: "1. My Dream House: Bina rumah guna bentuk.", bahan: "Cawan kertas, bentuk segi tiga, segi empat sama, segi empat tepat, bulat." },
+            { day: 14, tarikh: "2027-01-21", hari: "KHAMIS", tarikhLabel: "21 Jan 2027 (Khamis)", title: "DAY 14 — Sensory Play Day", bahasaLabel: "Aktiviti Bahasa", bahasa: "1. Mystery Box: Teka barang kelas dalam kotak misteri.\n2. Texture Hunt (Sensory Board): Kenali permukaan kasar, licin, lembut, keras.", fizikal: "1. Scoop And Transfer.", craft: "1. Playdough Creation: Main playdough.", bahan: "Alat tulis, plastik, kapas, kayu aiskrim, batu, kotak, span, air, bola/lego, penapis, bekas, playdough." },
+            { day: 15, tarikh: "2027-01-22", hari: "JUMAAT", tarikhLabel: "22 Jan 2027 (Jumaat)", title: "DAY 15 — Little Gardeners", bahasaLabel: "Aktiviti Bahasa", bahasa: "1. Parts of A Plant: Kenali bahagian tumbuhan.\n2. What's Inside The Soil: Kenali benda yang ada di dalam tanah.", fizikal: "1. Plant My Own Seed: Tanam kacang hijau.", craft: "1. Hand Plant: Lukisan bunga guna cap tangan.", bahan: "Gelung tisu, gambar tumbuhan, kacang hijau, kapas, cawan plastik, kertas A4, water colour." },
+            { day: 16, tarikh: "2027-01-25", hari: "ISNIN", tarikhLabel: "25 Jan 2027 (Isnin)", title: "DAY 16 — Mini Detective", bahasaLabel: "Aktiviti Pemikiran", bahasa: "1. What's Missing?: Ingat objek yang disembunyikan.", fizikal: "1. Picture Puzzle: Cantum gambar yang telah dipotong 6.\n2. Detective Hunt: Cari gambar haiwan dan buah tersembunyi.", craft: "1. My Detective Badge.", bahan: "Gambar objek (robot, bola, kereta dll), gambar haiwan & buah, gambar lencana." },
+            { day: 17, tarikh: "2027-01-26", hari: "SELASA", tarikhLabel: "26 Jan 2027 (Selasa)", title: "DAY 17 — Shape and Number Challenge", bahasaLabel: "Aktiviti Kognitif", bahasa: "1. Shape Bingo: Kenalkan dan padankan bentuk.\n2. Fishing For Numbers: Pancing ikan mengikut turutan nombor.", fizikal: "1. Number Hopscotch: Teng Teng Nombor.", craft: "1. Number Caterpillar: Tampal bulatan nombor hasilkan ulat.", bahan: "Besen, tali, ikan nombor, magnet, klip kertas, masking tape, kertas warna, marker." },
+            { day: 18, tarikh: "2027-01-27", hari: "RABU", tarikhLabel: "27 Jan 2027 (Rabu)", title: "DAY 18 — Vehicle Adventure", bahasaLabel: "Aktiviti Bahasa", bahasa: "1. Teka Kenderaan.\n2. Where Does It Go?: Kelaskan kenderaan udara, darat, laut.", fizikal: "1. Traffic Light Game (Hijau jalan, kuning perlahan, merah berhenti).\n2. Little Driver Obstacle Course.", craft: "1. My Paper Transport.", bahan: "Kad gambar kenderaan, kad merah/kuning/hijau, wisel, kon kecil, gelung, papan tanda STOP, gunting, gam, kertas warna." },
+            { day: 19, tarikh: "2027-01-28", hari: "KHAMIS", tarikhLabel: "28 Jan 2027 (Khamis)", title: "DAY 19 — Little Artist", bahasaLabel: "Aktiviti Bahasa", bahasa: "1. Colour Detective: Kenalkan warna pada murid.", fizikal: "1. Colour Match Ball Rolling: Padankan bola mengikut laluan warna yang sama.", craft: "1. Fork Painting: Lukisan bunga/rumput/matahari guna garfu plastik.", bahan: "Bola, kertas warna, cawan, batang aiskrim, garfu plastik, water colour, kertas A4." },
+            { day: 20, tarikh: "2027-01-29", hari: "JUMAAT", tarikhLabel: "29 Jan 2027 (Jumaat)", title: "DAY 20 — Happy Friendship Carnival", bahasaLabel: "Aktiviti Sosial", bahasa: "1. Friendship Circle: Sebutkan nama kawan dan berikan pujian.", fizikal: "1. Parachute Relay: Membawa bola menggunakan kertas A4.", craft: "1. Friendship Tree: Pokok persahabatan cap tapak tangan.", bahan: "Kertas A4, bola, bakul, water colour, kertas mahjung / manila card." }
+        ];
+
+        function getOrientasiDoneKey() {
+            const branch = (currentUser && currentUser.branch) || selectedLoginBranch || "Kg Melayu";
+            const name = (currentUser && currentUser.name) || "default";
+            return `erph_orientasi2027_done_${branch}_${name}`;
+        }
+
+        function getOrientasiDoneDays() {
+            try {
+                const raw = localStorage.getItem(getOrientasiDoneKey());
+                const arr = raw ? JSON.parse(raw) : [];
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveOrientasiDoneDays(arr) {
+            localStorage.setItem(getOrientasiDoneKey(), JSON.stringify(arr));
+        }
+
+        function renderOrientasiDropdown() {
+            const sel = document.getElementById("orientasi-day-select");
+            const badge = document.getElementById("orientasi-progress-badge");
+            const cb = document.getElementById("orientasi-done-checkbox");
+            if (!sel) return;
+
+            const doneDays = getOrientasiDoneDays();
+            const remaining = ORIENTASI_2027_DATA.filter(item => !doneDays.includes(item.day));
+
+            if (badge) badge.textContent = `Baki: ${remaining.length} / 20 Hari`;
+
+            sel.innerHTML = "";
+            if (remaining.length === 0) {
+                const opt = document.createElement("option");
+                opt.value = "";
+                opt.textContent = "Semua 20 Hari Orientasi 2027 telah selesai!";
+                sel.appendChild(opt);
+                if (cb) { cb.checked = false; cb.disabled = true; }
+                updateOrientasiPreview();
+                return;
+            }
+
+            if (cb) { cb.checked = false; cb.disabled = false; }
+            remaining.forEach(item => {
+                const opt = document.createElement("option");
+                opt.value = String(item.day);
+                opt.textContent = `${item.tarikhLabel} • ${item.title}`;
+                sel.appendChild(opt);
+            });
+            updateOrientasiPreview();
+        }
+
+        function updateOrientasiPreview() {
+            const sel = document.getElementById("orientasi-day-select");
+            const prev = document.getElementById("orientasi-preview");
+            const cb = document.getElementById("orientasi-done-checkbox");
+            if (!sel || !prev) return;
+
+            const dayNum = Number(sel.value);
+            if (cb) {
+                const doneDays = getOrientasiDoneDays();
+                cb.checked = !!dayNum && doneDays.includes(dayNum);
+                cb.disabled = !dayNum;
+            }
+
+            const item = ORIENTASI_2027_DATA.find(x => x.day === dayNum);
+            if (!item) {
+                prev.innerHTML = `<span class="font-bold text-emerald-700">Tahniah! Semua 20 hari Modul Orientasi 2027 telah selesai ditanda. Tekan <b>Reset</b> jika ingin memaparkannya semula.</span>`;
+                return;
+            }
+            prev.innerHTML = `
+                <div class="space-y-1">
+                    <p class="text-emerald-800 font-extrabold"><i class="fa-regular fa-calendar mr-1"></i> ${escapeHtml(item.tarikhLabel)} — ${escapeHtml(item.title)}</p>
+                    <p><b>${escapeHtml(item.bahasaLabel)}:</b> ${escapeHtml(item.bahasa.replace(/\n/g, " "))}</p>
+                    <p><b>Aktiviti Fizikal:</b> ${escapeHtml(item.fizikal.replace(/\n/g, " "))}</p>
+                    <p><b>Art & Craft:</b> ${escapeHtml(item.craft)}</p>
+                    <p class="text-slate-600"><b>Bahan:</b> ${escapeHtml(item.bahan)}</p>
+                </div>
+            `;
+        }
+
+        function toggleOrientasiDayDone() {
+            const sel = document.getElementById("orientasi-day-select");
+            const cb = document.getElementById("orientasi-done-checkbox");
+            if (!sel || !sel.value || !cb) return;
+
+            const dayNum = Number(sel.value);
+            const item = ORIENTASI_2027_DATA.find(x => x.day === dayNum);
+            const doneDays = getOrientasiDoneDays();
+
+            if (cb.checked) {
+                if (!doneDays.includes(dayNum)) {
+                    doneDays.push(dayNum);
+                    saveOrientasiDoneDays(doneDays);
+                }
+                showToast(`${item ? item.title : "Hari " + dayNum} ditanda selesai!`, "success");
+            } else {
+                const updated = doneDays.filter(d => d !== dayNum);
+                saveOrientasiDoneDays(updated);
+                showToast(`${item ? item.title : "Hari " + dayNum} dibuka semula.`, "info");
+            }
+            renderOrientasiDropdown();
+        }
+
+        function resetOrientasiProgress() {
+            saveOrientasiDoneDays([]);
+            renderOrientasiDropdown();
+            showToast("Semua 20 hari Modul Orientasi 2027 dipaparkan semula.", "info");
+        }
+
+        function generateAiFromOrientasi() {
+            const sel = document.getElementById("orientasi-day-select");
+            if (!sel || !sel.value) {
+                showToast("Tiada hari Modul Orientasi 2027 dipilih.", "error");
+                return;
+            }
+            const dayNum = Number(sel.value);
+            const item = ORIENTASI_2027_DATA.find(x => x.day === dayNum);
+            if (!item) return;
+
+            const part = document.getElementById("orientasi-part-select")?.value || "ALL";
+            let topicText = "";
+            let partLabel = "";
+
+            if (part === "bahasa") {
+                partLabel = item.bahasaLabel;
+                topicText = `Modul Orientasi 2027 — ${item.title}\nFokus: ${item.bahasaLabel}\n${item.bahasa.replace(/\n/g, " ")}\nBahan / ABM: ${item.bahan}`;
+            } else if (part === "fizikal") {
+                partLabel = "Aktiviti Fizikal";
+                topicText = `Modul Orientasi 2027 — ${item.title}\nFokus: Aktiviti Fizikal\n${item.fizikal.replace(/\n/g, " ")}\nBahan / ABM: ${item.bahan}`;
+            } else if (part === "craft") {
+                partLabel = "Art & Craft";
+                topicText = `Modul Orientasi 2027 — ${item.title}\nFokus: Art & Craft\n${item.craft}\nBahan / ABM: ${item.bahan}`;
+            } else {
+                partLabel = "Semua Bahagian";
+                topicText = `Modul Orientasi 2027 — ${item.title}\n` +
+                    `${item.bahasaLabel}: ${item.bahasa.replace(/\n/g, " ")}\n` +
+                    `Aktiviti Fizikal: ${item.fizikal.replace(/\n/g, " ")}\n` +
+                    `Art & Craft: ${item.craft}\n` +
+                    `Bahan / ABM: ${item.bahan}`;
+            }
+
+            switchTeacherTab("ai");
+
+            const rphTarikhEl = document.getElementById("rph-tarikh");
+            const rphHariEl = document.getElementById("rph-hari");
+            const aiTarikh = document.getElementById("ai-tarikh");
+            const aiHari = document.getElementById("ai-hari");
+            if (item.tarikh && rphTarikhEl) rphTarikhEl.value = item.tarikh;
+            if (item.hari && rphHariEl) rphHariEl.value = item.hari;
+            if (aiTarikh) aiTarikh.value = item.tarikh || (rphTarikhEl ? rphTarikhEl.value : "");
+            if (aiHari) aiHari.value = item.hari || (rphHariEl ? rphHariEl.value : "");
+
+            populateAiSlotOptions();
+            const aiSlotSel = document.getElementById("ai-slot-target");
+            if (aiSlotSel) {
+                if (part === "ALL") {
+                    aiSlotSel.value = "ALL";
+                } else {
+                    const opts = Array.from(aiSlotSel.options);
+                    let match = null;
+                    if (part === "fizikal") {
+                        match = opts.find(o => o.textContent.toLowerCase().includes("fizikal"));
+                    } else if (part === "craft") {
+                        match = opts.find(o => o.textContent.toLowerCase().includes("kreativiti") || o.textContent.toLowerCase().includes("estetika") || o.textContent.toLowerCase().includes("pembelajaran"));
+                    } else if (part === "bahasa") {
+                        match = opts.find(o => o.textContent.toLowerCase().includes("bahasa") || o.textContent.toLowerCase().includes("baca") || o.textContent.toLowerCase().includes("english") || o.textContent.toLowerCase().includes("kognitif"));
+                    }
+                    aiSlotSel.value = match ? match.value : "ALL";
+                }
+            }
+
+            const aiTopicInput = document.getElementById("ai-topic-input");
+            if (aiTopicInput) aiTopicInput.value = topicText;
+
+            showToast(`Menjana AI RPH (${partLabel}) untuk ${item.title}...`, "info");
+            generateAiRph();
+        }
+
         function detectScheduleTypeFromClassName(className) {
             const name = String(className || "").toLowerCase();
             if (name.includes("3") || name.includes("4") || name.includes("toddler") || name.includes("playgroup")) {
@@ -1803,6 +2074,21 @@ function getOrCreateConfigSheet() {
             handleLoginBranchChange(selectedLoginBranch);
             populateAiSlotOptions();
 
+            // Pulihkan sesi login secara automatik jika pengguna belum menekan Keluar
+            const savedSessionRaw = localStorage.getItem("erph_kp2026_active_session");
+            if (savedSessionRaw) {
+                try {
+                    const savedSession = JSON.parse(savedSessionRaw);
+                    if (savedSession && savedSession.role && savedSession.name && savedSession.branch) {
+                        currentUser = savedSession;
+                        selectedLoginBranch = savedSession.branch;
+                        enterWorkspace();
+                    }
+                } catch (e) {
+                    localStorage.removeItem("erph_kp2026_active_session");
+                }
+            }
+
             window.addEventListener("beforeunload", () => {
                 if (currentUser && currentUser.role === "teacher") {
                     autoSaveDraft();
@@ -1833,6 +2119,15 @@ function getOrCreateConfigSheet() {
                         }
                     });
                 }
+                // Pastikan senarai guru tetap Cawangan Villa Putra sentiasa ada
+                const vpFixedTeachers = DEFAULT_BRANCHES_CONFIG["Villa Putra"].teachers;
+                if (!Array.isArray(branchesConfig["Villa Putra"].teachers)) {
+                    branchesConfig["Villa Putra"].teachers = [];
+                }
+                vpFixedTeachers.forEach(name => {
+                    const exists = branchesConfig["Villa Putra"].teachers.some(t => t.toLowerCase() === name.toLowerCase());
+                    if (!exists) branchesConfig["Villa Putra"].teachers.push(name);
+                });
             } catch (e) {
                 console.error("Ralat memuatkan tetapan cawangan:", e);
             }
@@ -2026,6 +2321,7 @@ function getOrCreateConfigSheet() {
             }
 
             currentUser = { role: "teacher", name: teacherName, branch: branch };
+            localStorage.setItem("erph_kp2026_active_session", JSON.stringify(currentUser));
             enterWorkspace();
         }
 
@@ -2045,6 +2341,7 @@ function getOrCreateConfigSheet() {
             }
 
             currentUser = { role: "leader", name: cfg.leaderName, branch: branch };
+            localStorage.setItem("erph_kp2026_active_session", JSON.stringify(currentUser));
             document.getElementById("login-leader-password").value = "";
             enterWorkspace();
         }
@@ -2103,6 +2400,7 @@ function getOrCreateConfigSheet() {
                 roleBadge.textContent = `GURU • ${currentUser.branch}`;
 
                 teacherNav.classList.remove("hidden");
+                teacherNav.classList.add("md:flex");
                 if (mobileBottomNav) mobileBottomNav.classList.remove("hidden");
                 if (mobileUserStrip) mobileUserStrip.classList.remove("hidden");
                 document.getElementById("leader-section-panel").classList.add("hidden");
@@ -2111,6 +2409,14 @@ function getOrCreateConfigSheet() {
                 const schedSub = document.getElementById("editor-schedule-subtitle");
                 const schedAgeWrap = document.getElementById("schedule-age-wrapper");
                 const aiSchedWrap = document.getElementById("ai-schedule-type-wrapper");
+                const mergeBtn = document.getElementById("btn-merge-subject-slots");
+                if (mergeBtn) {
+                    if (currentUser.branch === "Villa Putra") {
+                        mergeBtn.classList.remove("hidden");
+                    } else {
+                        mergeBtn.classList.add("hidden");
+                    }
+                }
                 if (currentUser.branch === "Kg Melayu") {
                     if (schedAgeWrap) schedAgeWrap.classList.add("hidden");
                     if (aiSchedWrap) aiSchedWrap.classList.add("hidden");
@@ -2124,6 +2430,8 @@ function getOrCreateConfigSheet() {
                 loadTeacherClasses();
                 loadDraftOrInitForm();
                 updateJourney3TVisibility();
+                renderOrientasiDropdown();
+                populateAiClassOptions();
                 renderTeacherRecords();
                 switchTeacherTab("editor");
             } else {
@@ -2133,6 +2441,7 @@ function getOrCreateConfigSheet() {
                 roleBadge.textContent = `LEADER • ${currentUser.branch}`;
 
                 teacherNav.classList.add("hidden");
+                teacherNav.classList.remove("md:flex");
                 if (mobileBottomNav) mobileBottomNav.classList.add("hidden");
                 if (mobileUserStrip) mobileUserStrip.classList.remove("hidden");
                 const mobAutoText = document.getElementById("mobile-autosave-text");
@@ -2159,6 +2468,7 @@ function getOrCreateConfigSheet() {
             if (currentUser && currentUser.role === "teacher") {
                 autoSaveDraft();
             }
+            localStorage.removeItem("erph_kp2026_active_session");
             const lastBranch = currentUser ? currentUser.branch : selectedLoginBranch;
             clearTransientEditorState();
             currentUser = null;
@@ -2195,6 +2505,13 @@ function getOrCreateConfigSheet() {
             } else if (tabName === "ai") {
                 const aiSchedSel = document.getElementById("ai-schedule-type");
                 const edSchedSel = document.getElementById("rph-schedule-type");
+                const aiTarikh = document.getElementById("ai-tarikh");
+                const edTarikh = document.getElementById("rph-tarikh");
+                const aiHari = document.getElementById("ai-hari");
+                const edHari = document.getElementById("rph-hari");
+                if (aiTarikh && edTarikh && edTarikh.value) aiTarikh.value = edTarikh.value;
+                if (aiHari && edHari && edHari.value) aiHari.value = edHari.value;
+                populateAiClassOptions();
                 if (aiSchedSel && edSchedSel && currentUser.branch !== "Kg Melayu") {
                     aiSchedSel.value = edSchedSel.value;
                 }
@@ -2412,7 +2729,21 @@ function getOrCreateConfigSheet() {
                                 <i class="fa-solid fa-pen text-[10px] text-slate-400 absolute right-2.5 pointer-events-none"></i>
                             </div>
                         </div>
-                        <div class="flex flex-wrap gap-1.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${activeBranch === "Villa Putra" ? `
+                            <label class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-teal-50 border border-teal-200 text-[10px] font-bold text-teal-800 cursor-pointer hover:bg-teal-100 transition" title="Tandakan jika anda guru subjek yang mahu berkongsi slot ini dengan guru kelas">
+                                <input type="checkbox" class="slot-sync-enabled rounded accent-teal-600 cursor-pointer" ${saved?.syncToClass ? 'checked' : ''} onchange="autoSaveDraft()">
+                                <span>Sync ke Kelas</span>
+                            </label>
+                            <select class="slot-sync-target px-1.5 py-0.5 rounded-md border border-teal-200 bg-white text-[10px] font-bold text-teal-900 outline-none" onchange="autoSaveDraft()">
+                                <option value="">Pilih Kelas</option>
+                                <option value="3 Tahun" ${saved?.syncTargetClass === '3 Tahun' ? 'selected' : ''}>3 Tahun</option>
+                                <option value="4 Tahun" ${saved?.syncTargetClass === '4 Tahun' ? 'selected' : ''}>4 Tahun</option>
+                                <option value="5 Tahun" ${saved?.syncTargetClass === '5 Tahun' ? 'selected' : ''}>5 Tahun</option>
+                                <option value="6 Tahun" ${saved?.syncTargetClass === '6 Tahun' ? 'selected' : ''}>6 Tahun</option>
+                                <option value="5 & 6 Tahun" ${saved?.syncTargetClass === '5 & 6 Tahun' ? 'selected' : ''}>5 &amp; 6 Tahun</option>
+                            </select>
+                            ` : ''}
                             ${hasNilai ? '<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-bold">Nilai Kerohanian</span>' : ''}
                             ${hasAbm ? '<span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[10px] font-bold">ABM</span>' : ''}
                             ${hasKbat ? '<span class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 text-[10px] font-bold">KBAT</span>' : ''}
@@ -2498,7 +2829,9 @@ function getOrCreateConfigSheet() {
                         aktiviti: card.querySelector(".slot-aktiviti")?.value || "",
                         abm: card.querySelector(".slot-abm")?.value || "",
                         nilai: card.querySelector(".slot-nilai")?.value || "",
-                        kbat: card.querySelector(".slot-kbat")?.value || ""
+                        kbat: card.querySelector(".slot-kbat")?.value || "",
+                        syncToClass: card.querySelector(".slot-sync-enabled")?.checked || false,
+                        syncTargetClass: card.querySelector(".slot-sync-target")?.value || ""
                     });
                 }
             });
@@ -2662,6 +2995,36 @@ function getOrCreateConfigSheet() {
             });
         }
 
+        function populateAiClassOptions() {
+            const select = document.getElementById("ai-kelas");
+            if (!select || !currentUser) return;
+            const classes = getTeacherClasses();
+            const currentEdClass = document.getElementById("rph-kelas")?.value || "";
+            const prevVal = select.value;
+            select.innerHTML = "";
+            classes.forEach(cls => {
+                const opt = document.createElement("option");
+                opt.value = cls;
+                opt.textContent = cls;
+                select.appendChild(opt);
+            });
+            if (currentEdClass && classes.includes(currentEdClass)) {
+                select.value = currentEdClass;
+            } else if (prevVal && classes.includes(prevVal)) {
+                select.value = prevVal;
+            }
+        }
+
+        function handleAiClassChange() {
+            const kelasVal = document.getElementById("ai-kelas")?.value || "";
+            if (currentUser && currentUser.branch !== "Kg Melayu") {
+                const detectedType = detectScheduleTypeFromClassName(kelasVal);
+                const aiSchedSel = document.getElementById("ai-schedule-type");
+                if (aiSchedSel) aiSchedSel.value = detectedType;
+            }
+            populateAiSlotOptions();
+        }
+
         function syncAiDateToDay(dateStr) {
             const day = getMalayDayFromDate(dateStr);
             document.getElementById("ai-hari").value = day;
@@ -2671,6 +3034,7 @@ function getOrCreateConfigSheet() {
         async function generateAiRph() {
             const tarikh = document.getElementById("ai-tarikh").value;
             const hari = document.getElementById("ai-hari").value;
+            const kelas = document.getElementById("ai-kelas")?.value || document.getElementById("rph-kelas")?.value || "";
             const targetSlotId = document.getElementById("ai-slot-target").value;
             const topic = document.getElementById("ai-topic-input").value.trim();
 
@@ -2723,6 +3087,7 @@ Pulangkan output dalam format JSON sah mengikut skema yang ditetapkan.`;
 
             const userPrompt = `Sila jana e-RPH KP2026 untuk:
 Cawangan: ${activeBranch}
+Kelas: ${kelas || "-"}
 ${ageContext}
 Tarikh: ${tarikh} (${hari})
 Topik / Fokus Guru: ${topic}
@@ -2787,6 +3152,7 @@ ${slotDescriptions}`;
                 lastAiGeneratedResult = {
                     tarikh: tarikh,
                     hari: hari,
+                    kelas: kelas,
                     scheduleType: aiSchedType,
                     cadanganTema: parsed.cadanganTema || topic,
                     slots: parsed.slots || []
@@ -2797,6 +3163,7 @@ ${slotDescriptions}`;
             } catch (err) {
                 console.warn("Beralih ke Enjin Pintar Luar Talian KP2026:", err);
                 const smartFallback = buildSmartOfflineRph(tarikh, hari, activeBranch, aiSchedType, topic, targetSlots);
+                smartFallback.kelas = kelas;
                 lastAiGeneratedResult = smartFallback;
                 renderAiPreviewResult(lastAiGeneratedResult);
                 showToast("e-RPH KP2026 berjaya dijana (Mod Pintar Pantas)!", "success");
@@ -2906,6 +3273,7 @@ ${slotDescriptions}`;
             container.innerHTML = `
                 <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs">
                     <span class="font-bold text-indigo-900">Cadangan Tema:</span> ${escapeHtml(result.cadanganTema)} •
+                    <span class="font-bold text-indigo-900">Kelas:</span> ${escapeHtml(result.kelas || "-")} •
                     <span class="font-bold text-indigo-900">Hari:</span> ${result.hari} (${result.tarikh})
                 </div>
             `;
@@ -2937,6 +3305,9 @@ ${slotDescriptions}`;
 
             document.getElementById("rph-tarikh").value = lastAiGeneratedResult.tarikh;
             document.getElementById("rph-hari").value = lastAiGeneratedResult.hari;
+            if (lastAiGeneratedResult.kelas) {
+                loadTeacherClasses(lastAiGeneratedResult.kelas);
+            }
             if (!document.getElementById("rph-tema").value.trim() && lastAiGeneratedResult.cadanganTema) {
                 document.getElementById("rph-tema").value = lastAiGeneratedResult.cadanganTema;
             }
@@ -3083,24 +3454,45 @@ ${slotDescriptions}`;
             autoSaveDraft();
             renderTeacherRecords();
 
+            // Jika guru subjek menanda "Sync ke Kelas", gabungkan slot tersebut terus ke rekod guru kelas (tarikh & kelas sasaran yang sama)
+            const syncedCount = applySubjectTeacherSlotsToMatchingClassRecords(record);
+            if (syncedCount > 0) {
+                saveLocalRecords();
+                showToast(`${syncedCount} slot subjek turut di-sync ke rekod kelas sasaran.`, "info");
+            }
+
             const activeUrl = getBranchConfig(currentUser.branch).gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL;
             if (activeUrl) {
                 try {
-                    showToast("Menyimpan ke Google Sheets...", "info");
                     await fetch(activeUrl, {
                         method: "POST",
                         headers: { "Content-Type": "text/plain;charset=utf-8" },
                         body: JSON.stringify({
                             action: isUpdate ? "UPDATE" : "CREATE",
-                            record: record
+                            record: {
+                                id: record.id,
+                                cawangan: record.cawangan,
+                                tarikh: record.tarikh,
+                                hari: record.hari,
+                                minggu: record.minggu,
+                                namaGuru: record.namaGuru,
+                                kelasTema: record.kelasTema,
+                                kehadiran: record.kehadiran,
+                                status: record.status,
+                                ulasanLeader: record.ulasanLeader,
+                                disahkanOleh: record.disahkanOleh,
+                                tarikhSah: record.tarikhSah,
+                                slotsJson: record.slotsJson,
+                                updatedAt: record.updatedAt
+                            }
                         })
                     });
-                    showToast("Berjaya disimpan & disegerakkan ke Google Sheets!", "success");
+                    showToast(isUpdate ? "RPH dikemas kini & disegerak ke Google Sheets!" : "RPH berjaya disimpan & disegerak ke Google Sheets!", "success");
                 } catch (e) {
-                    showToast("Disimpan secara tempatan (Gagal sambung Google Sheets).", "info");
+                    showToast("RPH disimpan di peranti (Gagal segerak ke Google Sheets buat masa ini).", "info");
                 }
             } else {
-                showToast("Rekod RPH berjaya disimpan!", "success");
+                showToast(isUpdate ? "Rekod RPH berjaya dikemas kini!" : "Rekod RPH baharu berjaya disimpan!", "success");
             }
         }
 
@@ -3108,324 +3500,464 @@ ${slotDescriptions}`;
             return String(str || "").trim().toLowerCase().replace(/\s+/g, " ");
         }
 
-        async function syncFromGoogleSheets(notify = true) {
-            const activeBranch = (currentUser && currentUser.branch) || selectedLoginBranch;
-            const url = getBranchConfig(activeBranch).gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL;
-            if (!url) {
-                if (notify) showToast("Sila masukkan Web App URL Google Sheets dalam Tetapan dahulu.", "info");
+        function normalizeDateYmd(dateStr) {
+            if (!dateStr) return "";
+            const raw = String(dateStr).trim();
+            if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+            if (raw.includes("T")) {
+                const d = new Date(raw);
+                if (!isNaN(d.getTime())) {
+                    return d.toLocaleDateString("en-CA", {
+                        timeZone: "Asia/Kuala_Lumpur",
+                        year: "numeric",
+                        month: "2-digit",
+                        day: "2-digit"
+                    });
+                }
+                return raw.split("T")[0];
+            }
+            return raw;
+        }
+
+        function classMatchesTarget(recordClass, targetClass) {
+            const rc = normalizeKey(recordClass);
+            const tc = normalizeKey(targetClass);
+            if (!rc || !tc) return false;
+            if (rc === tc || rc.includes(tc) || tc.includes(rc)) return true;
+            // Padanan angka umur (contoh: "5 Tahun" sepadan dengan "5&6 Tahun" atau "5 Tahun Al-Farabi")
+            const rcNums = rc.match(/[3-6]/g) || [];
+            const tcNums = tc.match(/[3-6]/g) || [];
+            return tcNums.some(n => rcNums.includes(n));
+        }
+
+        function applySubjectTeacherSlotsToMatchingClassRecords(sourceRecord) {
+            if (!sourceRecord || !Array.isArray(sourceRecord.slots)) return 0;
+            const sharedSlots = sourceRecord.slots.filter(s => s.type === "slot" && s.syncToClass && s.syncTargetClass);
+            if (sharedSlots.length === 0) return 0;
+
+            const srcDate = normalizeDateYmd(sourceRecord.tarikh);
+            let count = 0;
+            const updatedTargets = [];
+            allRecords.forEach(targetRec => {
+                if (targetRec.id === sourceRecord.id) return;
+                if (normalizeKey(targetRec.cawangan) !== normalizeKey(sourceRecord.cawangan)) return;
+                if (normalizeDateYmd(targetRec.tarikh) !== srcDate) return;
+
+                let targetSlots = Array.isArray(targetRec.slots) ? targetRec.slots : [];
+                if (targetSlots.length === 0 && targetRec.slotsJson) {
+                    try { targetSlots = JSON.parse(targetRec.slotsJson); } catch (e) {}
+                }
+
+                let updated = false;
+                sharedSlots.forEach(srcSlot => {
+                    if (!classMatchesTarget(targetRec.kelas || targetRec.kelasTema, srcSlot.syncTargetClass)) return;
+                    const idx = targetSlots.findIndex(ts => ts.id === srcSlot.id || normalizeKey(ts.time) === normalizeKey(srcSlot.time));
+                    if (idx !== -1) {
+                        targetSlots[idx] = {
+                            ...targetSlots[idx],
+                            subject: srcSlot.subject || targetSlots[idx].subject,
+                            sp: srcSlot.sp,
+                            objektif: srcSlot.objektif,
+                            aktiviti: srcSlot.aktiviti,
+                            abm: (srcSlot.abm ? srcSlot.abm + "\n" : "") + `(Guru Subjek: ${sourceRecord.namaGuru})`,
+                            nilai: srcSlot.nilai,
+                            kbat: srcSlot.kbat
+                        };
+                        updated = true;
+                        count++;
+                    }
+                });
+
+                if (updated) {
+                    targetRec.slots = targetSlots;
+                    targetRec.slotsJson = JSON.stringify(targetSlots);
+                    targetRec.updatedAt = new Date().toISOString();
+                    updatedTargets.push(targetRec);
+                }
+            });
+
+            // Hantar juga rekod guru kelas yang telah dikemas kini ke Google Sheets
+            const activeUrl = getBranchConfig(sourceRecord.cawangan).gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL;
+            if (activeUrl && updatedTargets.length > 0) {
+                updatedTargets.forEach(targetRec => {
+                    fetch(activeUrl, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({
+                            action: "UPDATE",
+                            record: {
+                                id: targetRec.id,
+                                cawangan: targetRec.cawangan,
+                                tarikh: targetRec.tarikh,
+                                hari: targetRec.hari,
+                                minggu: targetRec.minggu,
+                                namaGuru: targetRec.namaGuru,
+                                kelasTema: targetRec.kelasTema,
+                                kehadiran: targetRec.kehadiran,
+                                status: targetRec.status,
+                                ulasanLeader: targetRec.ulasanLeader,
+                                disahkanOleh: targetRec.disahkanOleh,
+                                tarikhSah: targetRec.tarikhSah,
+                                slotsJson: targetRec.slotsJson,
+                                updatedAt: targetRec.updatedAt
+                            }
+                        })
+                    }).catch(() => {});
+                });
+            }
+            return count;
+        }
+
+        async function mergeSubjectTeacherSlotsIntoEditor() {
+            if (!currentUser || currentUser.role !== "teacher") return;
+            if (currentUser.branch !== "Villa Putra") {
+                showToast("Fungsi Gabung Slot Guru Subjek hanya tersedia untuk Cawangan Villa Putra.", "info");
+                return;
+            }
+            const currentTarikh = normalizeDateYmd(document.getElementById("rph-tarikh").value);
+            const currentKelas = document.getElementById("rph-kelas").value;
+            const currentHari = document.getElementById("rph-hari").value;
+
+            // Tarik rekod terkini dari Google Sheets dahulu supaya slot cikgu subjek dari peranti lain turut masuk
+            if (typeof syncFromGoogleSheets === "function") {
+                showToast("Menyemak slot guru subjek terkini...", "info");
+                await syncFromGoogleSheets(false);
+            }
+
+            const matchingShared = [];
+            allRecords.forEach(rec => {
+                if (normalizeKey(rec.cawangan) !== normalizeKey(currentUser.branch)) return;
+                if (normalizeKey(rec.namaGuru) === normalizeKey(currentUser.name)) return;
+                const recDate = normalizeDateYmd(rec.tarikh);
+                if (recDate !== currentTarikh) return;
+
+                let slots = Array.isArray(rec.slots) ? rec.slots : [];
+                if (slots.length === 0 && rec.slotsJson) {
+                    try { slots = JSON.parse(rec.slotsJson); } catch (e) {}
+                }
+                slots.forEach(s => {
+                    if (s.type === "slot" && s.syncToClass && s.syncTargetClass && classMatchesTarget(currentKelas, s.syncTargetClass)) {
+                        matchingShared.push({ sourceGuru: rec.namaGuru, slot: s });
+                    }
+                });
+            });
+
+            if (matchingShared.length === 0) {
+                showToast(`Tiada slot guru subjek di-sync untuk ${currentKelas} pada ${formatDateMalay(currentTarikh)}. Pastikan guru subjek sudah tanda ☑ Sync ke Kelas, pilih kelas & tekan Simpan RPH.`, "info");
                 return;
             }
 
-            const icon = document.getElementById("sync-icon");
-            if (icon) icon.classList.add("fa-spin");
+            const currentForm = collectFormAsRecord();
+            let currentSlots = currentForm.slots || [];
+            let mergedCount = 0;
 
-            try {
-                const res = await fetch(url);
-                const data = await res.json();
-                if (data && data.branchConfigs && typeof data.branchConfigs === "object") {
-                    BRANCH_NAMES.forEach(b => {
-                        if (data.branchConfigs[b]) {
-                            const cloudCfg = data.branchConfigs[b];
-                            const localTeachers = branchesConfig[b].teachers || [];
-                            const mergedTeachers = Array.from(new Set([...localTeachers, ...(cloudCfg.teachers || [])]));
-                            branchesConfig[b] = {
-                                ...branchesConfig[b],
-                                institutionName: cloudCfg.institutionName || branchesConfig[b].institutionName,
-                                teachers: mergedTeachers,
-                                leaderName: cloudCfg.leaderName || branchesConfig[b].leaderName
-                            };
-                        }
-                    });
-                    saveAppConfigToStorage();
-                    if (!currentUser) {
-                        handleLoginBranchChange(selectedLoginBranch);
-                    }
+            matchingShared.forEach(item => {
+                const idx = currentSlots.findIndex(cs => cs.id === item.slot.id || normalizeKey(cs.time) === normalizeKey(item.slot.time));
+                if (idx !== -1) {
+                    currentSlots[idx] = {
+                        ...currentSlots[idx],
+                        subject: item.slot.subject || currentSlots[idx].subject,
+                        sp: item.slot.sp,
+                        objektif: item.slot.objektif,
+                        aktiviti: item.slot.aktiviti,
+                        abm: (item.slot.abm ? item.slot.abm + "\n" : "") + `(Guru Subjek: ${item.sourceGuru})`,
+                        nilai: item.slot.nilai,
+                        kbat: item.slot.kbat
+                    };
+                    mergedCount++;
                 }
-                if (data && Array.isArray(data.records)) {
-                    const cloudNormalized = data.records.map(r => {
-                        let parsedSlots = [];
-                        if (r.slotsJson) {
-                            try { parsedSlots = JSON.parse(r.slotsJson); } catch (e) {}
-                        }
-                        return {
-                            ...r,
-                            cawangan: String(r.cawangan || "Kg Melayu").trim(),
-                            namaGuru: String(r.namaGuru || "").trim(),
-                            slots: parsedSlots
-                        };
-                    });
+            });
 
-                    // Gabungkan (merge) rekod tempatan & Google Sheets supaya rekod baru tidak hilang
-                    const mergedMap = new Map();
-                    cloudNormalized.forEach(r => {
-                        if (r.id) mergedMap.set(String(r.id), r);
-                    });
-                    allRecords.forEach(localRec => {
-                        if (!localRec.id) return;
-                        const idKey = String(localRec.id);
-                        const cloudRec = mergedMap.get(idKey);
-                        if (!cloudRec) {
-                            mergedMap.set(idKey, localRec);
-                        } else {
-                            const localTime = new Date(localRec.updatedAt || 0).getTime();
-                            const cloudTime = new Date(cloudRec.updatedAt || 0).getTime();
-                            if (localTime > cloudTime) {
-                                mergedMap.set(idKey, localRec);
-                            }
-                        }
-                    });
-                    allRecords = Array.from(mergedMap.values()).sort((a, b) =>
-                        new Date(b.updatedAt || b.tarikh || 0).getTime() - new Date(a.updatedAt || a.tarikh || 0).getTime()
-                    );
-
-                    saveLocalRecords();
-                    if (currentUser) {
-                        if (currentUser.role === "teacher") renderTeacherRecords();
-                        else {
-                            populateLeaderTeacherFilter();
-                            renderLeaderRecords();
-                        }
-                    }
-                    if (notify) showToast("Data & senarai guru berjaya ditarik dari Google Sheets!", "success");
-                }
-            } catch (e) {
-                if (notify) showToast("Tidak dapat menarik data dari Google Sheets.", "error");
-            } finally {
-                if (icon) icon.classList.remove("fa-spin");
+            if (mergedCount > 0) {
+                renderScheduleSlots(currentHari, currentSlots);
+                autoSaveDraft();
+                showToast(`${mergedCount} slot guru subjek berjaya digabungkan ke borang ini!`, "success");
+            } else {
+                showToast(`Slot ditemui (${matchingShared.length}), tetapi masa slot tidak sepadan dengan jadual kelas ini.`, "info");
             }
         }
 
         function renderTeacherRecords() {
             if (!currentUser || currentUser.role !== "teacher") return;
-            const myRecords = allRecords.filter(r =>
-                normalizeKey(r.namaGuru) === normalizeKey(currentUser.name) &&
-                normalizeKey(r.cawangan) === normalizeKey(currentUser.branch)
-            );
-
-            document.getElementById("teacher-record-count").textContent = myRecords.length;
-            const mobCount = document.getElementById("mobile-teacher-record-count");
-            if (mobCount) mobCount.textContent = myRecords.length;
             const list = document.getElementById("teacher-records-list");
-            list.innerHTML = "";
+            const sel = document.getElementById("teacher-records-select");
+            const countBadge = document.getElementById("teacher-record-count");
+            const mobBadge = document.getElementById("mobile-teacher-record-count");
+            if (!list || !sel) return;
 
-            if (myRecords.length === 0) {
-                list.innerHTML = `
-                    <div class="col-span-full text-center py-12 text-slate-400">
-                        <i class="fa-solid fa-folder-open text-3xl mb-2"></i>
-                        <p class="text-sm font-bold text-slate-600">Tiada rekod e-RPH disimpan lagi</p>
-                        <p class="text-xs mt-1">Isi RPH pada tab Editor dan tekan butang Simpan RPH.</p>
-                    </div>
-                `;
+            const mine = allRecords.filter(r =>
+                normalizeKey(r.cawangan) === normalizeKey(currentUser.branch) &&
+                normalizeKey(r.namaGuru) === normalizeKey(currentUser.name)
+            );
+            if (countBadge) countBadge.textContent = String(mine.length);
+            if (mobBadge) mobBadge.textContent = String(mine.length);
+
+            const prevVal = sel.value;
+            sel.innerHTML = "";
+            if (mine.length === 0) {
+                const opt = document.createElement("option");
+                opt.value = "";
+                opt.textContent = "-- Belum ada rekod e-RPH disimpan --";
+                sel.appendChild(opt);
+                list.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs font-semibold">Belum ada rekod e-RPH disimpan.</div>`;
                 return;
             }
 
-            myRecords.forEach(rec => {
-                const badgeClass = getStatusBadgeClass(rec.status);
-                const card = document.createElement("div");
-                card.className = "border border-slate-200 rounded-2xl p-4 bg-slate-50/60 hover:bg-white hover:shadow-md transition flex flex-col justify-between gap-3";
-                card.innerHTML = `
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-2">
-                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeClass}">${escapeHtml(rec.status || "Belum Disemak")}</span>
-                            <span class="text-xs font-bold text-slate-500">${escapeHtml(rec.hari)}</span>
-                        </div>
-                        <h4 class="text-sm font-extrabold text-slate-900">${formatDateMalay(rec.tarikh)}</h4>
-                        <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(rec.minggu || "-")} • ${escapeHtml(rec.kelasTema || "-")}</p>
-                        ${rec.ulasanLeader ? `
-                            <div class="mt-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
-                                <b>Ulasan Leader:</b> ${escapeHtml(rec.ulasanLeader)}
-                            </div>
-                        ` : ''}
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-slate-200">
-                        <button type="button" onclick="editTeacherRecord('${rec.id}')" class="py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
-                            <i class="fa-solid fa-pen"></i> Buka
-                        </button>
-                        <button type="button" onclick="printTeacherRecord('${rec.id}')" class="py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
-                            <i class="fa-solid fa-print"></i> Cetak
-                        </button>
-                        <button type="button" onclick="confirmDeleteRecord('${rec.id}')" class="py-2 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold">
-                            <i class="fa-solid fa-trash"></i> Padam
-                        </button>
-                    </div>
-                `;
-                list.appendChild(card);
+            mine.forEach(rec => {
+                const opt = document.createElement("option");
+                opt.value = rec.id;
+                opt.textContent = `${rec.hari || "-"} • ${formatDateMalay(rec.tarikh)} — ${rec.kelasTema || rec.kelas || "-"} (${rec.status || "Belum Disemak"})`;
+                sel.appendChild(opt);
             });
+
+            if (prevVal && mine.some(r => r.id === prevVal)) {
+                sel.value = prevVal;
+            } else {
+                sel.value = mine[0].id;
+            }
+            renderSelectedTeacherRecordPreview();
         }
 
-        function editTeacherRecord(id) {
-            const rec = allRecords.find(r => r.id === id && r.cawangan === currentUser.branch);
+        function renderSelectedTeacherRecordPreview() {
+            const sel = document.getElementById("teacher-records-select");
+            const list = document.getElementById("teacher-records-list");
+            if (!sel || !list) return;
+            const rec = allRecords.find(r => r.id === sel.value);
+            if (!rec) {
+                list.innerHTML = "";
+                return;
+            }
+            list.innerHTML = `
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3">
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-extrabold text-slate-900">${escapeHtml(rec.hari || "-")} • ${formatDateMalay(rec.tarikh)}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${getStatusBadgeClass(rec.status)}">${escapeHtml(rec.status || "Belum Disemak")}</span>
+                        </div>
+                        <p class="text-xs font-semibold text-indigo-700">${escapeHtml(rec.kelasTema || rec.kelas || "-")}</p>
+                        ${rec.ulasanLeader ? `<p class="text-xs text-slate-600 italic bg-white p-2.5 rounded-xl border border-slate-200">Ulasan Leader: ${escapeHtml(rec.ulasanLeader)}</p>` : ""}
+                    </div>
+                    <div class="flex gap-2 pt-2 border-t border-slate-200">
+                        <button type="button" onclick="openSavedTeacherRecord('${escapeHtml(rec.id)}')" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold"><i class="fa-solid fa-folder-open mr-1.5"></i> Buka Rekod</button>
+                        <button type="button" onclick="deleteSavedRecord('${escapeHtml(rec.id)}')" class="px-4 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold"><i class="fa-solid fa-trash mr-1"></i> Padam</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openSavedTeacherRecord(recordId) {
+            const rec = allRecords.find(r => r.id === recordId);
             if (!rec) return;
             populateEditorWithRecord(rec, true);
-            autoSaveDraft();
             switchTeacherTab("editor");
         }
 
-        function printTeacherRecord(id) {
-            const rec = allRecords.find(r => r.id === id && r.cawangan === currentUser.branch);
-            if (!rec) return;
-            populateEditorWithRecord(rec, false);
-            switchTeacherTab("print");
-        }
-
-        function confirmDeleteRecord(id) {
-            showConfirmModal(
-                "Padam Rekod e-RPH?",
-                "Rekod ini akan dipadamkan daripada senarai anda dan Google Sheets.",
-                async () => {
-                    allRecords = allRecords.filter(r => r.id !== id);
-                    saveLocalRecords();
-                    renderTeacherRecords();
-
-                    const activeUrl = getBranchConfig(currentUser.branch).gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL;
-                    if (activeUrl) {
-                        try {
-                            await fetch(activeUrl, {
-                                method: "POST",
-                                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                                body: JSON.stringify({ action: "DELETE", id: id })
-                            });
-                        } catch (e) {}
-                    }
-                    showToast("Rekod e-RPH berjaya dipadamkan.", "success");
+        function deleteSavedRecord(recordId) {
+            showConfirmModal("Padam Rekod RPH", "Adakah anda pasti mahu memadam rekod ini?", async () => {
+                allRecords = allRecords.filter(r => r.id !== recordId);
+                saveLocalRecords();
+                renderTeacherRecords();
+                const activeUrl = getBranchConfig(currentUser.branch).gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL;
+                if (activeUrl) {
+                    try {
+                        await fetch(activeUrl, {
+                            method: "POST",
+                            headers: { "Content-Type": "text/plain;charset=utf-8" },
+                            body: JSON.stringify({ action: "DELETE", id: recordId })
+                        });
+                    } catch (e) {}
                 }
-            );
+                showToast("Rekod RPH telah dipadam.", "info");
+            });
         }
 
         function populateLeaderTeacherFilter() {
-            const select = document.getElementById("leader-filter-teacher");
-            const branchFilter = document.getElementById("leader-filter-branch")?.value || "CURRENT";
-            const targetBranch = branchFilter === "CURRENT" ? currentUser.branch : branchFilter;
+            const sel = document.getElementById("leader-filter-teacher");
+            const branchSel = document.getElementById("leader-filter-branch");
+            if (!sel || !currentUser) return;
+            const bVal = branchSel ? branchSel.value : "CURRENT";
+            const targetBranch = bVal === "CURRENT" ? currentUser.branch : bVal;
 
-            const branchLabel = targetBranch === "ALL" ? "Semua Cawangan" : targetBranch;
-            select.innerHTML = `<option value="ALL">Semua Guru (${escapeHtml(branchLabel)})</option>`;
-
-            let relevantRecords = allRecords;
-            let configuredTeachers = [];
-
-            if (targetBranch === "ALL") {
-                BRANCH_NAMES.forEach(b => {
-                    const cfg = getBranchConfig(b);
-                    if (Array.isArray(cfg.teachers)) configuredTeachers.push(...cfg.teachers);
-                });
-            } else {
-                relevantRecords = allRecords.filter(r => normalizeKey(r.cawangan) === normalizeKey(targetBranch));
-                const branchCfg = getBranchConfig(targetBranch);
-                if (Array.isArray(branchCfg.teachers)) configuredTeachers.push(...branchCfg.teachers);
-            }
-
-            const names = new Set([...configuredTeachers, ...relevantRecords.map(r => r.namaGuru).filter(Boolean)]);
-            names.forEach(name => {
-                const opt = document.createElement("option");
-                opt.value = name;
-                opt.textContent = name;
-                select.appendChild(opt);
+            const names = new Set();
+            allRecords.forEach(r => {
+                if (targetBranch === "ALL" || normalizeKey(r.cawangan) === normalizeKey(targetBranch)) {
+                    if (r.namaGuru) names.add(r.namaGuru);
+                }
             });
+            const prev = sel.value;
+            sel.innerHTML = `<option value="ALL">Semua Guru</option>`;
+            Array.from(names).sort().forEach(n => {
+                const opt = document.createElement("option");
+                opt.value = n;
+                opt.textContent = n;
+                sel.appendChild(opt);
+            });
+            if (prev && Array.from(names).includes(prev)) sel.value = prev;
         }
 
         function renderLeaderRecords() {
             if (!currentUser || currentUser.role !== "leader") return;
+            const list = document.getElementById("leader-records-list");
+            const sel = document.getElementById("leader-records-select");
+            if (!list || !sel) return;
 
-            const branchFilter = document.getElementById("leader-filter-branch")?.value || "CURRENT";
-            const targetBranch = branchFilter === "CURRENT" ? currentUser.branch : branchFilter;
-            const branchRecords = targetBranch === "ALL"
-                ? allRecords
-                : allRecords.filter(r => normalizeKey(r.cawangan) === normalizeKey(targetBranch));
+            const branchVal = document.getElementById("leader-filter-branch")?.value || "CURRENT";
+            const teacherVal = document.getElementById("leader-filter-teacher")?.value || "ALL";
+            const statusVal = document.getElementById("leader-filter-status")?.value || "ALL";
+            const targetBranch = branchVal === "CURRENT" ? currentUser.branch : branchVal;
 
-            document.getElementById("stat-total").textContent = branchRecords.length;
-            document.getElementById("stat-pending").textContent = branchRecords.filter(r => (r.status || "Belum Disemak") === "Belum Disemak").length;
-            document.getElementById("stat-approved").textContent = branchRecords.filter(r => r.status === "Telah Disahkan").length;
-            document.getElementById("stat-revision").textContent = branchRecords.filter(r => r.status === "Perlu Baiki").length;
+            const branchFiltered = allRecords.filter(r =>
+                targetBranch === "ALL" || normalizeKey(r.cawangan) === normalizeKey(targetBranch)
+            );
+            document.getElementById("stat-total").textContent = String(branchFiltered.length);
+            document.getElementById("stat-pending").textContent = String(branchFiltered.filter(r => !r.status || r.status === "Belum Disemak").length);
+            document.getElementById("stat-approved").textContent = String(branchFiltered.filter(r => r.status === "Telah Disahkan").length);
+            document.getElementById("stat-revision").textContent = String(branchFiltered.filter(r => r.status === "Perlu Baiki").length);
 
-            const teacherFilter = document.getElementById("leader-filter-teacher").value;
-            const statusFilter = document.getElementById("leader-filter-status").value;
-
-            const filtered = branchRecords.filter(r => {
-                const matchT = teacherFilter === "ALL" || normalizeKey(r.namaGuru) === normalizeKey(teacherFilter);
-                const st = r.status || "Belum Disemak";
-                const matchS = statusFilter === "ALL" || st === statusFilter;
-                return matchT && matchS;
+            const filtered = branchFiltered.filter(r => {
+                const okTeacher = teacherVal === "ALL" || normalizeKey(r.namaGuru) === normalizeKey(teacherVal);
+                const okStatus = statusVal === "ALL" || (r.status || "Belum Disemak") === statusVal;
+                return okTeacher && okStatus;
             });
 
-            const list = document.getElementById("leader-records-list");
-            list.innerHTML = "";
-
+            const prevVal = sel.value;
+            sel.innerHTML = "";
             if (filtered.length === 0) {
-                list.innerHTML = `
-                    <div class="col-span-full text-center py-12 text-slate-400">
-                        <i class="fa-solid fa-clipboard-check text-3xl mb-2"></i>
-                        <p class="text-sm font-bold text-slate-600">Tiada rekod RPH ditemui untuk tapisan ini</p>
-                    </div>
-                `;
+                const opt = document.createElement("option");
+                opt.value = "";
+                opt.textContent = "-- Tiada rekod RPH dijumpai --";
+                sel.appendChild(opt);
+                list.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs font-semibold">Tiada rekod RPH dijumpai mengikut tapisan ini.</div>`;
                 return;
             }
 
             filtered.forEach(rec => {
-                const st = rec.status || "Belum Disemak";
-                const badgeClass = getStatusBadgeClass(st);
-                const card = document.createElement("div");
-                card.className = "border border-slate-200 rounded-2xl p-4 bg-white shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3";
-                card.innerHTML = `
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-2">
-                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeClass}">${escapeHtml(st)}</span>
-                            <span class="text-xs font-bold text-teal-700">${escapeHtml(rec.hari)}</span>
-                        </div>
-                        <div class="flex items-center justify-between gap-2">
-                            <h4 class="text-sm font-extrabold text-slate-900">${escapeHtml(rec.namaGuru)}</h4>
-                            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold">${escapeHtml(rec.cawangan || "-")}</span>
-                        </div>
-                        <p class="text-xs font-semibold text-slate-700 mt-0.5">${formatDateMalay(rec.tarikh)} • ${escapeHtml(rec.minggu || "-")}</p>
-                        <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(rec.kelasTema || "-")}</p>
-                        ${rec.ulasanLeader ? `
-                            <div class="mt-2 p-2 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
-                                <b>Komen Leader:</b> ${escapeHtml(rec.ulasanLeader)}
-                            </div>
-                        ` : ''}
-                    </div>
-
-                    <button type="button" onclick="openLeaderReviewModal('${rec.id}')" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-eye"></i> Semak & Sahkan RPH
-                    </button>
-                `;
-                list.appendChild(card);
+                const opt = document.createElement("option");
+                opt.value = rec.id;
+                opt.textContent = `${rec.namaGuru || "-"} • ${rec.cawangan || "-"} • ${rec.hari || "-"} (${formatDateMalay(rec.tarikh)}) — ${rec.status || "Belum Disemak"}`;
+                sel.appendChild(opt);
             });
+
+            if (prevVal && filtered.some(r => r.id === prevVal)) {
+                sel.value = prevVal;
+            } else {
+                sel.value = filtered[0].id;
+            }
+            renderSelectedLeaderRecordPreview();
         }
 
-        function openLeaderReviewModal(id) {
-            const rec = allRecords.find(r => r.id === id);
-            if (!rec) return;
-            activeReviewRecordId = id;
+        function renderSelectedLeaderRecordPreview() {
+            const sel = document.getElementById("leader-records-select");
+            const list = document.getElementById("leader-records-list");
+            if (!sel || !list) return;
+            const rec = allRecords.find(r => r.id === sel.value);
+            if (!rec) {
+                list.innerHTML = "";
+                return;
+            }
+            list.innerHTML = `
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3">
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-extrabold text-slate-900">${escapeHtml(rec.namaGuru || "-")}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${getStatusBadgeClass(rec.status)}">${escapeHtml(rec.status || "Belum Disemak")}</span>
+                        </div>
+                        <p class="text-xs font-semibold text-teal-700">${escapeHtml(rec.cawangan || "-")} • ${escapeHtml(rec.hari || "-")} (${formatDateMalay(rec.tarikh)})</p>
+                        <p class="text-xs text-slate-600">${escapeHtml(rec.kelasTema || rec.kelas || "-")}</p>
+                    </div>
+                    <button type="button" onclick="openLeaderReviewModal('${escapeHtml(rec.id)}')" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">
+                        <i class="fa-solid fa-clipboard-check mr-1.5"></i> Semak &amp; Sahkan
+                    </button>
+                </div>
+            `;
+        }
 
-            document.getElementById("modal-review-meta").textContent = `${rec.namaGuru} (${rec.cawangan || "-"}) • ${rec.hari}, ${formatDateMalay(rec.tarikh)} • ${rec.kelasTema || "-"}`;
+        async function syncFromGoogleSheets(showMsg = false) {
+            const branchName = (currentUser && currentUser.branch) || selectedLoginBranch || "Kg Melayu";
+            const url = (getBranchConfig(branchName).gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL || "").trim();
+            if (!url) return;
+            const icon = document.getElementById("sync-icon");
+            if (icon) icon.classList.add("fa-spin");
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                if (data && data.status === "success") {
+                    if (Array.isArray(data.records)) {
+                        allRecords = data.records.map(r => {
+                            let parsedSlots = [];
+                            if (r.slotsJson) {
+                                try { parsedSlots = JSON.parse(r.slotsJson); } catch (e) {}
+                            }
+                            return { ...r, slots: parsedSlots };
+                        });
+                        saveLocalRecords();
+                    }
+                    if (data.branchConfigs && typeof data.branchConfigs === "object") {
+                        let configChanged = false;
+                        Object.keys(data.branchConfigs).forEach(bName => {
+                            const remoteCfg = data.branchConfigs[bName];
+                            if (!remoteCfg || !branchesConfig[bName]) return;
+                            const localCfg = branchesConfig[bName];
+                            if (remoteCfg.institutionName && !localCfg.institutionName) {
+                                localCfg.institutionName = remoteCfg.institutionName;
+                                configChanged = true;
+                            }
+                            if (remoteCfg.leaderName && remoteCfg.leaderName.trim()) {
+                                localCfg.leaderName = remoteCfg.leaderName.trim();
+                                configChanged = true;
+                            }
+                            if (Array.isArray(remoteCfg.teachers) && remoteCfg.teachers.length > 0) {
+                                if (!Array.isArray(localCfg.teachers)) localCfg.teachers = [];
+                                remoteCfg.teachers.forEach(tName => {
+                                    const clean = String(tName || "").trim();
+                                    if (clean && !localCfg.teachers.some(x => x.toLowerCase() === clean.toLowerCase())) {
+                                        localCfg.teachers.push(clean);
+                                        configChanged = true;
+                                    }
+                                });
+                            }
+                        });
+                        if (configChanged) {
+                            saveAppConfigToStorage();
+                            if (!currentUser) {
+                                handleLoginBranchChange(selectedLoginBranch);
+                            }
+                        }
+                    }
+                    if (currentUser) {
+                        if (currentUser.role === "teacher") renderTeacherRecords();
+                        else { populateLeaderTeacherFilter(); renderLeaderRecords(); }
+                    }
+                    if (showMsg) showToast("Data berjaya disegerakkan dari Google Sheets!", "success");
+                }
+            } catch (e) {
+                if (showMsg) showToast("Gagal memuat turun data dari Google Sheets.", "error");
+            } finally {
+                if (icon) icon.classList.remove("fa-spin");
+            }
+        }
+
+        function openLeaderReviewModal(recordId) {
+            const rec = allRecords.find(r => r.id === recordId);
+            if (!rec) return;
+            activeReviewRecordId = recordId;
+            document.getElementById("modal-review-meta").textContent = `${rec.namaGuru || "-"} • ${rec.cawangan || "-"} • ${rec.hari || "-"} (${formatDateMalay(rec.tarikh)}) • ${rec.kelasTema || "-"}`;
             document.getElementById("modal-leader-comment").value = rec.ulasanLeader || "";
 
-            const container = document.getElementById("modal-review-slots");
-            container.innerHTML = "";
-
-            let slots = rec.slots || [];
+            let slots = Array.isArray(rec.slots) ? rec.slots : [];
             if (slots.length === 0 && rec.slotsJson) {
                 try { slots = JSON.parse(rec.slotsJson); } catch (e) {}
             }
-
-            slots.forEach(s => {
-                const div = document.createElement("div");
-                if (s.type === "merge") {
-                    div.className = "p-2.5 rounded-xl bg-slate-100 text-center text-xs font-extrabold text-slate-700";
-                    div.textContent = `${s.time} — ${s.subject}`;
-                } else {
-                    div.className = "p-3.5 rounded-xl border border-slate-200 bg-white text-xs space-y-1.5";
-                    div.innerHTML = `
-                        <div class="font-extrabold text-teal-800 border-b border-slate-100 pb-1">${escapeHtml(s.time)} — ${escapeHtml(s.subject)}</div>
-                        <p><b>SP:</b> ${escapeHtml(s.sp || "-")}</p>
-                        <p><b>Objektif:</b> ${escapeHtml(s.objektif || "-")}</p>
-                        <p class="whitespace-pre-line"><b>Aktiviti:</b> ${escapeHtml(s.aktiviti || "-")}</p>
-                        <p><b>ABM/Catatan:</b> ${escapeHtml(s.abm || "-")} ${s.nilai ? `| <b>Nilai:</b> ${escapeHtml(s.nilai)}` : ""} ${s.kbat ? `| <b>KBAT:</b> ${escapeHtml(s.kbat)}` : ""}</p>
-                    `;
-                }
-                container.appendChild(div);
-            });
+            const container = document.getElementById("modal-review-slots");
+            container.innerHTML = slots.filter(s => s.type !== "merge").map(s => `
+                <div class="p-3.5 rounded-2xl bg-white border border-slate-200 text-xs space-y-1">
+                    <div class="font-extrabold text-teal-800">${escapeHtml(s.time)} — ${escapeHtml(s.subject)}</div>
+                    <p><b>SP:</b> ${escapeHtml(s.sp || "-")}</p>
+                    <p><b>Objektif:</b> ${escapeHtml(s.objektif || "-")}</p>
+                    <p class="whitespace-pre-line"><b>Aktiviti:</b> ${escapeHtml(s.aktiviti || "-")}</p>
+                    <p><b>ABM:</b> ${escapeHtml(s.abm || "-")}</p>
+                </div>
+            `).join("") || `<p class="text-xs text-slate-500 text-center py-6">Tiada butiran slot direkodkan.</p>`;
 
             document.getElementById("leader-review-modal").classList.remove("hidden");
         }
@@ -3436,24 +3968,21 @@ ${slotDescriptions}`;
         }
 
         async function submitLeaderDecision(decisionStatus) {
-            if (!activeReviewRecordId) return;
-            const idx = allRecords.findIndex(r => r.id === activeReviewRecordId);
-            if (idx === -1) return;
+            if (!activeReviewRecordId || !currentUser) return;
+            const rec = allRecords.find(r => r.id === activeReviewRecordId);
+            if (!rec) return;
 
             const comment = document.getElementById("modal-leader-comment").value.trim();
-            const todayStr = formatDateMalay(new Date().toISOString().split("T")[0]);
+            rec.status = decisionStatus;
+            rec.ulasanLeader = comment;
+            rec.disahkanOleh = currentUser.name;
+            rec.tarikhSah = new Date().toLocaleDateString("ms-MY");
 
-            allRecords[idx].status = decisionStatus;
-            allRecords[idx].ulasanLeader = comment;
-            allRecords[idx].disahkanOleh = decisionStatus === "Telah Disahkan" ? currentUser.name : "";
-            allRecords[idx].tarikhSah = decisionStatus === "Telah Disahkan" ? todayStr : "";
-
-            const updatedRec = allRecords[idx];
             saveLocalRecords();
             renderLeaderRecords();
             closeLeaderReviewModal();
 
-            const activeUrl = getBranchConfig(currentUser.branch).gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL;
+            const activeUrl = getBranchConfig(rec.cawangan || currentUser.branch).gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL;
             if (activeUrl) {
                 try {
                     await fetch(activeUrl, {
@@ -3461,12 +3990,17 @@ ${slotDescriptions}`;
                         headers: { "Content-Type": "text/plain;charset=utf-8" },
                         body: JSON.stringify({
                             action: "REVIEW",
-                            record: updatedRec
+                            record: {
+                                id: rec.id,
+                                status: rec.status,
+                                ulasanLeader: rec.ulasanLeader,
+                                disahkanOleh: rec.disahkanOleh,
+                                tarikhSah: rec.tarikhSah
+                            }
                         })
                     });
                 } catch (e) {}
             }
-
             showToast(`Rekod RPH telah dikemas kini sebagai "${decisionStatus}".`, "success");
         }
 
@@ -3555,8 +4089,26 @@ ${slotDescriptions}`;
 
         function formatDateMalay(dateStr) {
             if (!dateStr) return "-";
-            const parts = dateStr.split("-");
-            if (parts.length !== 3) return dateStr;
+            const raw = String(dateStr).trim();
+            // Jika format ISO daripada Google Sheets (cth: 2026-12-22T16:00:00.000Z)
+            if (raw.includes("T")) {
+                const d = new Date(raw);
+                if (!isNaN(d.getTime())) {
+                    return d.toLocaleDateString("ms-MY", {
+                        timeZone: "Asia/Kuala_Lumpur",
+                        day: "2-digit",
+                        month: "2-digit",
+                        year: "numeric"
+                    });
+                }
+                const onlyDate = raw.split("T")[0];
+                const partsIso = onlyDate.split("-");
+                if (partsIso.length === 3) {
+                    return `${partsIso[2]}/${partsIso[1]}/${partsIso[0]}`;
+                }
+            }
+            const parts = raw.split("-");
+            if (parts.length !== 3) return raw;
             return `${parts[2]}/${parts[1]}/${parts[0]}`;
         }
 
