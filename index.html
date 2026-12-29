@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -336,9 +337,6 @@
                         <div class="flex flex-wrap gap-2">
                             <button type="button" id="btn-merge-subject-slots" onclick="mergeSubjectTeacherSlotsIntoEditor()" class="hidden px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-bold flex items-center gap-1.5 transition">
                                 <i class="fa-solid fa-arrows-rotate"></i> Gabung Slot Guru Subjek
-                            </button>
-                            <button type="button" onclick="resetNewRphForm()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
-                                <i class="fa-solid fa-file-circle-plus"></i> Baharu
                             </button>
                             <button type="button" onclick="previewAndPrintCurrent()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
                                 <i class="fa-solid fa-print"></i> Cetak
@@ -1822,7 +1820,8 @@ function getOrCreateConfigSheet() {
 
         // =========================================================================
         // Pangkalan Data Rasmi: SET MODUL ORIENTASI 2027 (ALFAQEH KIDZ - 20 HARI)
-        // Bermula 4 Jan 2027 (Isnin) hingga 29 Jan 2027 (Jumaat)
+        // Lalai: 4 Jan 2027 (Isnin) hingga 29 Jan 2027 (Jumaat)
+        // Khusus Cawangan Kg Melayu: Day 1 bermula 5 Jan 2027 (Selasa)
         // =========================================================================
         const ORIENTASI_2027_DATA = [
             { day: 1, tarikh: "2027-01-04", hari: "ISNIN", tarikhLabel: "4 Jan 2027 (Isnin)", title: "DAY 1 — Hello Little Friends", bahasaLabel: "Aktiviti Bahasa", bahasa: "1. Magic Ball: Kenalkan nama sambil pegang bola.\n2. Find Your Partner: Cari kawan yang mempunyai warna yang sama.", fizikal: "1. Colour Hunt: Cari gambar mengikut warna yang disebut oleh guru.", craft: "1. My Happy Face: Hias muka sendiri.", bahan: "Bola, kertas warna (potong 4), bahan hiasan muka." },
@@ -1846,6 +1845,32 @@ function getOrCreateConfigSheet() {
             { day: 19, tarikh: "2027-01-28", hari: "KHAMIS", tarikhLabel: "28 Jan 2027 (Khamis)", title: "DAY 19 — Little Artist", bahasaLabel: "Aktiviti Bahasa", bahasa: "1. Colour Detective: Kenalkan warna pada murid.", fizikal: "1. Colour Match Ball Rolling: Padankan bola mengikut laluan warna yang sama.", craft: "1. Fork Painting: Lukisan bunga/rumput/matahari guna garfu plastik.", bahan: "Bola, kertas warna, cawan, batang aiskrim, garfu plastik, water colour, kertas A4." },
             { day: 20, tarikh: "2027-01-29", hari: "JUMAAT", tarikhLabel: "29 Jan 2027 (Jumaat)", title: "DAY 20 — Happy Friendship Carnival", bahasaLabel: "Aktiviti Sosial", bahasa: "1. Friendship Circle: Sebutkan nama kawan dan berikan pujian.", fizikal: "1. Parachute Relay: Membawa bola menggunakan kertas A4.", craft: "1. Friendship Tree: Pokok persahabatan cap tapak tangan.", bahan: "Kertas A4, bola, bakul, water colour, kertas mahjung / manila card." }
         ];
+
+        function getOrientasiScheduleForBranch(item) {
+            const activeBranch = (currentUser && currentUser.branch) || selectedLoginBranch || "Kg Melayu";
+            if (activeBranch !== "Kg Melayu") {
+                return { tarikh: item.tarikh, hari: item.hari, tarikhLabel: item.tarikhLabel };
+            }
+            // Kg Melayu bermula Day 1 pada 5 Jan 2027 (Selasa) — hari bekerja Isnin hingga Jumaat
+            const dayNamesMs = { 1: "Isnin", 2: "Selasa", 3: "Rabu", 4: "Khamis", 5: "Jumaat" };
+            const dayKeys = { 1: "ISNIN", 2: "SELASA", 3: "RABU", 4: "KHAMIS", 5: "JUMAAT" };
+            const monthNamesMs = ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogos", "Sep", "Okt", "Nov", "Dis"];
+            const d = new Date("2027-01-05T00:00:00");
+            let added = 0;
+            while (added < item.day - 1) {
+                d.setDate(d.getDate() + 1);
+                if (d.getDay() !== 0 && d.getDay() !== 6) added++;
+            }
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, "0");
+            const dd = String(d.getDate()).padStart(2, "0");
+            const dayIdx = d.getDay();
+            return {
+                tarikh: `${yyyy}-${mm}-${dd}`,
+                hari: dayKeys[dayIdx] || "ISNIN",
+                tarikhLabel: `${d.getDate()} ${monthNamesMs[d.getMonth()]} ${yyyy} (${dayNamesMs[dayIdx] || "Isnin"})`
+            };
+        }
 
         function getOrientasiDoneKey() {
             const branch = (currentUser && currentUser.branch) || selectedLoginBranch || "Kg Melayu";
@@ -1891,9 +1916,10 @@ function getOrCreateConfigSheet() {
 
             if (cb) { cb.checked = false; cb.disabled = false; }
             remaining.forEach(item => {
+                const sched = getOrientasiScheduleForBranch(item);
                 const opt = document.createElement("option");
                 opt.value = String(item.day);
-                opt.textContent = `${item.tarikhLabel} • ${item.title}`;
+                opt.textContent = `${sched.tarikhLabel} • ${item.title}`;
                 sel.appendChild(opt);
             });
             updateOrientasiPreview();
@@ -1917,9 +1943,10 @@ function getOrCreateConfigSheet() {
                 prev.innerHTML = `<span class="font-bold text-emerald-700">Tahniah! Semua 20 hari Modul Orientasi 2027 telah selesai ditanda. Tekan <b>Reset</b> jika ingin memaparkannya semula.</span>`;
                 return;
             }
+            const sched = getOrientasiScheduleForBranch(item);
             prev.innerHTML = `
                 <div class="space-y-1">
-                    <p class="text-emerald-800 font-extrabold"><i class="fa-regular fa-calendar mr-1"></i> ${escapeHtml(item.tarikhLabel)} — ${escapeHtml(item.title)}</p>
+                    <p class="text-emerald-800 font-extrabold"><i class="fa-regular fa-calendar mr-1"></i> ${escapeHtml(sched.tarikhLabel)} — ${escapeHtml(item.title)}</p>
                     <p><b>${escapeHtml(item.bahasaLabel)}:</b> ${escapeHtml(item.bahasa.replace(/\n/g, " "))}</p>
                     <p><b>Aktiviti Fizikal:</b> ${escapeHtml(item.fizikal.replace(/\n/g, " "))}</p>
                     <p><b>Art & Craft:</b> ${escapeHtml(item.craft)}</p>
@@ -1991,14 +2018,15 @@ function getOrCreateConfigSheet() {
 
             switchTeacherTab("ai");
 
+            const sched = getOrientasiScheduleForBranch(item);
             const rphTarikhEl = document.getElementById("rph-tarikh");
             const rphHariEl = document.getElementById("rph-hari");
             const aiTarikh = document.getElementById("ai-tarikh");
             const aiHari = document.getElementById("ai-hari");
-            if (item.tarikh && rphTarikhEl) rphTarikhEl.value = item.tarikh;
-            if (item.hari && rphHariEl) rphHariEl.value = item.hari;
-            if (aiTarikh) aiTarikh.value = item.tarikh || (rphTarikhEl ? rphTarikhEl.value : "");
-            if (aiHari) aiHari.value = item.hari || (rphHariEl ? rphHariEl.value : "");
+            if (sched.tarikh && rphTarikhEl) rphTarikhEl.value = sched.tarikh;
+            if (sched.hari && rphHariEl) rphHariEl.value = sched.hari;
+            if (aiTarikh) aiTarikh.value = sched.tarikh || (rphTarikhEl ? rphTarikhEl.value : "");
+            if (aiHari) aiHari.value = sched.hari || (rphHariEl ? rphHariEl.value : "");
 
             populateAiSlotOptions();
             const aiSlotSel = document.getElementById("ai-slot-target");
@@ -2668,6 +2696,21 @@ function getOrCreateConfigSheet() {
 
         function handleDateChange(dateStr) {
             const day = getMalayDayFromDate(dateStr);
+            const recordIdEl = document.getElementById("rph-record-id");
+            const currentRecordId = recordIdEl ? recordIdEl.value : "";
+
+            // Pengesanan automatik: jika sedang buka rekod yang telah disimpan & guru tukar ke tarikh lain,
+            // auto-kosongkan ID supaya ia jadi rekod BAHARU dan tidak menindih rekod hari sebelumnya.
+            if (currentRecordId) {
+                const existingRec = allRecords.find(r => r.id === currentRecordId);
+                if (existingRec && normalizeDateYmd(existingRec.tarikh) !== normalizeDateYmd(dateStr)) {
+                    recordIdEl.value = "";
+                    const banner = document.getElementById("editor-review-banner");
+                    if (banner) banner.classList.add("hidden");
+                    showToast("Tarikh ditukar — Borang baharu dimulakan supaya rekod lama tidak tertindih.", "info");
+                }
+            }
+
             document.getElementById("rph-hari").value = day;
             renderScheduleSlots(day, null);
             autoSaveDraft();
