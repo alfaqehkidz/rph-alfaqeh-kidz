@@ -139,8 +139,8 @@
                             <option value="Kg Melayu">Cawangan Kg Melayu</option>
                             <option value="U19">Cawangan U19</option>
                             <option value="BRP">Cawangan BRP</option>
-                            <option value="DK">Cawangan DK</option>
-                            <option value="DK (Bangunan Kedai)">Cawangan DK (Bangunan Kedai)</option>
+                            <option value="DK A">Cawangan DK A</option>
+                            <option value="DK B">Cawangan DK B</option>
                             <option value="Villa Putra">Cawangan Villa Putra</option>
                         </select>
                         <i class="fa-solid fa-building-user absolute left-3.5 top-3.5 text-indigo-600"></i>
@@ -749,8 +749,8 @@
                                 <option value="Kg Melayu">Kg Melayu</option>
                                 <option value="U19">U19</option>
                                 <option value="BRP">BRP</option>
-                                <option value="DK">DK</option>
-                                <option value="DK (Bangunan Kedai)">DK (Bangunan Kedai)</option>
+                                <option value="DK A">DK A</option>
+                                <option value="DK B">DK B</option>
                                 <option value="Villa Putra">Villa Putra</option>
                             </select>
 
@@ -864,8 +864,8 @@
                         <option value="Kg Melayu">Cawangan Kg Melayu</option>
                         <option value="U19">Cawangan U19</option>
                         <option value="BRP">Cawangan BRP</option>
-                        <option value="DK">Cawangan DK</option>
-                        <option value="DK (Bangunan Kedai)">Cawangan DK (Bangunan Kedai)</option>
+                        <option value="DK A">Cawangan DK A</option>
+                        <option value="DK B">Cawangan DK B</option>
                         <option value="Villa Putra">Cawangan Villa Putra</option>
                     </select>
                 </div>
@@ -1060,8 +1060,8 @@ function getOrCreateConfigSheet() {
             "Kg Melayu",
             "U19",
             "BRP",
-            "DK",
-            "DK (Bangunan Kedai)",
+            "DK A",
+            "DK B",
             "Villa Putra"
         ];
 
@@ -1071,7 +1071,7 @@ function getOrCreateConfigSheet() {
         };
 
         const DEFAULT_GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxURGEMSfGi663P31Si2KovWSkBtaGprPQKRr6tYphR0kgTUYQvKl-8jT_f3mSbl9ma/exec";
-        const DEFAULT_GEMINI_API_KEY = "AQ.Ab8RN6LRauTr1NctXP3g2zr9LlxUHbLxS6lLLg0xTiBO5Y25zw";
+        const DEFAULT_GEMINI_API_KEY = "";
 
         const DEFAULT_BRANCHES_CONFIG = {
             "Kg Melayu": {
@@ -1092,14 +1092,14 @@ function getOrCreateConfigSheet() {
                 leaderName: "",
                 gasWebAppUrl: DEFAULT_GAS_WEB_APP_URL
             },
-            "DK": {
-                institutionName: "Tadika Alfaqeh Kidz — Cawangan DK",
+            "DK A": {
+                institutionName: "Tadika Alfaqeh Kidz — Cawangan DK A",
                 teachers: [],
                 leaderName: "",
                 gasWebAppUrl: DEFAULT_GAS_WEB_APP_URL
             },
-            "DK (Bangunan Kedai)": {
-                institutionName: "Tadika Alfaqeh Kidz — Cawangan DK (Bangunan Kedai)",
+            "DK B": {
+                institutionName: "Tadika Alfaqeh Kidz — Cawangan DK B",
                 teachers: [],
                 leaderName: "",
                 gasWebAppUrl: DEFAULT_GAS_WEB_APP_URL
@@ -3706,7 +3706,10 @@ ${slotDescriptions}`;
             mine.forEach(rec => {
                 const opt = document.createElement("option");
                 opt.value = rec.id;
-                opt.textContent = `${rec.hari || "-"} • ${formatDateMalay(rec.tarikh)} — ${rec.kelasTema || rec.kelas || "-"} (${rec.status || "Belum Disemak"})`;
+                const rawLabel = rec.kelas || (rec.kelasTema ? rec.kelasTema.split("/")[0].trim() : "-");
+                const shortTema = rec.tema ? rec.tema.split("\n")[0].trim().slice(0, 28) : "";
+                const displayClass = shortTema ? `${rawLabel} • ${shortTema}${rec.tema && rec.tema.length > 28 ? "…" : ""}` : rawLabel;
+                opt.textContent = `${rec.hari || "-"} • ${formatDateMalay(rec.tarikh)} — ${displayClass} (${rec.status || "Belum Disemak"})`;
                 sel.appendChild(opt);
             });
 
@@ -3734,7 +3737,7 @@ ${slotDescriptions}`;
                             <span class="text-sm font-extrabold text-slate-900">${escapeHtml(rec.hari || "-")} • ${formatDateMalay(rec.tarikh)}</span>
                             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${getStatusBadgeClass(rec.status)}">${escapeHtml(rec.status || "Belum Disemak")}</span>
                         </div>
-                        <p class="text-xs font-semibold text-indigo-700">${escapeHtml(rec.kelasTema || rec.kelas || "-")}</p>
+                        <p class="text-xs font-semibold text-indigo-700">${escapeHtml(rec.kelas || (rec.kelasTema ? rec.kelasTema.split("/")[0].trim() : "-"))}</p>
                         ${rec.ulasanLeader ? `<p class="text-xs text-slate-600 italic bg-white p-2.5 rounded-xl border border-slate-200">Ulasan Leader: ${escapeHtml(rec.ulasanLeader)}</p>` : ""}
                     </div>
                     <div class="flex gap-2 pt-2 border-t border-slate-200">
