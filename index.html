@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -104,6 +103,18 @@
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(4px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Kekemasan tipografi & elak teks melimpah di semua skrin */
+        p, span, div, h1, h2, h3, h4, label, td, th {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+        select {
+            text-overflow: ellipsis;
+        }
+        textarea, input[type="text"] {
+            line-height: 1.5;
         }
     </style>
 </head>
@@ -238,9 +249,6 @@
         <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
             <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <div id="header-role-icon" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
-                        <i class="fa-solid fa-chalkboard-user text-base sm:text-lg"></i>
-                    </div>
                     <div class="min-w-0">
                         <div class="flex items-center gap-2">
                             <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">e-RPH KP2026</h1>
@@ -274,7 +282,7 @@
             </div>
 
             <!-- Navigasi Tab Desktop (Mod Guru) -->
-            <div id="teacher-nav-tabs" class="hidden max-w-7xl mx-auto px-3 sm:px-6 pb-2.5 pt-1 items-center gap-2 overflow-x-auto">
+            <div id="teacher-nav-tabs" class="hidden md:flex max-w-7xl mx-auto px-3 sm:px-6 pb-2.5 pt-1 items-center gap-2 overflow-x-auto">
                 <button type="button" id="tab-btn-editor" onclick="switchTeacherTab('editor')" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap bg-indigo-600 text-white shadow-sm transition">
                     <i class="fa-solid fa-pen-to-square"></i> Isi RPH
                 </button>
@@ -467,23 +475,25 @@
                                 <button type="button" onclick="resetOrientasiProgress()" title="Papar semula semua 20 hari" class="text-[10px] font-bold text-emerald-700 hover:underline">Reset</button>
                             </div>
                         </div>
-                        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
-                            <select id="orientasi-day-select" onchange="updateOrientasiPreview()" class="flex-1 px-3 py-2 rounded-xl border border-emerald-300 bg-white text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-emerald-500">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-stretch">
+                            <select id="orientasi-day-select" onchange="updateOrientasiPreview()" class="w-full sm:col-span-2 lg:col-span-5 px-3 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-emerald-500">
                             </select>
-                            <select id="orientasi-part-select" class="px-3 py-2 rounded-xl border border-indigo-300 bg-white text-xs font-bold text-indigo-900 outline-none focus:ring-2 focus:ring-indigo-500">
+                            <select id="orientasi-part-select" class="w-full lg:col-span-3 px-3 py-2.5 rounded-xl border border-indigo-300 bg-white text-xs font-bold text-indigo-900 outline-none focus:ring-2 focus:ring-indigo-500">
                                 <option value="bahasa">Bahasa / Penerokaan / Kognitif</option>
                                 <option value="fizikal">Aktiviti Fizikal</option>
                                 <option value="craft">Art &amp; Craft</option>
                                 <option value="ALL">Semua Bahagian (Sehari)</option>
                             </select>
-                            <button type="button" onclick="generateAiFromOrientasi()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-xs font-extrabold shadow-sm transition flex items-center justify-center gap-1.5 shrink-0">
+                            <button type="button" onclick="generateAiFromOrientasi()" class="w-full lg:col-span-2 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-xs font-extrabold shadow-sm transition flex items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-wand-magic-sparkles"></i> Jana AI RPH
                             </button>
-                            <label class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-emerald-300 cursor-pointer hover:bg-emerald-50 transition shrink-0">
-                                <input type="checkbox" id="orientasi-done-checkbox" onchange="toggleOrientasiDayDone()" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer">
-                                <span class="text-xs font-extrabold text-emerald-900">Sudah dibuat (Tick)</span>
+                            <label class="w-full lg:col-span-2 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-emerald-300 cursor-pointer hover:bg-emerald-50 transition">
+                                <input type="checkbox" id="orientasi-done-checkbox" onchange="toggleOrientasiDayDone()" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer shrink-0">
+                                <span class="text-xs font-extrabold text-emerald-900 whitespace-nowrap">Sudah dibuat</span>
                             </label>
                         </div>
+                        <div id="orientasi-preview" class="text-[11px] text-emerald-950 bg-white/80 rounded-xl p-2.5 border border-emerald-200/80 break-words"></div>
+                    </div>
                         <div id="orientasi-preview" class="text-[11px] text-emerald-950 bg-white/80 rounded-xl p-2.5 border border-emerald-200/80"></div>
                     </div>
                 </div>
@@ -740,8 +750,8 @@
                             <p id="leader-branch-subtitle" class="text-xs text-slate-500">Tapis rekod mengikut cawangan, nama guru, dan status semakan</p>
                         </div>
 
-                        <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
-                            <select id="leader-filter-branch" onchange="populateLeaderTeacherFilter(); renderLeaderRecords();" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:ring-2 focus:ring-teal-500 outline-none">
+                        <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3 w-full md:w-auto">
+                            <select id="leader-filter-branch" onchange="populateLeaderTeacherFilter(); renderLeaderRecords();" class="w-full sm:w-auto px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:ring-2 focus:ring-teal-500 outline-none">
                                 <option value="CURRENT">Cawangan Semasa</option>
                                 <option value="ALL">Semua Cawangan</option>
                                 <option value="Kg Melayu">Kg Melayu</option>
@@ -752,11 +762,11 @@
                                 <option value="Villa Putra">Villa Putra</option>
                             </select>
 
-                            <select id="leader-filter-teacher" onchange="renderLeaderRecords()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:ring-2 focus:ring-teal-500 outline-none">
+                            <select id="leader-filter-teacher" onchange="renderLeaderRecords()" class="w-full sm:w-auto px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:ring-2 focus:ring-teal-500 outline-none">
                                 <option value="ALL">Semua Guru</option>
                             </select>
 
-                            <select id="leader-filter-status" onchange="renderLeaderRecords()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:ring-2 focus:ring-teal-500 outline-none">
+                            <select id="leader-filter-status" onchange="renderLeaderRecords()" class="w-full sm:w-auto px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:ring-2 focus:ring-teal-500 outline-none">
                                 <option value="ALL">Semua Status</option>
                                 <option value="Belum Disemak">Belum Disemak</option>
                                 <option value="Telah Disahkan">Telah Disahkan</option>
@@ -1848,13 +1858,39 @@ function getOrCreateConfigSheet() {
 
         function getOrientasiScheduleForBranch(item) {
             const activeBranch = (currentUser && currentUser.branch) || selectedLoginBranch || "Kg Melayu";
+            const dayNamesMs = { 1: "Isnin", 2: "Selasa", 3: "Rabu", 4: "Khamis", 5: "Jumaat" };
+            const dayKeys = { 1: "ISNIN", 2: "SELASA", 3: "RABU", 4: "KHAMIS", 5: "JUMAAT" };
+            const monthNamesMs = ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogos", "Sep", "Okt", "Nov", "Dis"];
+
+            // Khusus Cawangan DK A: Day 1 = 30 Dis 2026, Day 2 = 31 Dis 2026, Day 3 = 6 Jan 2027, dan seterusnya (Isnin–Jumaat)
+            if (activeBranch === "DK A") {
+                if (item.day === 1) {
+                    return { tarikh: "2026-12-30", hari: "RABU", tarikhLabel: "30 Dis 2026 (Rabu)" };
+                }
+                if (item.day === 2) {
+                    return { tarikh: "2026-12-31", hari: "KHAMIS", tarikhLabel: "31 Dis 2026 (Khamis)" };
+                }
+                const d = new Date("2027-01-06T00:00:00");
+                let added = 0;
+                while (added < item.day - 3) {
+                    d.setDate(d.getDate() + 1);
+                    if (d.getDay() !== 0 && d.getDay() !== 6) added++;
+                }
+                const yyyy = d.getFullYear();
+                const mm = String(d.getMonth() + 1).padStart(2, "0");
+                const dd = String(d.getDate()).padStart(2, "0");
+                const dayIdx = d.getDay();
+                return {
+                    tarikh: `${yyyy}-${mm}-${dd}`,
+                    hari: dayKeys[dayIdx] || "ISNIN",
+                    tarikhLabel: `${d.getDate()} ${monthNamesMs[d.getMonth()]} ${yyyy} (${dayNamesMs[dayIdx] || "Isnin"})`
+                };
+            }
+
             if (activeBranch !== "Kg Melayu") {
                 return { tarikh: item.tarikh, hari: item.hari, tarikhLabel: item.tarikhLabel };
             }
             // Kg Melayu bermula Day 1 pada 5 Jan 2027 (Selasa) — hari bekerja Isnin hingga Jumaat
-            const dayNamesMs = { 1: "Isnin", 2: "Selasa", 3: "Rabu", 4: "Khamis", 5: "Jumaat" };
-            const dayKeys = { 1: "ISNIN", 2: "SELASA", 3: "RABU", 4: "KHAMIS", 5: "JUMAAT" };
-            const monthNamesMs = ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogos", "Sep", "Okt", "Nov", "Dis"];
             const d = new Date("2027-01-05T00:00:00");
             let added = 0;
             while (added < item.day - 1) {
@@ -2413,7 +2449,6 @@ function getOrCreateConfigSheet() {
             document.getElementById("header-institution-subtitle").textContent = branchCfg.institutionName;
             document.getElementById("header-user-name").textContent = `${currentUser.name} (${currentUser.branch})`;
 
-            const roleIcon = document.getElementById("header-role-icon");
             const roleBadge = document.getElementById("header-role-badge");
             const teacherNav = document.getElementById("teacher-nav-tabs");
             const mobileBottomNav = document.getElementById("mobile-bottom-nav");
@@ -2422,12 +2457,11 @@ function getOrCreateConfigSheet() {
             if (mobileUserName) mobileUserName.textContent = `${currentUser.name} (${currentUser.branch})`;
 
             if (currentUser.role === "teacher") {
-                roleIcon.className = "w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0";
-                roleIcon.innerHTML = '<i class="fa-solid fa-chalkboard-user text-base sm:text-lg"></i>';
-                roleBadge.className = "px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-indigo-100 text-indigo-700 shrink-0";
+                roleBadge.className = "hidden sm:inline-block px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-indigo-100 text-indigo-700 shrink-0";
                 roleBadge.textContent = `GURU • ${currentUser.branch}`;
 
-                teacherNav.classList.remove("hidden");
+                teacherNav.classList.add("hidden");
+                teacherNav.classList.remove("flex");
                 teacherNav.classList.add("md:flex");
                 if (mobileBottomNav) mobileBottomNav.classList.remove("hidden");
                 if (mobileUserStrip) mobileUserStrip.classList.remove("hidden");
@@ -2463,9 +2497,7 @@ function getOrCreateConfigSheet() {
                 renderTeacherRecords();
                 switchTeacherTab("editor");
             } else {
-                roleIcon.className = "w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-sm shrink-0";
-                roleIcon.innerHTML = '<i class="fa-solid fa-user-shield text-base sm:text-lg"></i>';
-                roleBadge.className = "px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-teal-100 text-teal-700 shrink-0";
+                roleBadge.className = "hidden sm:inline-block px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-teal-100 text-teal-700 shrink-0";
                 roleBadge.textContent = `LEADER • ${currentUser.branch}`;
 
                 teacherNav.classList.add("hidden");
