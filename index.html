@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="ms">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Workspace Tadika Alfaqeh Kidz — e-RPH KP2026 &amp; Bahan Rujukan</title>
+    <title>Workspace Tadika Alfaqeh Kidz — e-RPH KP2026</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
@@ -28,19 +29,24 @@
             .no-print { display: none !important; }
             body { background: #ffffff !important; }
             #print-sheet { box-shadow: none !important; border: none !important; margin: 0 !important; padding: 0 !important; }
+            .ori-print-page {
+                box-shadow: none !important;
+                border: none !important;
+                border-radius: 0 !important;
+                margin: 0 !important;
+                padding: 8px 0 !important;
+                page-break-after: always;
+            }
+            .ori-print-page:last-child { page-break-after: auto; }
         }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
 
-    <!-- ===================================================================== -->
-    <!-- TOAST NOTIFIKASI                                                      -->
-    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFIKASI -->
     <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none no-print"></div>
 
-    <!-- ===================================================================== -->
-    <!-- SKRIN 1: DASHBOARD WORKSPACE & LOG MASUK                              -->
-    <!-- ===================================================================== -->
+    <!-- SKRIN 1: DASHBOARD WORKSPACE & LOG MASUK -->
     <div id="login-screen" class="min-h-screen flex items-center justify-center p-3 sm:p-6 bg-gradient-to-br from-indigo-900 via-slate-900 to-teal-900 no-print">
         <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch fade-in">
             <!-- PANEL KIRI: DASHBOARD WORKSPACE TADIKA ALFAQEH KIDZ -->
@@ -56,24 +62,9 @@
                         </div>
                     </div>
                     <p class="text-xs sm:text-sm text-indigo-100 leading-relaxed">
-                        Pilih modul kerja anda di bawah. Anda boleh terus membuka <b>Bahan Rujukan Aktiviti</b> tanpa perlu log masuk, atau log masuk untuk mengisi e-RPH harian.
+                        Sila log masuk sebagai <b>Guru</b> atau <b>Leader</b> untuk mengisi, mengedit, mencetak e-RPH harian, dan mengakses <b>Modul Orientasi 2027 (KP2026)</b>.
                     </p>
 
-                    <!-- Butang Utama: Bahan Rujukan Aktiviti -->
-                    <button type="button" onclick="openStandaloneResources()" class="w-full text-left p-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-amber-950 shadow-xl transition transform hover:-translate-y-0.5 flex items-center gap-3.5 group">
-                        <div class="w-12 h-12 rounded-xl bg-white/30 flex items-center justify-center text-2xl shrink-0">
-                            <i class="fa-solid fa-book-bookmark"></i>
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-sm sm:text-base font-extrabold">Bahan Rujukan Aktiviti</span>
-                                <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition"></i>
-                            </div>
-                            <p class="text-[11px] font-bold text-amber-900/90 mt-0.5">7 Bank Aktiviti × 500 = 3,500+ Idea • 3–6 Tahun</p>
-                        </div>
-                    </button>
-
-                    <!-- Ringkasan Modul Workspace -->
                     <div class="grid grid-cols-2 gap-2.5 text-left">
                         <div class="p-3 rounded-2xl bg-white/10 border border-white/15">
                             <i class="fa-solid fa-wand-magic-sparkles text-amber-300 mb-1.5"></i>
@@ -107,7 +98,6 @@
                     <p class="text-xs sm:text-sm text-indigo-100 mt-1">Alfaqeh Kidz</p>
                 </div>
 
-                <!-- Pilihan Peranan -->
                 <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50">
                     <button type="button" id="login-tab-guru" onclick="switchLoginRole('guru')" class="py-3 text-sm font-extrabold text-indigo-700 border-b-2 border-indigo-600 bg-white transition">
                         <i class="fa-solid fa-chalkboard-user mr-1.5"></i> Guru
@@ -117,7 +107,6 @@
                     </button>
                 </div>
 
-                <!-- Borang Log Masuk Guru -->
                 <form id="login-form-guru" onsubmit="handleTeacherLogin(event)" class="p-5 sm:p-6 space-y-4 flex-1 flex flex-col justify-between">
                     <div class="space-y-4">
                         <div>
@@ -140,16 +129,13 @@
                             <p id="teacher-count-hint" class="text-[11px] text-slate-500 mt-1">Pilih nama guru sedia ada atau tambah nama baharu.</p>
                         </div>
 
-                        <!-- Tarik Semula Nama Guru & Rekod dari Google Sheets (Disembunyikan dari paparan hadapan) -->
                         <div class="hidden p-3 rounded-2xl bg-indigo-50/70 border border-indigo-100 space-y-2">
                             <label class="block text-[10px] font-extrabold text-indigo-700 uppercase tracking-wide">
                                 <i class="fa-solid fa-cloud-arrow-down mr-1"></i> Segerak Nama Guru &amp; Rekod (Google Sheets)
                             </label>
                             <div class="flex gap-2">
-                                <input type="url" id="gas-url-input" placeholder="Tampal URL Web App Google Sheets (script.google.com/...)" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                <button type="button" onclick="syncFromGoogleSheet()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shrink-0 transition">
-                                    Tarik Data
-                                </button>
+                                <input type="url" id="gas-url-input" placeholder="Tampal URL Web App Google Sheets" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <button type="button" onclick="syncFromGoogleSheet()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shrink-0 transition">Tarik Data</button>
                             </div>
                         </div>
                     </div>
@@ -158,7 +144,6 @@
                     </button>
                 </form>
 
-                <!-- Borang Log Masuk Leader -->
                 <form id="login-form-leader" onsubmit="handleLeaderLogin(event)" class="hidden p-5 sm:p-6 space-y-4 flex-1 flex flex-col justify-between">
                     <div class="space-y-4">
                         <div>
@@ -190,11 +175,8 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- SKRIN 2: WORKSPACE UTAMA (GURU / LEADER / BAHAN RUJUKAN)              -->
-    <!-- ===================================================================== -->
+    <!-- SKRIN 2: WORKSPACE UTAMA -->
     <div id="app-workspace" class="hidden min-h-screen flex-col">
-        <!-- Header Atas -->
         <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
             <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
                 <div class="min-w-0">
@@ -213,7 +195,6 @@
                 </div>
             </div>
 
-            <!-- Bar Navigasi Desktop Guru -->
             <div id="teacher-nav-tabs" class="hidden md:flex max-w-7xl mx-auto px-6 pb-2.5 gap-2 overflow-x-auto">
                 <button type="button" data-tab="editor" onclick="switchTeacherTab('editor')" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white transition flex items-center gap-1.5">
                     <i class="fa-solid fa-pen-to-square"></i> Isi RPH
@@ -227,18 +208,15 @@
                 <button type="button" data-tab="records" onclick="switchTeacherTab('records')" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
                     <i class="fa-solid fa-folder-open"></i> Rekod Saya <span id="records-count-badge" class="ml-1 px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-extrabold">0</span>
                 </button>
-                <button type="button" data-tab="resources" onclick="switchTeacherTab('resources')" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-800 hover:bg-amber-200 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-book-bookmark"></i> Bahan Rujukan Aktiviti
+                <button type="button" data-tab="orientasi" onclick="switchTeacherTab('orientasi')" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-calendar-check"></i> Modul Orientasi 2027
                 </button>
             </div>
         </header>
 
-        <!-- Kandungan Utama -->
         <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-24 md:pb-10 space-y-5">
 
-            <!-- ============================================================= -->
-            <!-- TAB 1: BORANG E-RPH HARIAN                                    -->
-            <!-- ============================================================= -->
+            <!-- TAB 1: BORANG E-RPH HARIAN -->
             <section id="teacher-section-editor" class="hidden space-y-4 fade-in">
                 <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -275,6 +253,43 @@
                             <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Kelas / Tema</label>
                             <input type="text" id="rph-kelas" placeholder="Cth: 5 Tahun • Orientasi" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Kehadiran</label>
+                            <input type="text" id="rph-kehadiran" placeholder="Cth: 18 / 20" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Modul Orientasi 2027 (Day 1 – Day 20) -->
+                <div class="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-3xl border border-emerald-200 p-4 sm:p-5 shadow-sm space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-extrabold text-emerald-900 flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-check text-emerald-600"></i> Modul Orientasi 2027 (Day 1 – Day 20)
+                            </h3>
+                            <p id="orientasi-branch-note" class="text-[11px] text-emerald-700 font-semibold mt-0.5">Jadual tarikh diselaraskan mengikut cawangan.</p>
+                        </div>
+                        <button type="button" onclick="switchTeacherTab('orientasi')" class="px-3 py-1.5 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-800 text-[11px] font-extrabold transition inline-flex items-center gap-1.5 self-start sm:self-auto">
+                            <i class="fa-solid fa-expand"></i> Full Report KP2026
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                        <div class="sm:col-span-6">
+                            <select id="orientasi-day-select" class="w-full px-3 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+                        </div>
+                        <div class="sm:col-span-3">
+                            <select id="orientasi-age-select" class="w-full px-3 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <option value="3 Tahun">3 Tahun</option>
+                                <option value="4 Tahun">4 Tahun</option>
+                                <option value="5 Tahun" selected>5 Tahun</option>
+                                <option value="6 Tahun">6 Tahun</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-3">
+                            <button type="button" onclick="loadOrientasiToRph()" class="w-full px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-download"></i> Muat ke RPH
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -290,9 +305,7 @@
                 </div>
             </section>
 
-            <!-- ============================================================= -->
-            <!-- TAB 2: PENJANA AI RPH                                         -->
-            <!-- ============================================================= -->
+            <!-- TAB 2: PENJANA AI RPH -->
             <section id="teacher-section-ai" class="hidden space-y-4 fade-in">
                 <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
                     <div>
@@ -320,9 +333,7 @@
                 </div>
             </section>
 
-            <!-- ============================================================= -->
-            <!-- TAB 3: CETAK / PDF                                            -->
-            <!-- ============================================================= -->
+            <!-- TAB 3: CETAK / PDF -->
             <section id="teacher-section-print" class="hidden space-y-4 fade-in">
                 <div class="flex justify-end no-print">
                     <button type="button" onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-md transition flex items-center gap-2">
@@ -332,9 +343,7 @@
                 <div id="print-sheet" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm"></div>
             </section>
 
-            <!-- ============================================================= -->
-            <!-- TAB 4: REKOD SAYA                                             -->
-            <!-- ============================================================= -->
+            <!-- TAB 4: REKOD SAYA -->
             <section id="teacher-section-records" class="hidden space-y-4 fade-in">
                 <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -358,75 +367,62 @@
                 </div>
             </section>
 
-            <!-- ============================================================= -->
-            <!-- TAB 5: BAHAN RUJUKAN AKTIVITI (3,500+ IDEA)                   -->
-            <!-- ============================================================= -->
-            <section id="teacher-section-resources" class="hidden space-y-5 fade-in">
-                <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 rounded-3xl p-5 sm:p-7 text-white shadow-lg no-print">
+            <!-- TAB 5: FULL RPH MODUL ORIENTASI 2027 (LAPORAN PENUH KP2026) -->
+            <section id="teacher-section-orientasi" class="hidden space-y-4 fade-in">
+                <div class="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-3xl p-5 sm:p-6 text-white shadow-lg no-print">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
-                            <button type="button" id="btn-back-to-workspace" onclick="backToWorkspaceFromResources()" class="hidden mb-2.5 px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-extrabold inline-flex items-center gap-1.5 transition">
+                            <button type="button" id="btn-back-from-orientasi" onclick="backToWorkspaceFromOrientasi()" class="hidden mb-2.5 px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-extrabold inline-flex items-center gap-1.5 transition">
                                 <i class="fa-solid fa-arrow-left"></i> Kembali ke Workspace
                             </button>
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-2">
-                                <i class="fa-solid fa-book-bookmark"></i> Pusat Sumber Guru • Tadika Alfaqeh Kidz
-                            </span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold">Bahan Rujukan Aktiviti</h2>
-                            <p class="text-xs sm:text-sm text-amber-50 mt-1">7 Bank Bahan × 500 Idea = <b>3,500 Bahan Keseluruhan</b> (3, 4, 5 &amp; 6 Tahun) beserta bahan tambahan guru.</p>
+                            <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-check"></i> Full Report RPH Modul Orientasi 2027 (KP2026)
+                            </h2>
+                            <p class="text-xs sm:text-sm text-emerald-50 mt-1">Laporan penuh <b>Day 1 – Day 20</b> berdasarkan 6 Bidang Pembelajaran <b>Kurikulum Prasekolah 2026 (KP2026)</b>.</p>
                         </div>
-                        <button type="button" onclick="openResourceModal()" class="px-5 py-3 rounded-2xl bg-white text-amber-700 hover:bg-amber-50 text-xs sm:text-sm font-extrabold shadow-md transition flex items-center justify-center gap-2 shrink-0">
-                            <i class="fa-solid fa-plus"></i> Tambah Bahan Rujukan
+                        <button type="button" onclick="window.print()" class="px-5 py-3 rounded-2xl bg-white text-emerald-700 hover:bg-emerald-50 text-xs sm:text-sm font-extrabold shadow-md transition flex items-center justify-center gap-2 shrink-0">
+                            <i class="fa-solid fa-print"></i> Cetak / Simpan PDF (A4)
                         </button>
                     </div>
                 </div>
 
-                <!-- Bar Carian & Tapisan -->
-                <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3 no-print">
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-                        <div class="md:col-span-5 relative">
-                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                            <input type="text" id="res-search-input" oninput="resetResPageAndRender()" placeholder="Cari tajuk, alatan, cerita atau aktiviti..." class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                        </div>
-                        <div class="md:col-span-4">
-                            <select id="res-bank-filter" onchange="resetResPageAndRender()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
-                                <option value="ALL">Semua 7 Bank Bahan (3,500+)</option>
-                                <option value="fizikal">Bank Fizikal (500)</option>
-                                <option value="fizikal_subjek">Bank Fizikal Bersepadu Subjek (500)</option>
-                                <option value="art_craft">Bank Art &amp; Craft (500)</option>
-                                <option value="ice_breaking">Bank Ice Breaking (500)</option>
-                                <option value="cerita">Bank Cerita Nabi &amp; Haiwan (500)</option>
-                                <option value="sains">Bank Projek Sains Awal (500)</option>
-                                <option value="cuti">Bank Aktiviti Cuti Sekolah (500)</option>
-                                <option value="custom">Bahan Tambahan Guru</option>
-                            </select>
-                        </div>
-                        <div class="md:col-span-3">
-                            <select id="res-age-filter" onchange="resetResPageAndRender()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
-                                <option value="ALL">Semua Umur (3–6 Thn)</option>
-                                <option value="3">3 Tahun</option>
-                                <option value="4">4 Tahun</option>
-                                <option value="5">5 Tahun</option>
-                                <option value="6">6 Tahun</option>
-                            </select>
-                        </div>
+                <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 no-print">
+                    <div>
+                        <label class="block text-[10px] font-extrabold text-slate-500 uppercase mb-1">Pilih Cawangan</label>
+                        <select id="full-ori-branch" onchange="renderFullOrientasiPage()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="DK A">DK A</option>
+                            <option value="Kg Melayu">Kg Melayu / KM</option>
+                            <option value="U19">U19</option>
+                            <option value="BRP">BRP</option>
+                            <option value="DK B">DK B</option>
+                            <option value="Villa Putra">Villa Putra</option>
+                        </select>
                     </div>
-                    <div class="flex items-center justify-between text-xs text-slate-500 font-semibold pt-1">
-                        <span id="res-summary-count">Memaparkan bahan rujukan...</span>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="changeResPage(-1)" class="px-3 py-1 rounded-lg border border-slate-300 hover:bg-slate-50 font-bold">Sebelum</button>
-                            <span id="res-page-info" class="font-extrabold text-slate-700">1 / 1</span>
-                            <button type="button" onclick="changeResPage(1)" class="px-3 py-1 rounded-lg border border-slate-300 hover:bg-slate-50 font-bold">Seterusnya</button>
-                        </div>
+                    <div>
+                        <label class="block text-[10px] font-extrabold text-slate-500 uppercase mb-1">Paparan Hari</label>
+                        <select id="full-ori-day" onchange="renderFullOrientasiPage()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="ALL">Semua 20 Hari (Day 1 – Day 20)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-extrabold text-slate-500 uppercase mb-1">Tahap Umur</label>
+                        <select id="full-ori-age" onchange="renderFullOrientasiPage()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="3 Tahun">3 Tahun</option>
+                            <option value="4 Tahun">4 Tahun</option>
+                            <option value="5 Tahun" selected>5 Tahun</option>
+                            <option value="6 Tahun">6 Tahun</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-extrabold text-slate-500 uppercase mb-1">Nama Guru (Pilihan)</label>
+                        <input type="text" id="full-ori-teacher" oninput="renderFullOrientasiPage()" placeholder="Taip nama guru..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                 </div>
 
-                <!-- Grid Kad Bahan Rujukan -->
-                <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                <div id="full-ori-output" class="space-y-5"></div>
             </section>
 
-            <!-- ============================================================= -->
-            <!-- PANEL LEADER                                                  -->
-            <!-- ============================================================= -->
+            <!-- PANEL LEADER -->
             <section id="leader-section-panel" class="hidden space-y-4 fade-in">
                 <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -463,56 +459,35 @@
             <button type="button" onclick="switchTeacherTab('records')" class="flex flex-col items-center justify-center py-1 text-slate-600 text-[10px] font-bold">
                 <i class="fa-solid fa-folder-open text-base mb-0.5"></i> Rekod
             </button>
-            <button type="button" onclick="switchTeacherTab('resources')" class="flex flex-col items-center justify-center py-1 text-amber-600 text-[10px] font-extrabold">
-                <i class="fa-solid fa-book-bookmark text-base mb-0.5"></i> Rujukan
+            <button type="button" onclick="switchTeacherTab('orientasi')" class="flex flex-col items-center justify-center py-1 text-emerald-700 text-[10px] font-extrabold">
+                <i class="fa-solid fa-calendar-check text-base mb-0.5"></i> Orientasi
             </button>
         </nav>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL: TAMBAH / EDIT BAHAN RUJUKAN GURU                               -->
-    <!-- ===================================================================== -->
-    <div id="resource-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 id="res-modal-title" class="text-base sm:text-lg font-extrabold text-slate-900">Tambah Bahan Rujukan</h3>
-                <button type="button" onclick="closeResourceModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <input type="hidden" id="res-edit-id" value="">
-            <div class="space-y-3">
-                <input type="text" id="res-input-title" placeholder="Tajuk bahan rujukan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
-                <div class="grid grid-cols-2 gap-3">
-                    <select id="res-input-age" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
-                        <option value="3">3 Tahun</option>
-                        <option value="4">4 Tahun</option>
-                        <option value="5" selected>5 Tahun</option>
-                        <option value="6">6 Tahun</option>
-                    </select>
-                    <input type="text" id="res-input-tools" placeholder="Alatan / BBM (cth: Bola, Kon)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm">
-                </div>
-                <textarea id="res-input-desc" rows="3" placeholder="Penerangan ringkas cara guna dalam PdP..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
-                <input type="url" id="res-input-url" placeholder="Pautan luar (Google Drive / YouTube / PDF - pilihan)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-            </div>
-            <div class="flex justify-end gap-2 pt-2">
-                <button type="button" onclick="closeResourceModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
-                <button type="button" onclick="saveResourceItem()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold">Simpan Bahan</button>
-            </div>
-        </div>
-    </div>
-
     <script>
-        // =====================================================================
-        // STATE & KONFIGURASI
-        // =====================================================================
-        const RECORDS_KEY = "alfaqeh_erph_records_v2";
-        const TEACHERS_KEY = "alfaqeh_saved_teachers_v1";
-        const CUSTOM_RES_KEY = "alfaqeh_custom_resources_v2";
-        const GAS_URL_KEY = "alfaqeh_gas_web_app_url";
         const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbxURGEMSfGi663P31Si2KovWSkBtaGprPQKRr6tYphR0kgTUYQvKl-8jT_f3mSbl9ma/exec";
+        const GAS_URL_KEY = "alfaqeh_gas_url_v1";
+        const RECORDS_STORAGE_KEY = "alfaqeh_erph_records_v2";
+        const TEACHERS_MAP_KEY = "alfaqeh_teachers_map_v1";
         const DAY_NAMES = ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"];
-        let currentUser = { role: null, branch: "Villa Putra", name: "" };
-        let currentResPage = 1;
-        const RES_PER_PAGE = 12;
+
+        let currentUser = { role: "guru", branch: "Kg Melayu", name: "" };
+
+        function showToast(msg, type = "info") {
+            const container = document.getElementById("toast-container");
+            if (!container) return;
+            const colors = {
+                success: "bg-emerald-600 text-white",
+                error: "bg-rose-600 text-white",
+                info: "bg-slate-900 text-white"
+            };
+            const el = document.createElement("div");
+            el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs font-bold fade-in ${colors[type] || colors.info}`;
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => { el.remove(); }, 3200);
+        }
 
         function escapeHtml(str) {
             return String(str || "")
@@ -523,43 +498,113 @@
                 .replace(/'/g, "&#39;");
         }
 
-        function showToast(msg, type = "info") {
-            const container = document.getElementById("toast-container");
-            if (!container) return;
-            const colors = {
-                success: "bg-emerald-600 text-white",
-                error: "bg-rose-600 text-white",
-                info: "bg-slate-800 text-white"
-            };
-            const el = document.createElement("div");
-            el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs font-bold ${colors[type] || colors.info} fade-in`;
-            el.textContent = msg;
-            container.appendChild(el);
-            setTimeout(() => el.remove(), 3500);
+        function getAllRecords() {
+            try { return JSON.parse(localStorage.getItem(RECORDS_STORAGE_KEY) || "[]"); }
+            catch { return []; }
         }
 
         function saveAllRecords(list) {
-            localStorage.setItem(RECORDS_KEY, JSON.stringify(list));
-            updateRecordsCountBadge();
+            localStorage.setItem(RECORDS_STORAGE_KEY, JSON.stringify(list || []));
+            const badge = document.getElementById("records-count-badge");
+            if (badge && currentUser.role === "guru") {
+                const mine = (list || []).filter(r => r.cawangan === currentUser.branch && r.namaGuru === currentUser.name);
+                badge.textContent = String(mine.length);
+            }
         }
 
-        function updateRecordsCountBadge() {
-            const badge = document.getElementById("records-count-badge");
-            if (!badge) return;
-            const mine = getAllRecords().filter(r => r.cawangan === currentUser.branch && r.namaGuru === currentUser.name);
-            badge.textContent = mine.length;
+        function getSavedTeachersMap() {
+            try { return JSON.parse(localStorage.getItem(TEACHERS_MAP_KEY) || "{}"); }
+            catch { return {}; }
+        }
+
+        function saveTeacherName(branch, name) {
+            if (!branch || !name) return;
+            const map = getSavedTeachersMap();
+            if (!Array.isArray(map[branch])) map[branch] = [];
+            if (!map[branch].includes(name)) {
+                map[branch].push(name);
+                localStorage.setItem(TEACHERS_MAP_KEY, JSON.stringify(map));
+            }
+        }
+
+        function getTeachersForBranch(branch) {
+            const map = getSavedTeachersMap();
+            const set = new Set(Array.isArray(map[branch]) ? map[branch] : []);
+            getAllRecords().forEach(r => {
+                if (r.cawangan === branch && r.namaGuru) set.add(r.namaGuru);
+            });
+            return Array.from(set).sort((a, b) => a.localeCompare(b));
+        }
+
+        function populateTeacherNameSuggestions() {
+            const branchEl = document.getElementById("login-branch-guru");
+            const sel = document.getElementById("login-teacher-select");
+            const hint = document.getElementById("teacher-count-hint");
+            if (!branchEl || !sel) return;
+            const teachers = getTeachersForBranch(branchEl.value);
+            sel.innerHTML = `<option value="">— Pilih Nama Guru —</option>`;
+            teachers.forEach(t => {
+                const opt = document.createElement("option");
+                opt.value = t;
+                opt.textContent = t;
+                sel.appendChild(opt);
+            });
+            const addOpt = document.createElement("option");
+            addOpt.value = "__NEW__";
+            addOpt.textContent = "+ Tambah Nama Guru Baharu";
+            sel.appendChild(addOpt);
+            if (hint) {
+                hint.textContent = teachers.length
+                    ? `${teachers.length} nama guru dijumpai untuk cawangan ${branchEl.value}.`
+                    : "Tiada nama guru tersimpan lagi. Pilih '+ Tambah Nama Guru Baharu'.";
+            }
+            handleTeacherSelectChange();
+        }
+
+        function handleTeacherSelectChange() {
+            const sel = document.getElementById("login-teacher-select");
+            const input = document.getElementById("login-teacher-name");
+            if (!sel || !input) return;
+            if (sel.value === "__NEW__") {
+                input.classList.remove("hidden");
+                input.focus();
+            } else {
+                input.classList.add("hidden");
+                input.value = "";
+            }
         }
 
         function switchLoginRole(role) {
-            const isGuru = role === "guru";
-            document.getElementById("login-form-guru").classList.toggle("hidden", !isGuru);
-            document.getElementById("login-form-leader").classList.toggle("hidden", isGuru);
-            document.getElementById("login-tab-guru").className = isGuru
-                ? "py-3 text-sm font-extrabold text-indigo-700 border-b-2 border-indigo-600 bg-white transition"
-                : "py-3 text-sm font-bold text-slate-500 border-b-2 border-transparent hover:text-slate-700 transition";
-            document.getElementById("login-tab-leader").className = !isGuru
-                ? "py-3 text-sm font-extrabold text-teal-700 border-b-2 border-teal-600 bg-white transition"
-                : "py-3 text-sm font-bold text-slate-500 border-b-2 border-transparent hover:text-slate-700 transition";
+            const tabGuru = document.getElementById("login-tab-guru");
+            const tabLeader = document.getElementById("login-tab-leader");
+            const formGuru = document.getElementById("login-form-guru");
+            const formLeader = document.getElementById("login-form-leader");
+            if (role === "leader") {
+                tabLeader.className = "py-3 text-sm font-extrabold text-teal-700 border-b-2 border-teal-600 bg-white transition";
+                tabGuru.className = "py-3 text-sm font-bold text-slate-500 border-b-2 border-transparent hover:text-slate-700 transition";
+                formGuru.classList.add("hidden");
+                formLeader.classList.remove("hidden");
+            } else {
+                tabGuru.className = "py-3 text-sm font-extrabold text-indigo-700 border-b-2 border-indigo-600 bg-white transition";
+                tabLeader.className = "py-3 text-sm font-bold text-slate-500 border-b-2 border-transparent hover:text-slate-700 transition";
+                formLeader.classList.add("hidden");
+                formGuru.classList.remove("hidden");
+            }
+        }
+
+        function handleTeacherLogin(e) {
+            e.preventDefault();
+            const branch = document.getElementById("login-branch-guru").value;
+            const selVal = document.getElementById("login-teacher-select").value;
+            const newName = document.getElementById("login-teacher-name").value.trim();
+            const name = selVal === "__NEW__" ? newName : selVal;
+            if (!name) {
+                showToast("Sila pilih atau masukkan nama guru.", "error");
+                return;
+            }
+            saveTeacherName(branch, name);
+            currentUser = { role: "guru", branch, name };
+            enterWorkspace();
         }
 
         function handleLeaderLogin(e) {
@@ -576,326 +621,505 @@
             ws.classList.remove("hidden");
             ws.classList.add("flex");
 
-            document.getElementById("header-institution-subtitle").textContent = "Alfaqeh Kidz";
-            document.getElementById("header-user-name").textContent = `${currentUser.name} (${currentUser.branch})`;
-            document.getElementById("header-role-badge").textContent = currentUser.role === "leader" ? "LEADER" : `GURU • ${currentUser.branch}`;
-
+            document.getElementById("header-user-name").textContent = currentUser.name;
+            const badge = document.getElementById("header-role-badge");
             const tNav = document.getElementById("teacher-nav-tabs");
             const mNav = document.getElementById("mobile-bottom-nav");
             const leaderPanel = document.getElementById("leader-section-panel");
 
             if (currentUser.role === "leader") {
+                if (badge) {
+                    badge.textContent = `LEADER • ${currentUser.branch}`;
+                    badge.className = "hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-700 text-[10px] font-extrabold uppercase tracking-wide";
+                }
                 if (tNav) { tNav.classList.add("hidden"); tNav.classList.remove("md:flex"); }
                 if (mNav) mNav.classList.add("hidden");
-                ["editor", "ai", "print", "records", "resources"].forEach(t => {
+                ["editor", "ai", "print", "records", "orientasi"].forEach(t => {
                     const sec = document.getElementById(`teacher-section-${t}`);
                     if (sec) sec.classList.add("hidden");
                 });
-                if (leaderPanel) {
-                    leaderPanel.classList.remove("hidden");
-                    const bf = document.getElementById("leader-branch-filter");
-                    if (bf) bf.value = currentUser.branch;
-                    renderLeaderPanel();
-                }
+                if (leaderPanel) leaderPanel.classList.remove("hidden");
+                const bf = document.getElementById("leader-branch-filter");
+                if (bf) bf.value = currentUser.branch || "ALL";
+                renderLeaderPanel();
             } else {
+                if (badge) {
+                    badge.textContent = `GURU • ${currentUser.branch}`;
+                    badge.className = "hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-extrabold uppercase tracking-wide";
+                }
                 if (tNav) { tNav.classList.remove("hidden"); tNav.classList.add("md:flex"); }
                 if (mNav) mNav.classList.remove("hidden");
                 if (leaderPanel) leaderPanel.classList.add("hidden");
-                if (!document.getElementById("rph-tarikh").value) {
-                    const today = new Date().toISOString().split("T")[0];
-                    document.getElementById("rph-tarikh").value = today;
-                    updateDayName();
+
+                renderOrientasiDropdown();
+                const dateEl = document.getElementById("rph-tarikh");
+                if (dateEl && !dateEl.value) {
+                    dateEl.value = formatIsoDate(new Date());
                 }
-                if (!document.querySelectorAll(".rph-slot-card").length) addRphSlot();
-                updateRecordsCountBadge();
+                handleDateChange();
+                saveAllRecords(getAllRecords());
                 switchTeacherTab("editor");
             }
         }
 
         function logoutWorkspace() {
-            document.getElementById("app-workspace").classList.add("hidden");
-            document.getElementById("app-workspace").classList.remove("flex");
+            const ws = document.getElementById("app-workspace");
+            ws.classList.add("hidden");
+            ws.classList.remove("flex");
             document.getElementById("login-screen").classList.remove("hidden");
             populateTeacherNameSuggestions();
         }
 
-        async function syncFromGoogleSheet() {
-            const urlInput = document.getElementById("gas-url-input");
-            const url = (urlInput ? urlInput.value.trim() : "") || localStorage.getItem(GAS_URL_KEY) || DEFAULT_GAS_URL;
-            if (!url) {
-                showToast("Sila tampal URL Web App Google Sheets terlebih dahulu.", "error");
-                return;
-            }
-            if (urlInput && !urlInput.value.trim()) urlInput.value = url;
-            localStorage.setItem(GAS_URL_KEY, url);
-            showToast("Sedang menarik nama guru & rekod dari Google Sheets...", "info");
-            try {
-                const res = await fetch(url);
-                const data = await res.json();
-                if (data.status !== "success") throw new Error("Respon tidak sah");
-
-                // Simpan senarai nama guru dari tab Tetapan_Cawangan
-                if (data.branchConfigs && typeof data.branchConfigs === "object") {
-                    const map = getSavedTeachersMap();
-                    Object.keys(data.branchConfigs).forEach(bName => {
-                        const teachers = data.branchConfigs[bName].teachers || [];
-                        if (!Array.isArray(map[bName])) map[bName] = [];
-                        teachers.forEach(t => {
-                            const clean = String(t || "").trim();
-                            if (clean && !map[bName].some(x => x.toLowerCase() === clean.toLowerCase())) {
-                                map[bName].push(clean);
-                            }
-                        });
-                    });
-                    localStorage.setItem(TEACHERS_KEY, JSON.stringify(map));
-                }
-
-                // Gabung rekod RPH dari Google Sheets
-                if (Array.isArray(data.records)) {
-                    const existing = getAllRecords();
-                    data.records.forEach(r => {
-                        if (!r || !r.id) return;
-                        let slots = [];
-                        try { slots = r.slotsJson ? JSON.parse(r.slotsJson) : []; } catch {}
-                        const normalized = { ...r, slots };
-                        const idx = existing.findIndex(x => String(x.id) === String(r.id));
-                        if (idx >= 0) existing[idx] = normalized;
-                        else existing.push(normalized);
-                        if (r.cawangan && r.namaGuru) saveTeacherName(r.cawangan, r.namaGuru);
-                    });
-                    saveAllRecords(existing);
-                }
-
-                populateTeacherNameSuggestions();
-                showToast("Berjaya! Senarai nama guru & rekod telah dikemas kini.", "success");
-            } catch (err) {
-                showToast("Gagal menarik data. Pastikan URL Web App Google Sheets betul & 'Anyone' boleh akses.", "error");
-            }
-        }
-
-        const DEFAULT_TEACHERS_BY_BRANCH = {
-            "Kg Melayu": [],
-            "U19": [],
-            "BRP": [],
-            "DK A": [],
-            "DK B": [],
-            "Villa Putra": []
-        };
-
-        function getSavedTeachersMap() {
-            try {
-                const parsed = JSON.parse(localStorage.getItem(TEACHERS_KEY) || "{}");
-                return (parsed && typeof parsed === "object" && !Array.isArray(parsed)) ? parsed : {};
-            } catch {
-                return {};
-            }
-        }
-
-        function saveTeacherName(branch, name) {
-            const cleanName = String(name || "").trim();
-            if (!branch || !cleanName) return;
-            const map = getSavedTeachersMap();
-            if (!Array.isArray(map[branch])) map[branch] = [];
-            if (!map[branch].some(n => n.toLowerCase() === cleanName.toLowerCase())) {
-                map[branch].push(cleanName);
-                localStorage.setItem(TEACHERS_KEY, JSON.stringify(map));
-            }
-        }
-
-        function getTeachersForBranch(branch) {
-            const map = getSavedTeachersMap();
-            const fromStorage = Array.isArray(map[branch]) ? map[branch] : [];
-            const fromRecords = getAllRecords()
-                .filter(r => r.cawangan === branch && r.namaGuru)
-                .map(r => r.namaGuru.trim());
-            const defaults = DEFAULT_TEACHERS_BY_BRANCH[branch] || [];
-            const merged = [...defaults, ...fromStorage, ...fromRecords];
-            const unique = [];
-            merged.forEach(name => {
-                if (name && !unique.some(u => u.toLowerCase() === name.toLowerCase())) {
-                    unique.push(name);
-                }
-            });
-            return unique.sort((a, b) => a.localeCompare(b));
-        }
-
-        function populateTeacherNameSuggestions() {
-            const branchEl = document.getElementById("login-branch-guru");
-            const selectEl = document.getElementById("login-teacher-select");
-            const inputEl = document.getElementById("login-teacher-name");
-            const hintEl = document.getElementById("teacher-count-hint");
-            if (!branchEl || !selectEl) return;
-
-            const names = getTeachersForBranch(branchEl.value);
-            selectEl.innerHTML = "";
-
-            if (names.length > 0) {
-                names.forEach(n => {
-                    const opt = document.createElement("option");
-                    opt.value = n;
-                    opt.textContent = n;
-                    selectEl.appendChild(opt);
-                });
-                const addOpt = document.createElement("option");
-                addOpt.value = "__NEW__";
-                addOpt.textContent = "+ Tambah Nama Guru Baharu";
-                selectEl.appendChild(addOpt);
-
-                if (inputEl) inputEl.classList.add("hidden");
-                if (hintEl) hintEl.textContent = `${names.length} nama guru ditemui untuk cawangan ${branchEl.value}.`;
-            } else {
-                const addOpt = document.createElement("option");
-                addOpt.value = "__NEW__";
-                addOpt.textContent = "+ Tambah Nama Guru Baharu";
-                selectEl.appendChild(addOpt);
-
-                if (inputEl) {
-                    inputEl.classList.remove("hidden");
-                    inputEl.value = "";
-                }
-                if (hintEl) hintEl.textContent = "Belum ada nama guru tersimpan — sila taip nama guru di atas.";
-            }
-        }
-
-        function handleTeacherSelectChange() {
-            const selectEl = document.getElementById("login-teacher-select");
-            const inputEl = document.getElementById("login-teacher-name");
-            if (!selectEl || !inputEl) return;
-            if (selectEl.value === "__NEW__") {
-                inputEl.classList.remove("hidden");
-                inputEl.focus();
-            } else {
-                inputEl.classList.add("hidden");
-            }
-        }
-        function handleTeacherLogin(e) {
-            e.preventDefault();
-            const branch = document.getElementById("login-branch-guru").value;
-            const selectEl = document.getElementById("login-teacher-select");
-            const inputEl = document.getElementById("login-teacher-name");
-            let name = "";
-            if (selectEl && selectEl.value && selectEl.value !== "__NEW__") {
-                name = selectEl.value.trim();
-            } else if (inputEl) {
-                name = inputEl.value.trim();
-            }
-            if (!name) {
-                showToast("Sila pilih atau masukkan nama guru terlebih dahulu.", "error");
-                return;
-            }
-            saveTeacherName(branch, name);
-            currentUser = {
-                role: "guru",
-                branch,
-                name
-            };
-            enterWorkspace();
+        function backToWorkspaceFromOrientasi() {
+            const backOri = document.getElementById("btn-back-from-orientasi");
+            if (backOri) backOri.classList.add("hidden");
+            logoutWorkspace();
         }
 
         function switchTeacherTab(tabName) {
-            ["editor", "ai", "print", "records", "resources"].forEach(t => {
+            ["editor", "ai", "print", "records", "orientasi"].forEach(t => {
                 const sec = document.getElementById(`teacher-section-${t}`);
                 if (sec) sec.classList.toggle("hidden", t !== tabName);
             });
             document.querySelectorAll(".nav-tab-btn").forEach(btn => {
-                const isActive = btn.dataset.tab === tabName;
-                if (btn.dataset.tab === "resources") {
-                    btn.className = isActive
-                        ? "nav-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-white shadow transition flex items-center gap-1.5"
-                        : "nav-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-800 hover:bg-amber-200 transition flex items-center gap-1.5";
+                const active = btn.getAttribute("data-tab") === tabName;
+                if (btn.getAttribute("data-tab") === "orientasi") {
+                    btn.className = active
+                        ? "nav-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow transition flex items-center gap-1.5 shrink-0"
+                        : "nav-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition flex items-center gap-1.5 shrink-0";
                 } else {
-                    btn.className = isActive
-                        ? "nav-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow transition flex items-center gap-1.5"
+                    btn.className = active
+                        ? "nav-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white transition flex items-center gap-1.5"
                         : "nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5";
                 }
             });
-
-            if (tabName === "print") {
-                renderPrintDocument(collectFormAsRecord());
-            } else if (tabName === "records") {
-                renderTeacherRecords();
-            } else if (tabName === "resources") {
-                const backBtn = document.getElementById("btn-back-to-workspace");
-                if (backBtn) backBtn.classList.add("hidden");
-                renderResourcesList();
+            if (tabName === "print") renderPrintDocument(collectFormAsRecord());
+            if (tabName === "records") renderTeacherRecords();
+            if (tabName === "orientasi") {
+                const backOri = document.getElementById("btn-back-from-orientasi");
+                if (backOri) backOri.classList.add("hidden");
+                const brEl = document.getElementById("full-ori-branch");
+                if (brEl && currentUser.branch) brEl.value = currentUser.branch;
+                const trEl = document.getElementById("full-ori-teacher");
+                if (trEl && !trEl.value && currentUser.name) trEl.value = currentUser.name;
+                initFullOrientasiFilter();
+                renderFullOrientasiPage();
             }
         }
 
-        // Mod Rujukan Pantas dari halaman hadapan (tanpa login)
-        function openStandaloneResources() {
-            currentUser = { role: "guest", branch: "Umum", name: "Mod Rujukan Pantas" };
-            document.getElementById("login-screen").classList.add("hidden");
-            const ws = document.getElementById("app-workspace");
-            ws.classList.remove("hidden");
-            ws.classList.add("flex");
+        const TEMPLATE_56T_BY_DAY = {
+            "Isnin": [
+                { masa: "8.00-8.30", subjek: "Aktiviti Fizikal" },
+                { masa: "8.30-9.00", subjek: "Perbualan Awal" },
+                { masa: "9.00-9.30", subjek: "Baca Bersama" },
+                { masa: "9.30-10.00", subjek: "REHAT" },
+                { masa: "10.00-10.20", subjek: "Pend.Islam/ Dhuha" },
+                { masa: "10.20-10.50", subjek: "Matematik Awal (Nilai Kerohanian)", abm: "ABM:\nKBAT:" },
+                { masa: "10.50-11.50", subjek: "Aktiviti Pembelajaran (Kognitif) (Nilai Kerohanian)", abm: "ABM:\nKBAT:" },
+                { masa: "11.50-12.00", subjek: "PENUTUP" }
+            ],
+            "Selasa": [
+                { masa: "8.00-8.30", subjek: "Aktiviti Fizikal" },
+                { masa: "8.30-9.00", subjek: "Perbualan Awal" },
+                { masa: "9.00-9.30", subjek: "Bahasa Melayu", abm: "ABM:\nKBAT:" },
+                { masa: "9.30-10.00", subjek: "REHAT" },
+                { masa: "10.00-10.20", subjek: "Pend.Islam/ Dhuha" },
+                { masa: "10.20-10.50", subjek: "Matematik Awal (Nilai Kerohanian)", abm: "ABM:\nKBAT:" },
+                { masa: "10.50-11.20", subjek: "Aktiviti Pembelajaran (Nilai Kerohanian)", abm: "ABM:\nKBAT:" },
+                { masa: "11.20-11.50", subjek: "Aktiviti Pembelajaran", abm: "ABM:\nKBAT:" },
+                { masa: "11.50-12.00", subjek: "PENUTUP" }
+            ],
+            "Rabu": [
+                { masa: "8.00-8.30", subjek: "Aktiviti Fizikal" },
+                { masa: "8.30-9.00", subjek: "Perbualan Awal" },
+                { masa: "9.00-9.30", subjek: "Aktiviti Pembelajaran", abm: "ABM:\nKBAT:" },
+                { masa: "9.30-10.00", subjek: "REHAT" },
+                { masa: "10.00-10.20", subjek: "Pend.Islam/ Dhuha" },
+                { masa: "10.20-10.50", subjek: "English", abm: "ABM:\nKBAT:" },
+                { masa: "10.50-11.50", subjek: "Aktiviti Pembelajaran (Kreativiti & Estetika) (Nilai Kerohanian)", abm: "ABM:\nKBAT:" },
+                { masa: "11.50-12.00", subjek: "PENUTUP" }
+            ],
+            "Khamis": [
+                { masa: "8.00-8.30", subjek: "Aktiviti Fizikal" },
+                { masa: "8.30-9.00", subjek: "Perbualan Awal" },
+                { masa: "9.00-9.30", subjek: "Bahasa Melayu", abm: "ABM:\nKBAT:" },
+                { masa: "9.30-10.00", subjek: "REHAT" },
+                { masa: "10.00-10.20", subjek: "Pend.Islam/ Dhuha" },
+                { masa: "10.20-10.50", subjek: "Bahasa Melayu (Nilai Kerohanian)", abm: "ABM:\nKBAT:" },
+                { masa: "10.50-11.20", subjek: "Matematik Awal", abm: "ABM:\nKBAT:" },
+                { masa: "11.20-11.50", subjek: "Aktiviti Pembelajaran (Nilai Kerohanian)", abm: "ABM:\nKBAT:" },
+                { masa: "11.50-12.00", subjek: "PENUTUP" }
+            ],
+            "Jumaat": [
+                { masa: "8.00-8.30", subjek: "Aktiviti Fizikal" },
+                { masa: "8.30-9.00", subjek: "Perbualan Awal" },
+                { masa: "9.00-9.30", subjek: "English", abm: "ABM:\nKBAT:" },
+                { masa: "9.30-10.00", subjek: "REHAT" },
+                { masa: "10.00-10.20", subjek: "Pend.Islam/ Dhuha" },
+                { masa: "10.20-10.50", subjek: "Aktiviti Pembelajaran (Nilai Kerohanian)", abm: "ABM:\nKBAT:" },
+                { masa: "10.50-11.20", subjek: "Aktiviti Pembelajaran", abm: "ABM:\nKBAT:" },
+                { masa: "11.20-11.50", subjek: "Pendidikan Islam (Nilai Kerohanian)", abm: "ABM:\nKBAT:" },
+                { masa: "11.50-12.00", subjek: "PENUTUP" }
+            ]
+        };
 
-            document.getElementById("header-institution-subtitle").textContent = "Workspace Tadika Alfaqeh Kidz • Bahan Rujukan";
-            document.getElementById("header-user-name").textContent = "Mod Rujukan Pantas";
-            document.getElementById("header-role-badge").textContent = "RUJUKAN";
+        const TEMPLATE_KM_BY_DAY = {
+            "Isnin": [
+                { masa: "7.15-7.45", subjek: "Perbualan Awal" },
+                { masa: "7.45-8.00", subjek: "Aktiviti Fizikal" },
+                { masa: "8.00-8.30", subjek: "Baca Bersama" },
+                { masa: "8.30-9.00", subjek: "Dhuha" },
+                { masa: "9.00-9.15", subjek: "Bahasa Melayu (Nilai Kerohanian)", abm: "ABM:\nKBAT:" },
+                { masa: "9.30-10.00", subjek: "REHAT" },
+                { masa: "10.00-10.30", subjek: "Aktiviti Pembelajaran (Kognitif) (Nilai Kerohanian)", abm: "ABM:\nKBAT:" },
+                { masa: "10.30-10.45", subjek: "PENUTUP" }
+            ],
+            "Selasa": [
+                { masa: "7.15-7.45", subjek: "Perbualan Awal" },
+                { masa: "7.45-8.00", subjek: "Aktiviti Fizikal" },
+                { masa: "8.00-8.30", subjek: "Dhuha" },
+                { masa: "8.30-9.00", subjek: "Bahasa Melayu", abm: "ABM:\nKBAT:" },
+                { masa: "9.00-9.30", subjek: "Matematik Awal (Nilai Kerohanian)", abm: "ABM:\nKBAT:" },
+                { masa: "9.30-10.00", subjek: "REHAT" },
+                { masa: "10.00-10.30", subjek: "Aktiviti Pembelajaran (Nilai Kerohanian)", abm: "ABM:\nKBAT:" },
+                { masa: "10.30-10.45", subjek: "PENUTUP" }
+            ],
+            "Rabu": [
+                { masa: "7.15-7.45", subjek: "Perbualan Awal" },
+                { masa: "7.45-8.00", subjek: "Aktiviti Fizikal" },
+                { masa: "8.00-8.30", subjek: "Dhuha" },
+                { masa: "8.30-9.00", subjek: "English", abm: "ABM:\nKBAT:" },
+                { masa: "9.00-9.30", subjek: "Pendidikan Islam (Nilai Kerohanian)", abm: "ABM:\nKBAT:" },
+                { masa: "9.30-10.00", subjek: "REHAT" },
+                { masa: "10.00-10.30", subjek: "Bahasa Arab", abm: "ABM:\nKBAT:" },
+                { masa: "10.30-10.45", subjek: "PENUTUP" }
+            ],
+            "Khamis": [
+                { masa: "7.15-7.45", subjek: "Perbualan Awal" },
+                { masa: "7.45-8.00", subjek: "Aktiviti Fizikal" },
+                { masa: "8.00-8.30", subjek: "Dhuha" },
+                { masa: "8.30-9.00", subjek: "Bahasa Melayu (Nilai Kerohanian)", abm: "ABM:\nKBAT:" },
+                { masa: "9.00-9.30", subjek: "Jawi", abm: "ABM:\nKBAT:" },
+                { masa: "9.30-10.00", subjek: "REHAT" },
+                { masa: "10.00-10.30", subjek: "Aktiviti Pembelajaran (Nilai Kerohanian)", abm: "ABM:\nKBAT:" },
+                { masa: "10.30-10.45", subjek: "PENUTUP" }
+            ],
+            "Jumaat": [
+                { masa: "7.15-7.45", subjek: "Perbualan Awal" },
+                { masa: "7.45-8.00", subjek: "Aktiviti Fizikal" },
+                { masa: "8.00-8.30", subjek: "Dhuha" },
+                { masa: "8.30-9.00", subjek: "Aktiviti Pembelajaran (Kreativiti & Estetika)", abm: "ABM:\nKBAT:" },
+                { masa: "9.00-9.30", subjek: "English", abm: "ABM:\nKBAT:" },
+                { masa: "9.30-10.00", subjek: "REHAT" },
+                { masa: "10.00-10.30", subjek: "Aktiviti Pembelajaran (Kognitif)", abm: "ABM:\nKBAT:" },
+                { masa: "10.30-10.45", subjek: "PENUTUP" }
+            ]
+        };
 
-            const tNav = document.getElementById("teacher-nav-tabs");
-            if (tNav) { tNav.classList.add("hidden"); tNav.classList.remove("md:flex"); }
-            const mNav = document.getElementById("mobile-bottom-nav");
-            if (mNav) mNav.classList.add("hidden");
-            ["editor", "ai", "print", "records"].forEach(t => {
-                const sec = document.getElementById(`teacher-section-${t}`);
-                if (sec) sec.classList.add("hidden");
-            });
-            const leaderPanel = document.getElementById("leader-section-panel");
-            if (leaderPanel) leaderPanel.classList.add("hidden");
-
-            document.getElementById("teacher-section-resources").classList.remove("hidden");
-            const backBtn = document.getElementById("btn-back-to-workspace");
-            if (backBtn) backBtn.classList.remove("hidden");
-            renderResourcesList();
-        }
-
-        function backToWorkspaceFromResources() {
-            document.getElementById("btn-back-to-workspace").classList.add("hidden");
-            logoutWorkspace();
-        }
-
-        // =====================================================================
-        // BORANG E-RPH HARIAN & REKOD
-        // =====================================================================
-        function getAllRecords() {
-            try {
-                const current = JSON.parse(localStorage.getItem(RECORDS_KEY) || "[]");
-                const list = Array.isArray(current) ? current : [];
-                // Gabung rekod lama jika wujud dalam storan versi terdahulu tanpa menghilangkannya
-                const legacyKeys = ["alfaqeh_erph_records_v1", "erph_records", "rph_records"];
-                legacyKeys.forEach(key => {
-                    try {
-                        const old = JSON.parse(localStorage.getItem(key) || "[]");
-                        if (Array.isArray(old)) {
-                            old.forEach(rec => {
-                                if (rec && rec.id && !list.some(r => String(r.id) === String(rec.id))) {
-                                    list.push(rec);
-                                }
-                            });
-                        }
-                    } catch {}
-                });
-                return list;
-            } catch {
-                return [];
-            }
-        }
-
-        function updateDayName() {
-            const val = document.getElementById("rph-tarikh").value;
-            if (!val) return;
-            const d = new Date(val + "T00:00:00");
-            document.getElementById("rph-hari").value = DAY_NAMES[d.getDay()];
+        function applyTemplateByDayAndBranch(dayName) {
+            const source = currentUser.branch === "Kg Melayu" ? TEMPLATE_KM_BY_DAY : TEMPLATE_56T_BY_DAY;
+            const slots = source[dayName];
+            if (!slots) return;
+            const container = document.getElementById("rph-slots-container");
+            if (!container) return;
+            container.innerHTML = "";
+            slots.forEach(s => addRphSlot(s));
         }
 
         function handleDateChange() {
-            updateDayName();
-            const idInput = document.getElementById("rph-record-id");
-            if (idInput.value) {
-                idInput.value = "";
-                showToast("Tarikh ditukar — borang baharu dimulakan supaya rekod lama tidak tertindih.", "info");
+            const dateEl = document.getElementById("rph-tarikh");
+            const hariEl = document.getElementById("rph-hari");
+            if (!dateEl || !dateEl.value) return;
+            const parts = dateEl.value.split("-").map(Number);
+            if (parts.length !== 3) return;
+            const dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
+            const dayName = DAY_NAMES[dateObj.getDay()] || "";
+            if (hariEl) hariEl.value = dayName;
+            const recIdEl = document.getElementById("rph-record-id");
+            if (recIdEl) recIdEl.value = "";
+            applyTemplateByDayAndBranch(dayName);
+        }
+
+        async function syncFromGoogleSheet() {
+            const urlInput = document.getElementById("gas-url-input");
+            const url = (urlInput && urlInput.value.trim()) || localStorage.getItem(GAS_URL_KEY) || DEFAULT_GAS_URL;
+            if (!url) return;
+            localStorage.setItem(GAS_URL_KEY, url);
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                if (data && data.status === "success") {
+                    if (data.branchConfigs) {
+                        const map = getSavedTeachersMap();
+                        Object.keys(data.branchConfigs).forEach(b => {
+                            const list = data.branchConfigs[b].teachers || [];
+                            if (!Array.isArray(map[b])) map[b] = [];
+                            list.forEach(t => { if (t && !map[b].includes(t)) map[b].push(t); });
+                        });
+                        localStorage.setItem(TEACHERS_MAP_KEY, JSON.stringify(map));
+                    }
+                    if (Array.isArray(data.records) && data.records.length) {
+                        const local = getAllRecords();
+                        const byId = new Map(local.map(r => [String(r.id), r]));
+                        data.records.forEach(r => {
+                            let slots = [];
+                            try { slots = r.slotsJson ? JSON.parse(r.slotsJson) : []; } catch { slots = []; }
+                            byId.set(String(r.id), { ...r, slots });
+                        });
+                        saveAllRecords(Array.from(byId.values()));
+                    }
+                    populateTeacherNameSuggestions();
+                }
+            } catch (err) {
+                console.warn("Auto-sync Google Sheets gagal:", err);
             }
+        }
+
+        async function pushToGoogleSheet(action, payloadObj = {}) {
+            const url = localStorage.getItem(GAS_URL_KEY) || DEFAULT_GAS_URL;
+            if (!url) return false;
+            try {
+                const bodyData = { action, ...payloadObj };
+                if (payloadObj.record) {
+                    bodyData.record = {
+                        ...payloadObj.record,
+                        slotsJson: JSON.stringify(payloadObj.record.slots || []),
+                        updatedAt: new Date().toISOString()
+                    };
+                }
+                const res = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(bodyData)
+                });
+                const data = await res.json();
+                return data && data.status === "success";
+            } catch (err) {
+                console.warn("Gagal hantar ke Google Sheets:", err);
+                return false;
+            }
+        }
+
+        const ORIENTASI_MODULES = [
+            { day: 1, title: "HELLO LITTLE FRIENDS", bahasaTitle: "Aktiviti Bahasa", bahasa: "1. Magic Ball — Kenalkan nama sambil pegang bola.\n2. Find Your Partner — Cari kawan yang mempunyai warna yang sama.", bahasaBahan: "Bola, Kertas warna (potong 4)", fizikal: "1. Colour Hunt — Cari gambar mengikut warna yang disebut oleh guru.", fizikalBahan: "Kertas warna", craft: "1. My Happy Face — Hias muka sendiri.", craftBahan: "Lembaran muka, bahan hiasan" },
+            { day: 2, title: "LITTLE EXPLORER", bahasaTitle: "Aktiviti Bahasa", bahasa: "1. Roleplay Peraturan Kelas — Guru menunjukkan kad gambar peraturan kelas dan menerangkan maksudnya.\n2. Simon Says — Murid mengikut arahan apabila guru menyebut 'Simon Says'.", bahasaBahan: "Kad gambar peraturan kelas", fizikal: "1. Treasure Hunt — Cari bahan tersembunyi dalam kelas.", fizikalBahan: "Gambar / bahan tersembunyi", craft: "1. My Name Crown — Hias mahkota nama sendiri.", craftBahan: "Gambar crown & nama pelajar" },
+            { day: 3, title: "COLOUR SPLASH", bahasaTitle: "Aktiviti Bahasa", bahasa: "1. Colour Song — Menyanyi lagu Pelangi.\n2. What's Missing? — Teka warna bola yang hilang.", bahasaBahan: "Bola kecil 3 warna", fizikal: "1. Colour Hop — Lompat atas kertas warna.", fizikalBahan: "Kertas warna", craft: "1. Rainbow 3D — Hasilkan pelangi 3D bersama kapas.", craftBahan: "7 kertas warna pelangi, kapas" },
+            { day: 4, title: "LITTLE SUPERHEROES", bahasaTitle: "Aktiviti Bahasa", bahasa: "1. Action Freeze — The Dance Freeze Song.\n2. Guess The Animal — Teka bunyi haiwan.", bahasaBahan: "Speaker / radio", fizikal: "1. Pom Pom Race — Tiup pom pom menggunakan straw hingga masuk cawan.", fizikalBahan: "Pom pom, straw, cawan", craft: "1. My Superhero Mask — Hias topeng superhero sendiri.", craftBahan: "Gambar topeng, bentuk hiasan" },
+            { day: 5, title: "LITTLE CHEF", bahasaTitle: "Aktiviti Bahasa", bahasa: "1. Guess The Fruit — Teka buah melalui sentuhan.\n2. Fruit Market — Roleplay jual beli buah-buahan.", bahasaBahan: "Buah replika", fizikal: "1. Fruit Basket Relay — Pindahkan buah mengikut warna ke dalam bekas.", fizikalBahan: "Gambar buah, bekas, kertas warna", craft: "1. My Fruit Salad — Sediakan salad buah bersama guru.", craftBahan: "Buah anggur, epal, tembikai, pisang, yogurt" },
+            { day: 6, title: "MINI SPORT DAY", bahasaTitle: "Aktiviti Bahasa", bahasa: "1. Sport Action — Kenali aksi sukan (Bowling, Zig Zag Run & Ring Toss).", bahasaBahan: "Set bowling, kon, gelung", fizikal: "1. Follow My Movement — Murid ikut pergerakan cikgu.", fizikalBahan: "Kon, gelung", craft: "1. My Sport Medal — Hasilkan pingat sendiri.", craftBahan: "Gambar pingat" },
+            { day: 7, title: "MUSIC AND MOVEMENT", bahasaTitle: "Aktiviti Bahasa", bahasa: "1. Guess The Sound! — Teka bunyi alat muzik.", bahasaBahan: "Gambar alat muzik, pembesar suara", fizikal: "1. Musical Chair.\n2. Move And Count The Bell.", fizikalBahan: "Kerusi, radio, gelung, bola", craft: "1. DIY Musical Shaker — Hasilkan shaker muzik.", craftBahan: "Botol kecil, kacang hijau" },
+            { day: 8, title: "LITTLE SCIENTISTS!", bahasaTitle: "Aktiviti Penerokaan", bahasa: "1. Sink and Float — Uji objek yang tenggelam atau timbul.", bahasaBahan: "Besen, air, objek timbul & tenggelam", fizikal: "1. Colour Mixing.\n2. Water Transfer.", fizikalBahan: "Pewarna makanan, 5 cawan lut sinar, air, pipet, tisu", craft: "1. Bubble Painting — Lukisan buih berwarna.", craftBahan: "Straw, getah, drawing book, water colour" },
+            { day: 9, title: "MY BODY AND MY FEELING", bahasaTitle: "Aktiviti Bahasa", bahasa: "1. Emotion Charades — Tunjukkan ekspresi wajah.\n2. Touch Your Body — Nyanyi lagu anggota badan.", bahasaBahan: "Gambar emosi", fizikal: "1. Mirror Me — Ikut pergerakan guru.", fizikalBahan: "-", craft: "1. My Emotion Wheel — Hasilkan roda emosi.", craftBahan: "Pinggan kertas, marker" },
+            { day: 10, title: "WELCOME TO MY SCHOOL!", bahasaTitle: "Aktiviti Bahasa", bahasa: "1. School Treasure Hunt — Kenali tempat di sekolah.", bahasaBahan: "-", fizikal: "1. My Best Friend.\n2. Adventure Race.", fizikalBahan: "Kertas manila, bola, bakul, kon, gelung", craft: "1. My Dream School — Susun bentuk bina sekolah.", craftBahan: "Kertas lukisan, bentuk kertas warna" },
+            { day: 11, title: "LITTLE ANIMAL ADVENTURE", bahasaTitle: "Aktiviti Bahasa", bahasa: "1. Guess The Animal.\n2. Where Do Animals Live? — Kenali habitat haiwan.", bahasaBahan: "Speaker / radio, kertas manila, gambar haiwan, velcro", fizikal: "1. Animal Hop — Lompat seperti katak, arnab dan kanggaru.", fizikalBahan: "-", craft: "1. Paper Plate Animal.", craftBahan: "Pinggan kertas, mata, kertas warna, gam, gunting" },
+            { day: 12, title: "WATER FUN DAY", bahasaTitle: "Aktiviti Penerokaan", bahasa: "1. Water Discovery.\n2. Full or Empty.", bahasaBahan: "Peta minda, 2 bekas, air, span, tisu", fizikal: "1. Sorting Water Colour.", fizikalBahan: "3 gambar cawan, minyak, pewarna makanan, lidi, plastik A4", craft: "1. Paint with Straw.", craftBahan: "Kertas A4, water colour, straw" },
+            { day: 13, title: "LITTLE BUILDERS", bahasaTitle: "Aktiviti Pemikiran", bahasa: "1. Build The Tallest Tower.\n2. Cup Stacking Race.", bahasaBahan: "Cawan kertas", fizikal: "1. Shape Detective.", fizikalBahan: "Kad bentuk", craft: "1. My Dream House.", craftBahan: "Bentuk segi tiga, segi empat, bulat" },
+            { day: 14, title: "SENSORY PLAY DAY", bahasaTitle: "Aktiviti Bahasa", bahasa: "1. Mystery Box.\n2. Texture Hunt (sensory board).", bahasaBahan: "Alat tulis, kapas, kayu aiskrim, batu, span", fizikal: "1. Scoop And Transfer.", fizikalBahan: "Air, bola / lego, penapis, bekas", craft: "1. Playdough Creation.", craftBahan: "Playdough" },
+            { day: 15, title: "LITTLE GARDENERS", bahasaTitle: "Aktiviti Bahasa", bahasa: "1. Parts of A Plant.\n2. What's Inside The Soil.", bahasaBahan: "Gelung tisu, gambar tumbuhan", fizikal: "1. Plant My Own Seed.", fizikalBahan: "Kacang hijau, kapas, cawan plastik", craft: "1. Hand Plant.", craftBahan: "Kertas A4, water colour" },
+            { day: 16, title: "MINI DETECTIVE", bahasaTitle: "Aktiviti Pemikiran", bahasa: "1. What's Missing? — Ingat objek yang disembunyikan.", bahasaBahan: "Gambar objek & mainan", fizikal: "1. Picture Puzzle.\n2. Detective Hunt.", fizikalBahan: "Puzzle gambar, gambar haiwan & buah", craft: "1. My Detective Badge.", craftBahan: "Gambar lencana" },
+            { day: 17, title: "SHAPE AND NUMBER CHALLENGE", bahasaTitle: "Aktiviti Kognitif", bahasa: "1. Shape Bingo.\n2. Fishing For Numbers.", bahasaBahan: "Besen, tali, ikan nombor, magnet, klip kertas", fizikal: "1. Number Hopscotch.", fizikalBahan: "Kertas, marker, masking tape", craft: "1. Number Caterpillar.", craftBahan: "Kertas warna, marker" },
+            { day: 18, title: "VEHICLE ADVENTURE", bahasaTitle: "Aktiviti Bahasa", bahasa: "1. Teka Kenderaan.\n2. Where Does It Go?", bahasaBahan: "Kad gambar kenderaan", fizikal: "1. Traffic Light Game.\n2. Little Driver Obstacle Course.", fizikalBahan: "Kad merah/kuning/hijau, wisel, kon, gelung, STOP", craft: "1. My Paper Transport.", craftBahan: "Gunting, gam, kertas warna" },
+            { day: 19, title: "LITTLE ARTIST", bahasaTitle: "Aktiviti Bahasa", bahasa: "1. Colour Detective.", bahasaBahan: "Kad warna harmoni", fizikal: "1. Colour Match Ball Rolling.", fizikalBahan: "Bola, kertas warna, cawan, batang aiskrim", craft: "1. Fork Painting.", craftBahan: "Garfu plastik, water colour, kertas A4" },
+            { day: 20, title: "HAPPY FRIENDSHIP CARNIVAL", bahasaTitle: "Aktiviti Sosial", bahasa: "1. Friendship Circle — Sebutkan nama kawan dan berikan pujian.", bahasaBahan: "-", fizikal: "1. Parachute Relay.", fizikalBahan: "Kertas A4, bola, bakul", craft: "1. Friendship Tree.", craftBahan: "Water colour, kertas mahjung" }
+        ];
+
+        function addWorkingDays(dateObj, daysToAdd) {
+            const d = new Date(dateObj.getTime());
+            let added = 0;
+            while (added < daysToAdd) {
+                d.setDate(d.getDate() + 1);
+                const day = d.getDay();
+                if (day !== 0 && day !== 6) added++;
+            }
+            return d;
+        }
+
+        function formatIsoDate(d) {
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, "0");
+            const day = String(d.getDate()).padStart(2, "0");
+            return `${y}-${m}-${day}`;
+        }
+
+        function formatDisplayDMY(dateStr) {
+            if (!dateStr) return "";
+            const str = String(dateStr).trim();
+            const m = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+            return str;
+        }
+
+        function getOrientasiScheduleForBranch(branch) {
+            const schedule = [];
+            for (let i = 1; i <= 20; i++) {
+                let d;
+                if (branch === "DK A") {
+                    if (i === 1) d = new Date(2026, 11, 30);
+                    else if (i === 2) d = new Date(2026, 11, 31);
+                    else if (i === 3) d = new Date(2027, 0, 6);
+                    else d = addWorkingDays(new Date(2027, 0, 6), i - 3);
+                } else if (branch === "Kg Melayu") {
+                    d = addWorkingDays(new Date(2027, 0, 5), i - 1);
+                } else {
+                    d = addWorkingDays(new Date(2027, 0, 4), i - 1);
+                }
+                schedule.push({ day: i, isoDate: formatIsoDate(d), hari: DAY_NAMES[d.getDay()], ...(ORIENTASI_MODULES[i - 1] || { title: `Hari Orientasi ${i}` }) });
+            }
+            return schedule;
+        }
+
+        function renderOrientasiDropdown() {
+            const sel = document.getElementById("orientasi-day-select");
+            const note = document.getElementById("orientasi-branch-note");
+            if (!sel) return;
+            const branch = currentUser.branch || "Villa Putra";
+            const items = getOrientasiScheduleForBranch(branch);
+            sel.innerHTML = "";
+            items.forEach(item => {
+                const opt = document.createElement("option");
+                opt.value = JSON.stringify(item);
+                opt.textContent = `Day ${item.day}: ${formatDisplayDMY(item.isoDate)} (${item.hari}) — ${item.title}`;
+                sel.appendChild(opt);
+            });
+            if (note) {
+                if (branch === "DK A") note.textContent = "Jadual khas DK A: Day 1 (30/12/2026), Day 2 (31/12/2026), Day 3 (06/01/2027) & seterusnya.";
+                else if (branch === "Kg Melayu") note.textContent = "Jadual khas Kg Melayu: bermula Day 1 pada 05/01/2027 (Selasa).";
+                else note.textContent = `Jadual ${branch}: bermula Day 1 pada 04/01/2027 (Isnin).`;
+            }
+        }
+
+        function loadOrientasiToRph() {
+            const sel = document.getElementById("orientasi-day-select");
+            if (!sel || !sel.value) return;
+            const item = JSON.parse(sel.value);
+            const age = document.getElementById("orientasi-age-select").value;
+            document.getElementById("rph-record-id").value = "";
+            document.getElementById("rph-tarikh").value = item.isoDate;
+            document.getElementById("rph-hari").value = item.hari;
+            document.getElementById("rph-minggu").value = `Orientasi (Day ${item.day})`;
+            document.getElementById("rph-kelas").value = `${age} • Day ${item.day}: ${item.title}`;
+            const container = document.getElementById("rph-slots-container");
+            container.innerHTML = "";
+            addRphSlot({ masa: "08:00 - 08:30", subjek: "Aktiviti Fizikal", sp: "KP2026 — Bidang Fizikal & Kesejahteraan Diri", objektif: `Murid (${age}) dapat melakukan pergerakan fizikal "${item.title}" dengan baik.`, aktiviti: item.fizikal, abm: `ABM: ${item.fizikalBahan || "-"}`, refleksi: "Nilai: Disiplin & keselamatan" });
+            addRphSlot({ masa: "08:30 - 09:30", subjek: item.bahasaTitle || "Aktiviti Bahasa", sp: "KP2026 — Bidang Bahasa & Literasi, Sosioemosi & Kognitif", objektif: `Murid (${age}) dapat berinteraksi secara positif dalam "${item.title}".`, aktiviti: item.bahasa, abm: `ABM: ${item.bahasaBahan || "-"}`, refleksi: "Nilai: Berani mencuba & berkongsi" });
+            addRphSlot({ masa: "10:00 - 10:20", subjek: "Pend. Islam / Dhuha", sp: "KP2026 — Bidang Kerohanian, Nilai & Kewarganegaraan", objektif: `Murid (${age}) dapat mengamalkan doa harian & adab di tadika.`, aktiviti: "Bacaan doa harian, zikir pagi & solat Dhuha ringkas.", abm: "ABM: Poster doa harian", refleksi: "Nilai: Bersyukur & beradab" });
+            addRphSlot({ masa: "10:20 - 11:50", subjek: "Art and Craft", sp: "KP2026 — Bidang Kreativiti & Estetika", objektif: `Murid (${age}) dapat menghasilkan karya seni "${item.title}" secara kreatif.`, aktiviti: item.craft, abm: `ABM: ${item.craftBahan || "-"}`, refleksi: "Nilai: Tekun & kebersihan" });
+            showToast(`Modul Orientasi Day ${item.day} (format KP2026) dimuatkan!`, "success");
+        }
+
+        function initFullOrientasiFilter() {
+            const sel = document.getElementById("full-ori-day");
+            if (!sel || sel.options.length > 1) return;
+            ORIENTASI_MODULES.forEach(m => {
+                const opt = document.createElement("option");
+                opt.value = String(m.day);
+                opt.textContent = `Day ${m.day}: ${m.title}`;
+                sel.appendChild(opt);
+            });
+        }
+
+        function renderFullOrientasiPage() {
+            const out = document.getElementById("full-ori-output");
+            if (!out) return;
+            const branch = document.getElementById("full-ori-branch").value || "DK A";
+            const dayFilter = document.getElementById("full-ori-day").value || "ALL";
+            const age = document.getElementById("full-ori-age").value || "5 Tahun";
+            const teacher = (document.getElementById("full-ori-teacher").value || "").trim() || "__________________";
+            const schedule = getOrientasiScheduleForBranch(branch);
+            const items = dayFilter === "ALL" ? schedule : schedule.filter(i => String(i.day) === dayFilter);
+            out.innerHTML = items.map(item => `
+                <article class="ori-print-page bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6">
+                    <div class="text-center mb-3">
+                        <p class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Tadika Alfaqeh Kidz • ${escapeHtml(branch)}</p>
+                        <h3 class="text-sm sm:text-base font-extrabold uppercase text-slate-900 mt-0.5">RANCANGAN PENGAJARAN HARIAN — MODUL ORIENTASI (KP2026)</h3>
+                        <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold">DAY ${item.day} : ${escapeHtml(item.title)}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-1 text-[11px] sm:text-xs font-bold mb-3 uppercase bg-slate-50 sm:bg-transparent p-3 sm:p-0 rounded-xl">
+                        <div>MINGGU : <span class="font-semibold text-slate-700">ORIENTASI (DAY ${item.day})</span></div>
+                        <div>HARI : <span class="font-semibold text-slate-700">${escapeHtml(item.hari)}</span></div>
+                        <div>TARIKH : <span class="font-semibold text-slate-700">${escapeHtml(formatDisplayDMY(item.isoDate))}</span></div>
+                        <div>KELAS / UMUR : <span class="font-semibold text-slate-700">${escapeHtml(age)}</span></div>
+                        <div>KEHADIRAN : <span contenteditable="true" class="font-semibold text-slate-700 px-1 rounded focus:outline-none focus:ring-2 focus:ring-emerald-400">____ / ____</span></div>
+                        <div>GURU : <span contenteditable="true" class="font-semibold text-slate-700 px-1 rounded focus:outline-none focus:ring-2 focus:ring-emerald-400">${escapeHtml(teacher)}</span></div>
+                    </div>
+                    <p class="text-[11px] text-emerald-700 font-semibold mb-2 no-print">
+                        <i class="fa-solid fa-pen-to-square mr-1"></i> Klik mana-mana petak jadual atau refleksi di bawah untuk mengedit terus sebelum mencetak.
+                    </p>
+                    <div class="overflow-x-auto">
+                    <table class="w-full min-w-[680px] border-collapse border border-slate-900 text-xs">
+                        <thead>
+                            <tr class="bg-slate-100">
+                                <th class="border border-slate-900 p-2 text-left font-extrabold w-[17%]">MASA / TUNJANG</th>
+                                <th class="border border-slate-900 p-2 text-left font-extrabold w-[17%]">STANDARD PEMBELAJARAN (KP2026)</th>
+                                <th class="border border-slate-900 p-2 text-left font-extrabold w-[22%]">OBJEKTIF PEMBELAJARAN</th>
+                                <th class="border border-slate-900 p-2 text-left font-extrabold w-[27%]">AKTIVITI &amp; PENERANGAN</th>
+                                <th class="border border-slate-900 p-2 text-left font-extrabold w-[17%]">ABM / KBAT / NILAI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="border border-slate-900 p-2 align-top"><b>8.00-8.30</b><br>Aktiviti Fizikal</td>
+                                <td contenteditable="true" class="border border-slate-900 p-2 align-top focus:outline-none focus:bg-emerald-50/60"><b>KP2026:</b> Bidang Fizikal &amp; Kesejahteraan Diri</td>
+                                <td contenteditable="true" class="border border-slate-900 p-2 align-top focus:outline-none focus:bg-emerald-50/60">Murid (${escapeHtml(age)}) dapat melakukan pergerakan fizikal <b>${escapeHtml(item.title)}</b>.</td>
+                                <td contenteditable="true" class="border border-slate-900 p-2 align-top whitespace-pre-line focus:outline-none focus:bg-emerald-50/60">${escapeHtml(item.fizikal)}</td>
+                                <td contenteditable="true" class="border border-slate-900 p-2 align-top focus:outline-none focus:bg-emerald-50/60"><b>ABM:</b> ${escapeHtml(item.fizikalBahan)}</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-900 p-2 align-top"><b>8.30-9.30</b><br>${escapeHtml(item.bahasaTitle)}</td>
+                                <td contenteditable="true" class="border border-slate-900 p-2 align-top focus:outline-none focus:bg-emerald-50/60"><b>KP2026:</b> Bidang Bahasa &amp; Literasi, Sosioemosi &amp; Kognitif</td>
+                                <td contenteditable="true" class="border border-slate-900 p-2 align-top focus:outline-none focus:bg-emerald-50/60">Murid (${escapeHtml(age)}) dapat berinteraksi secara positif dalam <b>${escapeHtml(item.title)}</b>.</td>
+                                <td contenteditable="true" class="border border-slate-900 p-2 align-top whitespace-pre-line focus:outline-none focus:bg-emerald-50/60">${escapeHtml(item.bahasa)}</td>
+                                <td contenteditable="true" class="border border-slate-900 p-2 align-top focus:outline-none focus:bg-emerald-50/60"><b>ABM:</b> ${escapeHtml(item.bahasaBahan)}</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-900 p-2 font-bold">9.30-10.00</td>
+                                <td colspan="4" class="border border-slate-900 p-2 text-center font-extrabold bg-slate-50">REHAT</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-900 p-2 align-top"><b>10.00-10.20</b><br>Pend. Islam / Dhuha</td>
+                                <td contenteditable="true" class="border border-slate-900 p-2 align-top focus:outline-none focus:bg-emerald-50/60"><b>KP2026:</b> Bidang Kerohanian, Nilai &amp; Kewarganegaraan</td>
+                                <td contenteditable="true" class="border border-slate-900 p-2 align-top focus:outline-none focus:bg-emerald-50/60">Murid (${escapeHtml(age)}) dapat mengamalkan doa harian &amp; adab di tadika.</td>
+                                <td contenteditable="true" class="border border-slate-900 p-2 align-top focus:outline-none focus:bg-emerald-50/60">Bacaan doa harian, zikir pagi &amp; solat Dhuha ringkas.</td>
+                                <td contenteditable="true" class="border border-slate-900 p-2 align-top focus:outline-none focus:bg-emerald-50/60"><b>ABM:</b> Poster doa harian</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-900 p-2 align-top"><b>10.20-11.50</b><br>Art and Craft</td>
+                                <td contenteditable="true" class="border border-slate-900 p-2 align-top focus:outline-none focus:bg-emerald-50/60"><b>KP2026:</b> Bidang Kreativiti &amp; Estetika</td>
+                                <td contenteditable="true" class="border border-slate-900 p-2 align-top focus:outline-none focus:bg-emerald-50/60">Murid (${escapeHtml(age)}) dapat menghasilkan karya kreatif <b>${escapeHtml(item.title)}</b>.</td>
+                                <td contenteditable="true" class="border border-slate-900 p-2 align-top whitespace-pre-line focus:outline-none focus:bg-emerald-50/60">${escapeHtml(item.craft)}</td>
+                                <td contenteditable="true" class="border border-slate-900 p-2 align-top focus:outline-none focus:bg-emerald-50/60"><b>ABM:</b> ${escapeHtml(item.craftBahan)}</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-900 p-2 font-bold">11.50-12.00</td>
+                                <td colspan="4" class="border border-slate-900 p-2 text-center font-extrabold bg-slate-50">PENUTUP</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </div>
+                    <div contenteditable="true" class="mt-3 p-3 rounded-xl border border-slate-900/20 bg-slate-50 text-[11px] space-y-1 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                        <p class="font-extrabold uppercase text-slate-800">Refleksi Guru &amp; Penilaian PdP (KP2026)</p>
+                        <p class="text-slate-600">☐ _____ / _____ murid mencapai objektif pembelajaran &amp; menguasai aktiviti orientasi.</p>
+                        <p class="text-slate-600">☐ _____ / _____ murid memerlukan bimbingan lanjut.</p>
+                    </div>
+                    <div class="mt-3 flex justify-end no-print">
+                        <button type="button" onclick="saveFullOrientasiDay(this, ${item.day}, '${escapeHtml(item.isoDate)}', '${escapeHtml(item.hari)}', '${escapeHtml(item.title)}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-floppy-disk"></i> Simpan Day ${item.day} ke Rekod
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-4 pt-2 text-xs">
+                        <div>
+                            <p class="font-bold mb-6">Disediakan oleh Guru:</p>
+                            <div class="border-b border-slate-400 w-44 sm:w-48 mb-1"></div>
+                            <p class="text-[11px] text-slate-600">${escapeHtml(teacher)}</p>
+                        </div>
+                        <div class="sm:text-right">
+                            <p class="font-bold mb-6">Disemak / Disahkan oleh Leader:</p>
+                            <div class="border-b border-slate-400 w-44 sm:w-48 sm:ml-auto mb-1"></div>
+                            <p class="text-[11px] text-slate-600">Tarikh: _______________</p>
+                        </div>
+                    </div>
+                </article>
+            `).join("");
         }
 
         function addRphSlot(data = {}) {
@@ -904,25 +1128,82 @@
             card.className = "rph-slot-card p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3";
             card.innerHTML = `
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <input type="text" class="slot-masa px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" placeholder="Masa (cth: 08:30 - 09:00)" value="${escapeHtml(data.masa || "")}">
+                    <input type="text" class="slot-masa px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" placeholder="Masa (cth: 8.00-8.30)" value="${escapeHtml(data.masa || "")}">
                     <div class="flex gap-2">
-                        <input type="text" class="slot-subjek flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" placeholder="Bidang / Subjek" value="${escapeHtml(data.subjek || "")}">
+                        <input type="text" class="slot-subjek flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" placeholder="Tunjang / Bidang" value="${escapeHtml(data.subjek || "")}">
                         <button type="button" onclick="this.closest('.rph-slot-card').remove()" class="px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs"><i class="fa-solid fa-trash"></i></button>
                     </div>
                 </div>
-                <textarea rows="2" class="slot-aktiviti w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" placeholder="Aktiviti Pengajaran & Pembelajaran...">${escapeHtml(data.aktiviti || "")}</textarea>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <input type="text" class="slot-abm px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" placeholder="Bahan / ABM" value="${escapeHtml(data.abm || "")}">
-                    <input type="text" class="slot-refleksi px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" placeholder="Refleksi / Catatan" value="${escapeHtml(data.refleksi || "")}">
+                    <textarea rows="2" class="slot-sp w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" placeholder="Standard Pembelajaran (SP)...">${escapeHtml(data.sp || "")}</textarea>
+                    <textarea rows="2" class="slot-objektif w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" placeholder="Objektif Pembelajaran...">${escapeHtml(data.objektif || "")}</textarea>
+                </div>
+                <textarea rows="2" class="slot-aktiviti w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" placeholder="Aktiviti...">${escapeHtml(data.aktiviti || "")}</textarea>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <textarea rows="2" class="slot-abm w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" placeholder="ABM / KBAT / Catatan...">${escapeHtml(data.abm || "")}</textarea>
+                    <input type="text" class="slot-refleksi px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" placeholder="Refleksi / Nilai Kerohanian (pilihan)" value="${escapeHtml(data.refleksi || "")}">
                 </div>
             `;
             container.appendChild(card);
+        }
+
+        function saveFullOrientasiDay(btn, dayNum, isoDate, hari, title) {
+            const article = btn.closest("article");
+            if (!article) return;
+            const rows = Array.from(article.querySelectorAll("tbody tr"));
+            const slots = rows.map(tr => {
+                const tds = tr.querySelectorAll("td");
+                if (tds.length === 2) {
+                    return {
+                        masa: tds[0].innerText.trim(),
+                        subjek: tds[1].innerText.trim(),
+                        sp: "",
+                        objektif: "",
+                        aktiviti: "",
+                        abm: "",
+                        refleksi: ""
+                    };
+                }
+                return {
+                    masa: (tds[0].innerText || "").split("\n")[0].trim(),
+                    subjek: (tds[0].innerText || "").split("\n").slice(1).join(" ").trim(),
+                    sp: (tds[1] ? tds[1].innerText.trim() : ""),
+                    objektif: (tds[2] ? tds[2].innerText.trim() : ""),
+                    aktiviti: (tds[3] ? tds[3].innerText.trim() : ""),
+                    abm: (tds[4] ? tds[4].innerText.trim() : ""),
+                    refleksi: ""
+                };
+            });
+            const branch = document.getElementById("full-ori-branch").value || currentUser.branch || "Villa Putra";
+            const age = document.getElementById("full-ori-age").value || "5 Tahun";
+            const teacher = (document.getElementById("full-ori-teacher").value || "").trim() || currentUser.name || "Guru Alfaqeh";
+            const rec = {
+                id: `ORI_${branch}_D${dayNum}`,
+                cawangan: branch,
+                namaGuru: teacher,
+                minggu: `Orientasi (Day ${dayNum})`,
+                tarikh: isoDate,
+                hari: hari,
+                kehadiran: "",
+                kelasTema: `${age} • Day ${dayNum}: ${title}`,
+                status: "Belum Disemak",
+                slots
+            };
+            const list = getAllRecords();
+            const idx = list.findIndex(r => r.id === rec.id);
+            if (idx >= 0) list[idx] = rec;
+            else list.unshift(rec);
+            saveAllRecords(list);
+            showToast(`Full Report Day ${dayNum} disimpan & disegerakkan ke Google Sheets!`, "success");
+            pushToGoogleSheet(idx >= 0 ? "UPDATE" : "CREATE", { record: rec });
         }
 
         function collectFormAsRecord() {
             const slots = Array.from(document.querySelectorAll(".rph-slot-card")).map(card => ({
                 masa: card.querySelector(".slot-masa").value.trim(),
                 subjek: card.querySelector(".slot-subjek").value.trim(),
+                sp: (card.querySelector(".slot-sp") ? card.querySelector(".slot-sp").value.trim() : ""),
+                objektif: (card.querySelector(".slot-objektif") ? card.querySelector(".slot-objektif").value.trim() : ""),
                 aktiviti: card.querySelector(".slot-aktiviti").value.trim(),
                 abm: card.querySelector(".slot-abm").value.trim(),
                 refleksi: card.querySelector(".slot-refleksi").value.trim()
@@ -934,6 +1215,7 @@
                 minggu: document.getElementById("rph-minggu").value.trim(),
                 tarikh: document.getElementById("rph-tarikh").value,
                 hari: document.getElementById("rph-hari").value,
+                kehadiran: (document.getElementById("rph-kehadiran") ? document.getElementById("rph-kehadiran").value.trim() : ""),
                 kelasTema: document.getElementById("rph-kelas").value.trim() || "Kelas Prasekolah",
                 status: "Belum Disemak",
                 slots
@@ -948,7 +1230,8 @@
             if (idx >= 0) list[idx] = rec;
             else list.unshift(rec);
             saveAllRecords(list);
-            showToast("RPH berjaya disimpan!", "success");
+            showToast("RPH berjaya disimpan & disegerakkan ke Google Sheets!", "success");
+            pushToGoogleSheet(idx >= 0 ? "UPDATE" : "CREATE", { record: rec });
         }
 
         function generateSmartRph() {
@@ -957,20 +1240,8 @@
             document.getElementById("rph-kelas").value = `${age} • ${topic}`;
             const container = document.getElementById("rph-slots-container");
             container.innerHTML = "";
-            addRphSlot({
-                masa: "08:00 - 08:30",
-                subjek: "Perbualan Pagi & Ice Breaking",
-                aktiviti: `1. Nyanyian selamat pagi dan semakan kehadiran.\n2. Sesi suai kenal & bercerita berkaitan tema "${topic}".`,
-                abm: "Kad imbasan, pembesar suara",
-                refleksi: ""
-            });
-            addRphSlot({
-                masa: "08:30 - 09:30",
-                subjek: "Aktiviti Pembelajaran Utama (KP2026)",
-                aktiviti: `Murid menjalankan aktiviti hands-on bertemakan "${topic}" mengikut tahap ${age} secara berkumpulan.`,
-                abm: "Alatan manipulatif, lembaran kerja",
-                refleksi: ""
-            });
+            addRphSlot({ masa: "08:00 - 08:30", subjek: "Perbualan Pagi & Ice Breaking", aktiviti: `1. Nyanyian selamat pagi dan semakan kehadiran.\n2. Sesi suai kenal & bercerita berkaitan tema "${topic}".`, abm: "Kad imbasan, pembesar suara" });
+            addRphSlot({ masa: "08:30 - 09:30", subjek: "Aktiviti Pembelajaran Utama (KP2026)", aktiviti: `Murid menjalankan aktiviti hands-on bertemakan "${topic}" mengikut tahap ${age}.`, abm: "Alatan manipulatif, lembaran kerja" });
             switchTeacherTab("editor");
             showToast("Cadangan RPH dijana & dimuatkan ke borang!", "success");
         }
@@ -987,7 +1258,7 @@
                 const shortTitle = (r.kelasTema || "RPH").slice(0, 32);
                 const opt = document.createElement("option");
                 opt.value = r.id;
-                opt.textContent = `${r.hari || ""} • ${r.tarikh || ""} — ${shortTitle} (${r.status || "Belum Disemak"})`;
+                opt.textContent = `${r.hari || ""} • ${formatDisplayDMY(r.tarikh)} — ${shortTitle} (${r.status || "Belum Disemak"})`;
                 sel.appendChild(opt);
             });
         }
@@ -1000,6 +1271,7 @@
             document.getElementById("rph-minggu").value = rec.minggu || "";
             document.getElementById("rph-tarikh").value = rec.tarikh || "";
             document.getElementById("rph-hari").value = rec.hari || "";
+            if (document.getElementById("rph-kehadiran")) document.getElementById("rph-kehadiran").value = rec.kehadiran || "";
             document.getElementById("rph-kelas").value = rec.kelasTema || "";
             const container = document.getElementById("rph-slots-container");
             container.innerHTML = "";
@@ -1012,38 +1284,41 @@
             if (!id) return;
             saveAllRecords(getAllRecords().filter(r => r.id !== id));
             renderTeacherRecords();
-            showToast("Rekod dipadam.", "success");
+            showToast("Rekod dipadam dari peranti & Google Sheets.", "success");
+            pushToGoogleSheet("DELETE", { id });
         }
 
         function renderPrintDocument(rec) {
-            const rows = (rec.slots || []).map(s => `
-                <tr>
-                    <td class="border border-slate-400 p-2 text-xs font-bold">${escapeHtml(s.masa)}</td>
-                    <td class="border border-slate-400 p-2 text-xs font-bold">${escapeHtml(s.subjek)}</td>
-                    <td class="border border-slate-400 p-2 text-xs whitespace-pre-line">${escapeHtml(s.aktiviti)}</td>
-                    <td class="border border-slate-400 p-2 text-xs">${escapeHtml(s.abm)}</td>
-                    <td class="border border-slate-400 p-2 text-xs">${escapeHtml(s.refleksi)}</td>
-                </tr>
-            `).join("");
+            const rows = (rec.slots || []).map(s => {
+                const subjekUpper = (s.subjek || "").trim().toUpperCase();
+                if (subjekUpper === "REHAT" || subjekUpper === "PENUTUP") {
+                    return `<tr><td class="border border-slate-900 p-2 text-xs font-bold align-top">${escapeHtml(s.masa)}</td><td colspan="4" class="border border-slate-900 p-2 text-xs font-extrabold text-center tracking-wider bg-slate-50">${escapeHtml(subjekUpper)}</td></tr>`;
+                }
+                const abmCombined = [s.abm, s.refleksi].filter(Boolean).join("\n");
+                return `<tr>
+                    <td class="border border-slate-900 p-2 text-xs align-top"><div class="font-bold">${escapeHtml(s.masa)}</div><div class="font-semibold mt-0.5 whitespace-pre-line">${escapeHtml(s.subjek)}</div></td>
+                    <td class="border border-slate-900 p-2 text-xs align-top whitespace-pre-line">${escapeHtml(s.sp || "")}</td>
+                    <td class="border border-slate-900 p-2 text-xs align-top whitespace-pre-line">${escapeHtml(s.objektif || "")}</td>
+                    <td class="border border-slate-900 p-2 text-xs align-top whitespace-pre-line">${escapeHtml(s.aktiviti || "")}</td>
+                    <td class="border border-slate-900 p-2 text-xs align-top whitespace-pre-line">${escapeHtml(abmCombined)}</td>
+                </tr>`;
+            }).join("");
             document.getElementById("print-sheet").innerHTML = `
-                <div class="text-center mb-4">
-                    <h2 class="text-lg font-extrabold uppercase">Rancangan Pengajaran Harian (KP2026)</h2>
-                    <p class="text-xs font-bold text-slate-600">Tadika Alfaqeh Kidz — Cawangan ${escapeHtml(rec.cawangan)}</p>
+                <div class="text-center mb-3"><h2 class="text-lg font-extrabold uppercase tracking-wide text-slate-900">RANCANGAN PENGAJARAN HARIAN</h2></div>
+                <div class="grid grid-cols-2 gap-x-6 gap-y-1.5 text-xs font-bold mb-3 uppercase">
+                    <div>MINGGU : <span class="font-semibold">${escapeHtml(rec.minggu || "")}</span></div>
+                    <div>KEHADIRAN : <span class="font-semibold">${escapeHtml(rec.kehadiran || "")}</span></div>
+                    <div>HARI : <span class="font-semibold">${escapeHtml(rec.hari || "")}</span></div>
+                    <div>TARIKH : <span class="font-semibold">${escapeHtml(formatDisplayDMY(rec.tarikh))}</span></div>
                 </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs mb-4 bg-slate-50 p-3 rounded-xl border border-slate-200">
-                    <div><b>Guru:</b> ${escapeHtml(rec.namaGuru)}</div>
-                    <div><b>Tarikh:</b> ${escapeHtml(rec.tarikh)} (${escapeHtml(rec.hari)})</div>
-                    <div><b>Minggu:</b> ${escapeHtml(rec.minggu || "-")}</div>
-                    <div><b>Kelas/Tema:</b> ${escapeHtml(rec.kelasTema)}</div>
-                </div>
-                <table class="w-full border-collapse">
+                <table class="w-full border-collapse border border-slate-900">
                     <thead>
                         <tr class="bg-slate-100">
-                            <th class="border border-slate-400 p-2 text-xs text-left">Masa</th>
-                            <th class="border border-slate-400 p-2 text-xs text-left">Bidang / Subjek</th>
-                            <th class="border border-slate-400 p-2 text-xs text-left">Aktiviti PdP</th>
-                            <th class="border border-slate-400 p-2 text-xs text-left">BBM / Alatan</th>
-                            <th class="border border-slate-400 p-2 text-xs text-left">Refleksi</th>
+                            <th class="border border-slate-900 p-2 text-[11px] font-extrabold text-left w-[18%]">MASA / TUNJANG</th>
+                            <th class="border border-slate-900 p-2 text-[11px] font-extrabold text-left w-[18%]">STANDARD PEMBELAJARAN</th>
+                            <th class="border border-slate-900 p-2 text-[11px] font-extrabold text-left w-[22%]">OBJEKTIF PEMBELAJARAN</th>
+                            <th class="border border-slate-900 p-2 text-[11px] font-extrabold text-left w-[24%]">AKTIVITI</th>
+                            <th class="border border-slate-900 p-2 text-[11px] font-extrabold text-left w-[18%]">ABM / CATATAN</th>
                         </tr>
                     </thead>
                     <tbody>${rows}</tbody>
@@ -1063,7 +1338,7 @@
                 <div class="p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <p class="text-sm font-extrabold text-slate-900">${escapeHtml(r.namaGuru)} • <span class="text-indigo-600">${escapeHtml(r.cawangan)}</span></p>
-                        <p class="text-xs text-slate-500">${escapeHtml(r.hari)} ${escapeHtml(r.tarikh)} — ${escapeHtml(r.kelasTema)}</p>
+                        <p class="text-xs text-slate-500">${escapeHtml(r.hari)} ${escapeHtml(formatDisplayDMY(r.tarikh))} — ${escapeHtml(r.kelasTema)}</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${r.status === "Disahkan" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}">${escapeHtml(r.status)}</span>
@@ -1078,182 +1353,19 @@
             const item = list.find(r => r.id === id);
             if (!item) return;
             item.status = "Disahkan";
+            item.disahkanOleh = currentUser.name || "Leader";
+            item.tarikhSah = new Date().toISOString();
             saveAllRecords(list);
             renderLeaderPanel();
-            showToast("Rekod telah disahkan!", "success");
+            showToast("Rekod telah disahkan & disimpan ke Google Sheets!", "success");
+            pushToGoogleSheet("REVIEW", { record: item });
         }
 
-        // =====================================================================
-        // BANK BAHAN RUJUKAN AKTIVITI (7 BANK × 500 = 3,500 + BAHAN GURU)
-        // =====================================================================
-        const BANK_META = [
-            { id: "fizikal", name: "Bank Fizikal", color: "bg-sky-100 text-sky-800", tools: "Gelung rotan, Kon, Bola besar, Bola kecil, Tilam PVC, Kerusi, Pengepit & Pom-Pom, Cawan plastik" },
-            { id: "fizikal_subjek", name: "Bank Fizikal Bersepadu Subjek", color: "bg-indigo-100 text-indigo-800", tools: "Kad huruf/nombor, Kon, Bola, Gelung rotan" },
-            { id: "art_craft", name: "Bank Art & Craft", color: "bg-pink-100 text-pink-800", tools: "Kertas warna, Gam, Gunting selamat, Warna air, Bahan kitar semula 3R" },
-            { id: "ice_breaking", name: "Bank Ice Breaking", color: "bg-amber-100 text-amber-800", tools: "Pembesar suara, Bola lembut, Kad emosi" },
-            { id: "cerita", name: "Bank Cerita Nabi & Haiwan", color: "bg-emerald-100 text-emerald-800", tools: "Buku cerita, Boneka tangan, Kad bergambar" },
-            { id: "sains", name: "Bank Projek Sains Awal", color: "bg-teal-100 text-teal-800", tools: "Cawan lutsinar, Air, Pewarna makanan, Kanta pembesar" },
-            { id: "cuti", name: "Bank Aktiviti Cuti Sekolah", color: "bg-purple-100 text-purple-800", tools: "Barang rumah tanpa gajet bersama keluarga" }
-        ];
-
-        function loadCustomResources() {
-            try { return JSON.parse(localStorage.getItem(CUSTOM_RES_KEY) || "[]"); }
-            catch { return []; }
-        }
-
-        function saveCustomResources(list) {
-            localStorage.setItem(CUSTOM_RES_KEY, JSON.stringify(list));
-        }
-
-        let GENERATED_BANK_CACHE = null;
-        function getAllResources() {
-            if (!GENERATED_BANK_CACHE) {
-                GENERATED_BANK_CACHE = [];
-                BANK_META.forEach(bank => {
-                    [3, 4, 5, 6].forEach(age => {
-                        for (let i = 1; i <= 125; i++) {
-                            GENERATED_BANK_CACHE.push({
-                                id: `${bank.id}_${age}_${i}`,
-                                bank: bank.id,
-                                bankName: bank.name,
-                                badgeColor: bank.color,
-                                age: String(age),
-                                title: `${bank.name} #${i} (${age} Tahun)`,
-                                desc: `Cadangan aktiviti berstruktur tahap ${age} tahun dalam kategori ${bank.name}. Sesuai dilaksanakan secara individu atau berkumpulan di kelas.`,
-                                tools: bank.tools,
-                                url: "",
-                                isCustom: false
-                            });
-                        }
-                    });
-                });
-            }
-            const custom = loadCustomResources().map(c => ({
-                ...c,
-                bank: "custom",
-                bankName: "Bahan Guru",
-                badgeColor: "bg-orange-100 text-orange-800",
-                isCustom: true
-            }));
-            return [...custom, ...GENERATED_BANK_CACHE];
-        }
-
-        function resetResPageAndRender() {
-            currentResPage = 1;
-            renderResourcesList();
-        }
-
-        function changeResPage(delta) {
-            currentResPage += delta;
-            renderResourcesList();
-        }
-
-        function renderResourcesList() {
-            const q = (document.getElementById("res-search-input").value || "").toLowerCase().trim();
-            const bankFilter = document.getElementById("res-bank-filter").value;
-            const ageFilter = document.getElementById("res-age-filter").value;
-
-            const filtered = getAllResources().filter(item => {
-                if (bankFilter !== "ALL" && item.bank !== bankFilter) return false;
-                if (ageFilter !== "ALL" && String(item.age) !== ageFilter) return false;
-                if (q && !(`${item.title} ${item.desc} ${item.tools} ${item.bankName}`.toLowerCase().includes(q))) return false;
-                return true;
-            });
-
-            const totalPages = Math.max(1, Math.ceil(filtered.length / RES_PER_PAGE));
-            currentResPage = Math.min(Math.max(1, currentResPage), totalPages);
-            const start = (currentResPage - 1) * RES_PER_PAGE;
-            const pageItems = filtered.slice(start, start + RES_PER_PAGE);
-
-            document.getElementById("res-summary-count").textContent = `Jumlah ditemui: ${filtered.length.toLocaleString()} bahan`;
-            document.getElementById("res-page-info").textContent = `${currentResPage} / ${totalPages}`;
-
-            const grid = document.getElementById("resources-grid");
-            if (!pageItems.length) {
-                grid.innerHTML = `<div class="col-span-full p-8 text-center bg-white rounded-3xl border border-slate-200 text-sm text-slate-500 font-semibold">Tiada bahan rujukan sepadan dengan carian anda.</div>`;
-                return;
-            }
-            grid.innerHTML = pageItems.map(item => `
-                <article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
-                    <div class="space-y-2">
-                        <div class="flex flex-wrap items-center justify-between gap-1.5">
-                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${item.badgeColor}">${escapeHtml(item.bankName)}</span>
-                            <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold">${escapeHtml(item.age)} Tahun</span>
-                        </div>
-                        <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${escapeHtml(item.title)}</h3>
-                        <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(item.desc)}</p>
-                        <p class="text-[11px] text-slate-500"><b>BBM:</b> ${escapeHtml(item.tools || "-")}</p>
-                    </div>
-                    <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100 no-print">
-                        <button type="button" onclick="useResourceInRph('${escapeHtml(item.title)}', '${escapeHtml(item.tools)}')" class="flex-1 px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-extrabold transition">Guna dalam RPH</button>
-                        ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">Buka</a>` : ""}
-                        ${item.isCustom ? `<button type="button" onclick="deleteCustomResource('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold">Padam</button>` : ""}
-                    </div>
-                </article>
-            `).join("");
-        }
-
-        function useResourceInRph(title, tools) {
-            if (currentUser.role !== "guru") {
-                showToast("Sila log masuk sebagai Guru untuk memasukkan bahan ke RPH.", "info");
-                return;
-            }
-            const abmFields = document.querySelectorAll(".slot-abm");
-            if (!abmFields.length) addRphSlot();
-            const target = document.querySelector(".slot-abm");
-            const snippet = tools ? `${title} (${tools})` : title;
-            target.value = target.value.trim() ? `${target.value.trim()}, ${snippet}` : snippet;
-            switchTeacherTab("editor");
-            showToast(`"${title}" dimasukkan ke ruangan ABM!`, "success");
-        }
-
-        function openResourceModal() {
-            document.getElementById("res-edit-id").value = "";
-            document.getElementById("res-input-title").value = "";
-            document.getElementById("res-input-tools").value = "";
-            document.getElementById("res-input-desc").value = "";
-            document.getElementById("res-input-url").value = "";
-            document.getElementById("resource-modal").classList.remove("hidden");
-        }
-
-        function closeResourceModal() {
-            document.getElementById("resource-modal").classList.add("hidden");
-        }
-
-        function saveResourceItem() {
-            const title = document.getElementById("res-input-title").value.trim();
-            if (!title) {
-                showToast("Sila masukkan tajuk bahan rujukan.", "error");
-                return;
-            }
-            const list = loadCustomResources();
-            list.unshift({
-                id: "CUSTOM_" + Date.now(),
-                title,
-                age: document.getElementById("res-input-age").value,
-                tools: document.getElementById("res-input-tools").value.trim(),
-                desc: document.getElementById("res-input-desc").value.trim() || "Bahan rujukan tambahan guru.",
-                url: document.getElementById("res-input-url").value.trim()
-            });
-            saveCustomResources(list);
-            closeResourceModal();
-            resetResPageAndRender();
-            showToast("Bahan rujukan baharu berjaya disimpan!", "success");
-        }
-
-        function deleteCustomResource(id) {
-            saveCustomResources(loadCustomResources().filter(item => item.id !== id));
-            renderResourcesList();
-            showToast("Bahan tambahan dipadam.", "success");
-        }
-
-        // Muat cadangan nama guru sedia ada apabila halaman dibuka
         window.addEventListener("DOMContentLoaded", () => {
             const savedUrl = localStorage.getItem(GAS_URL_KEY) || DEFAULT_GAS_URL;
             const urlInput = document.getElementById("gas-url-input");
             if (urlInput) urlInput.value = savedUrl;
             populateTeacherNameSuggestions();
-            // Auto-tarik nama guru & rekod dari Google Sheets apabila dibuka
             syncFromGoogleSheet();
         });
     </script>
