@@ -297,14 +297,11 @@
                     <i class="fa-solid fa-folder-open"></i> Rekod Saya
                     <span id="teacher-record-count" class="px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-extrabold">0</span>
                 </button>
-                <button type="button" id="tab-btn-resources" onclick="switchTeacherTab('resources')" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 whitespace-nowrap bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition">
-                    <i class="fa-solid fa-book-bookmark"></i> Bahan Rujukan Aktiviti
-                </button>
             </div>
         </header>
 
         <!-- Navigasi Bawah Mudah Alih (Mod Guru) -->
-        <nav id="mobile-bottom-nav" class="hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 px-1.5 py-1.5 grid grid-cols-5 gap-1 no-print shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+        <nav id="mobile-bottom-nav" class="hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 px-1.5 py-1.5 grid grid-cols-4 gap-1 no-print shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
             <button type="button" id="mob-tab-btn-editor" onclick="switchTeacherTab('editor')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-indigo-600 bg-indigo-50/90 font-bold transition">
                 <i class="fa-solid fa-pen-to-square text-base mb-0.5"></i>
                 <span class="text-[10px]">Isi RPH</span>
@@ -321,10 +318,6 @@
                 <i class="fa-solid fa-folder-open text-base mb-0.5"></i>
                 <span class="text-[10px]">Rekod</span>
                 <span id="mobile-teacher-record-count" class="absolute top-0.5 right-2 px-1.5 py-0.2 rounded-full bg-indigo-600 text-white text-[9px] font-bold">0</span>
-            </button>
-            <button type="button" id="mob-tab-btn-resources" onclick="switchTeacherTab('resources')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-amber-800 bg-amber-50 font-bold transition">
-                <i class="fa-solid fa-book-bookmark text-base mb-0.5"></i>
-                <span class="text-[10px]">Rujukan</span>
             </button>
         </nav>
 
@@ -725,55 +718,6 @@
             </section>
 
             <!-- ================================================================= -->
-            <!-- MOD GURU 5: TAB BAHAN RUJUKAN AKTIVITI                            -->
-            <!-- ================================================================= -->
-            <section id="teacher-section-resources" class="hidden space-y-5 fade-in no-print">
-                <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 rounded-3xl p-5 sm:p-7 text-white shadow-lg">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                        <div>
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-2">
-                                <i class="fa-solid fa-book-bookmark"></i> Pusat Sumber Guru • Tadika Alfaqeh Kidz
-                            </span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold">Bahan Rujukan Aktiviti</h2>
-                            <p class="text-amber-50 text-xs sm:text-sm mt-1 max-w-2xl">Simpan, cari, dan urus pautan kad imbasan, lakaran alatan, video/audio, lembaran kerja, atau nota aktiviti PdP. Klik <b>Guna dalam RPH</b> untuk terus masukkan ke ruangan ABM.</p>
-                        </div>
-                        <button type="button" onclick="openResourceModal()" class="w-full md:w-auto px-5 py-3 rounded-xl bg-white text-amber-900 hover:bg-amber-50 text-xs sm:text-sm font-extrabold shadow-md transition flex items-center justify-center gap-2 shrink-0">
-                            <i class="fa-solid fa-plus"></i> Tambah Bahan Rujukan
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Kotak Carian & Tapisan Kategori -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <div class="relative flex-1">
-                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
-                            <input type="text" id="resource-search-input" oninput="renderResourcesList()" placeholder="Cari tajuk bahan, kategori, umur atau alatan..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:ring-2 focus:ring-amber-500 outline-none">
-                        </div>
-                        <select id="resource-age-filter" onchange="renderResourcesList()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 focus:ring-2 focus:ring-amber-500 outline-none">
-                            <option value="ALL">Semua Umur (3–6 Tahun)</option>
-                            <option value="3">3 Tahun</option>
-                            <option value="4">4 Tahun</option>
-                            <option value="5">5 Tahun</option>
-                            <option value="6">6 Tahun</option>
-                        </select>
-                    </div>
-
-                    <div id="resource-category-pills" class="flex flex-wrap gap-2">
-                        <button type="button" data-cat="ALL" onclick="setResourceCategory('ALL')" class="res-cat-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-white shadow-sm transition">Semua</button>
-                        <button type="button" data-cat="Kad Imbasan / Suku Kata" onclick="setResourceCategory('Kad Imbasan / Suku Kata')" class="res-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Kad Imbasan / Suku Kata</button>
-                        <button type="button" data-cat="Lakaran & Panduan Alatan" onclick="setResourceCategory('Lakaran & Panduan Alatan')" class="res-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Lakaran &amp; Panduan Alatan</button>
-                        <button type="button" data-cat="Video / Audio" onclick="setResourceCategory('Video / Audio')" class="res-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Video / Audio</button>
-                        <button type="button" data-cat="Lembaran / Templat" onclick="setResourceCategory('Lembaran / Templat')" class="res-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Lembaran / Templat</button>
-                        <button type="button" data-cat="Pautan Luar" onclick="setResourceCategory('Pautan Luar')" class="res-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Pautan Luar</button>
-                    </div>
-                </div>
-
-                <!-- Senarai Kad Bahan Rujukan -->
-                <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-            </section>
-
-            <!-- ================================================================= -->
             <!-- MOD LEADER: PANEL SEMAKAN & PENGESAHAN RPH                        -->
             <!-- ================================================================= -->
             <section id="leader-section-panel" class="hidden space-y-5 fade-in no-print">
@@ -1102,67 +1046,6 @@ function getOrCreateConfigSheet() {
                 <button type="button" onclick="closeConfirmModal()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
                 <button type="button" id="confirm-modal-yes-btn" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Ya, Teruskan</button>
             </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- MODAL 4: TAMBAH / EDIT BAHAN RUJUKAN AKTIVITI                         -->
-    <!-- ===================================================================== -->
-    <div id="resource-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4 no-print">
-        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl fade-in">
-            <div class="p-4 sm:p-5 bg-amber-600 text-white flex items-center justify-between">
-                <div>
-                    <h3 id="resource-modal-title" class="text-base font-extrabold">Tambah Bahan Rujukan Aktiviti</h3>
-                    <p class="text-[11px] text-amber-100">Simpan pautan Drive, YouTube, PDF atau nota aktiviti sendiri</p>
-                </div>
-                <button type="button" onclick="closeResourceModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <form id="resource-form" onsubmit="saveResourceItem(event)" class="p-4 sm:p-5 overflow-y-auto space-y-3.5">
-                <input type="hidden" id="res-id" value="">
-                <div>
-                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Tajuk Bahan Rujukan</label>
-                    <input type="text" id="res-title" required placeholder="Contoh: Kad Imbasan Suku Kata KV+KV" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:ring-2 focus:ring-amber-500 outline-none">
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Kategori</label>
-                        <select id="res-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 focus:ring-2 focus:ring-amber-500 outline-none">
-                            <option value="Kad Imbasan / Suku Kata">Kad Imbasan / Suku Kata</option>
-                            <option value="Lakaran & Panduan Alatan">Lakaran &amp; Panduan Alatan</option>
-                            <option value="Video / Audio">Video / Audio</option>
-                            <option value="Lembaran / Templat">Lembaran / Templat</option>
-                            <option value="Pautan Luar">Pautan Luar</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Tahap Umur (Pilih)</label>
-                        <div class="flex items-center gap-2.5 py-2 px-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-slate-700">
-                            <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" name="res-age" value="3" class="accent-amber-600"> 3T</label>
-                            <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" name="res-age" value="4" class="accent-amber-600"> 4T</label>
-                            <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" name="res-age" value="5" checked class="accent-amber-600"> 5T</label>
-                            <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" name="res-age" value="6" checked class="accent-amber-600"> 6T</label>
-                        </div>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Penerangan Ringkas Cara Guna dalam PdP</label>
-                    <textarea id="res-desc" rows="3" placeholder="Terangkan langkah ringkas cara menggunakan bahan ini bersama murid..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none"></textarea>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Senarai Alatan / Fail Berkaitan</label>
-                    <input type="text" id="res-tools" placeholder="Contoh: Kad berlamina, penyepit baju, pen marker" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Pautan (Google Drive / YouTube / PDF / Gambar)</label>
-                    <input type="url" id="res-url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-amber-500 outline-none">
-                </div>
-                <div class="pt-2 flex justify-end gap-2">
-                    <button type="button" onclick="closeResourceModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm">Simpan Bahan</button>
-                </div>
-            </form>
         </div>
     </div>
 
@@ -2625,8 +2508,6 @@ function getOrCreateConfigSheet() {
                 document.getElementById("teacher-section-ai").classList.add("hidden");
                 document.getElementById("teacher-section-print").classList.add("hidden");
                 document.getElementById("teacher-section-records").classList.add("hidden");
-                const resSec = document.getElementById("teacher-section-resources");
-                if (resSec) resSec.classList.add("hidden");
                 const leaderPanel = document.getElementById("leader-section-panel");
                 if (leaderPanel) leaderPanel.classList.remove("hidden");
                 const leaderBranchSub = document.getElementById("leader-branch-subtitle");
@@ -2658,7 +2539,7 @@ function getOrCreateConfigSheet() {
         }
 
         function switchTeacherTab(tabName) {
-            const tabs = ["editor", "ai", "print", "records", "resources"];
+            const tabs = ["editor", "ai", "print", "records"];
             tabs.forEach(t => {
                 const sec = document.getElementById(`teacher-section-${t}`);
                 const btn = document.getElementById(`tab-btn-${t}`);
@@ -2666,20 +2547,12 @@ function getOrCreateConfigSheet() {
                 if (!sec || !btn) return;
                 if (t === tabName) {
                     sec.classList.remove("hidden");
-                    btn.className = t === "resources"
-                        ? "nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 whitespace-nowrap bg-amber-500 text-white shadow-sm transition"
-                        : "nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap bg-indigo-600 text-white shadow-sm transition";
-                    if (mobBtn) mobBtn.className = t === "resources"
-                        ? "flex flex-col items-center justify-center py-1.5 rounded-xl text-amber-800 bg-amber-100 font-extrabold transition"
-                        : "flex flex-col items-center justify-center py-1.5 rounded-xl text-indigo-600 bg-indigo-50/90 font-bold transition";
+                    btn.className = "nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap bg-indigo-600 text-white shadow-sm transition";
+                    if (mobBtn) mobBtn.className = "flex flex-col items-center justify-center py-1.5 rounded-xl text-indigo-600 bg-indigo-50/90 font-bold transition";
                 } else {
                     sec.classList.add("hidden");
-                    btn.className = t === "resources"
-                        ? "nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 whitespace-nowrap bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition"
-                        : "nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100 transition";
-                    if (mobBtn) mobBtn.className = t === "resources"
-                        ? "flex flex-col items-center justify-center py-1.5 rounded-xl text-amber-800 bg-amber-50 font-bold transition"
-                        : "flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold transition";
+                    btn.className = "nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100 transition";
+                    if (mobBtn) mobBtn.className = "flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold transition";
                 }
             });
 
@@ -2689,8 +2562,6 @@ function getOrCreateConfigSheet() {
                 renderPrintDocument(collectFormAsRecord());
             } else if (tabName === "records") {
                 renderTeacherRecords();
-            } else if (tabName === "resources") {
-                renderResourcesList();
             } else if (tabName === "ai") {
                 const aiSchedSel = document.getElementById("ai-schedule-type");
                 const edSchedSel = document.getElementById("rph-schedule-type");
@@ -4473,230 +4344,6 @@ ${slotDescriptions}`;
             }
             closeConfirmModal();
         });
-
-        // =========================================================================
-        // PENGURUSAN BAHAN RUJUKAN AKTIVITI (LOCALSTORAGE)
-        // =========================================================================
-        const RESOURCES_STORAGE_KEY = "erph_kp2026_resources_v1";
-        let activeResourceCategory = "ALL";
-
-        const DEFAULT_RESOURCES = [
-            {
-                id: "RES_1",
-                title: "Kad Imbasan Suku Kata KV+KV",
-                category: "Kad Imbasan / Suku Kata",
-                ages: ["4", "5", "6"],
-                description: "Gunakan semasa slot Bahasa Melayu / Baca Bersama. Murid memancing atau memadankan kad suku kata untuk membentuk perkataan mudah sambil menyebutnya dengan jelas.",
-                tools: "Kad imbasan berlamina, klip kertas, batang magnet, bakul kecil",
-                url: ""
-            },
-            {
-                id: "RES_2",
-                title: "Lakaran Laluan Motor Kasar (Rainbow Footsteps)",
-                category: "Lakaran & Panduan Alatan",
-                ages: ["3", "4", "5"],
-                description: "Susun tapak kaki kertas di lantai membentuk laluan lurus dan lengkung. Murid berjalan, melompat dan berhenti mengikut isyarat guru untuk latihan imbangan.",
-                tools: "Kertas warna tapak kaki, pita pelekat lantai (masking tape)",
-                url: ""
-            },
-            {
-                id: "RES_3",
-                title: "Lagu Pergerakan: Freeze Dance Song",
-                category: "Video / Audio",
-                ages: ["3", "4", "5", "6"],
-                description: "Mainkan muzik ceria semasa Aktiviti Fizikal atau Orientasi. Murid menari bebas dan membekukan badan ('freeze') apabila muzik berhenti.",
-                tools: "Pembesar suara (speaker), telefon/komputer riba",
-                url: "https://www.youtube.com/results?search_query=The+Dance+Freeze+Song+Scratch+Garden"
-            },
-            {
-                id: "RES_4",
-                title: "Templat Carta Emosi & Perasaan Harian",
-                category: "Lembaran / Templat",
-                ages: ["3", "4", "5", "6"],
-                description: "Gunakan semasa Perbualan Awal (Circle Time) untuk murid menunjuk perasaan mereka (gembira, sedih, teruja, tenang) dan berkongsi cerita ringkas.",
-                tools: "Carta emosi bergambar, penyepit baju bertulis nama murid",
-                url: ""
-            }
-        ];
-
-        function loadResourcesData() {
-            try {
-                const raw = localStorage.getItem(RESOURCES_STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed)) return parsed;
-                }
-            } catch (e) {}
-            localStorage.setItem(RESOURCES_STORAGE_KEY, JSON.stringify(DEFAULT_RESOURCES));
-            return [...DEFAULT_RESOURCES];
-        }
-
-        function saveResourcesData(arr) {
-            localStorage.setItem(RESOURCES_STORAGE_KEY, JSON.stringify(arr));
-        }
-
-        function setResourceCategory(cat) {
-            activeResourceCategory = cat;
-            document.querySelectorAll(".res-cat-btn").forEach(btn => {
-                if (btn.dataset.cat === cat) {
-                    btn.className = "res-cat-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-white shadow-sm transition";
-                } else {
-                    btn.className = "res-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
-                }
-            });
-            renderResourcesList();
-        }
-
-        function renderResourcesList() {
-            const grid = document.getElementById("resources-grid");
-            if (!grid) return;
-            const search = (document.getElementById("resource-search-input")?.value || "").trim().toLowerCase();
-            const ageFilter = document.getElementById("resource-age-filter")?.value || "ALL";
-            const items = loadResourcesData();
-
-            const filtered = items.filter(item => {
-                const okCat = activeResourceCategory === "ALL" || item.category === activeResourceCategory;
-                const okAge = ageFilter === "ALL" || (Array.isArray(item.ages) && item.ages.includes(ageFilter));
-                const okSearch = !search ||
-                    (item.title || "").toLowerCase().includes(search) ||
-                    (item.category || "").toLowerCase().includes(search) ||
-                    (item.description || "").toLowerCase().includes(search) ||
-                    (item.tools || "").toLowerCase().includes(search);
-                return okCat && okAge && okSearch;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-400 text-xs font-bold">Tiada bahan rujukan ditemui. Klik <b>+ Tambah Bahan Rujukan</b> untuk menambah bahan baharu.</div>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map(item => {
-                const agesText = Array.isArray(item.ages) && item.ages.length > 0 ? item.ages.map(a => `${a}T`).join(", ") : "Semua Umur";
-                return `
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between gap-3 hover:border-amber-300 transition">
-                        <div class="space-y-2">
-                            <div class="flex items-start justify-between gap-2">
-                                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">${escapeHtml(item.category || "Umum")}</span>
-                                <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-bold shrink-0">${escapeHtml(agesText)}</span>
-                            </div>
-                            <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${escapeHtml(item.title || "-")}</h3>
-                            <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(item.description || "Tiada penerangan ringkas.")}</p>
-                            ${item.tools ? `<p class="text-[11px] text-slate-700 bg-slate-50 rounded-xl p-2 border border-slate-100"><b>Alatan / Fail:</b> ${escapeHtml(item.tools)}</p>` : ""}
-                        </div>
-                        <div class="space-y-2 pt-2 border-t border-slate-100">
-                            <div class="grid grid-cols-2 gap-1.5">
-                                ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="py-2 px-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold text-center transition"><i class="fa-solid fa-up-right-from-square mr-1"></i> Buka / Lihat</a>` : `<button type="button" onclick="copyResourceNote('${escapeHtml(item.id)}')" class="py-2 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition"><i class="fa-regular fa-eye mr-1"></i> Lihat Nota</button>`}
-                                <button type="button" onclick="copyResourceNote('${escapeHtml(item.id)}')" class="py-2 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition"><i class="fa-regular fa-copy mr-1"></i> Salin Nota</button>
-                            </div>
-                            <button type="button" onclick="useResourceInRph('${escapeHtml(item.id)}')" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-file-import"></i> Guna dalam RPH (ABM)
-                            </button>
-                            <div class="flex justify-end gap-2 pt-1">
-                                <button type="button" onclick="openResourceModal('${escapeHtml(item.id)}')" class="text-[11px] font-bold text-indigo-600 hover:underline"><i class="fa-solid fa-pen mr-1"></i>Edit</button>
-                                <button type="button" onclick="deleteResourceItem('${escapeHtml(item.id)}')" class="text-[11px] font-bold text-rose-600 hover:underline"><i class="fa-solid fa-trash mr-1"></i>Padam</button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join("");
-        }
-
-        function openResourceModal(editId = "") {
-            const modal = document.getElementById("resource-modal");
-            const titleEl = document.getElementById("resource-modal-title");
-            const form = document.getElementById("resource-form");
-            if (!modal || !form) return;
-            form.reset();
-            document.getElementById("res-id").value = "";
-
-            if (editId) {
-                const item = loadResourcesData().find(x => x.id === editId);
-                if (!item) return;
-                titleEl.textContent = "Edit Bahan Rujukan Aktiviti";
-                document.getElementById("res-id").value = item.id;
-                document.getElementById("res-title").value = item.title || "";
-                document.getElementById("res-category").value = item.category || "Kad Imbasan / Suku Kata";
-                document.getElementById("res-desc").value = item.description || "";
-                document.getElementById("res-tools").value = item.tools || "";
-                document.getElementById("res-url").value = item.url || "";
-                document.querySelectorAll('input[name="res-age"]').forEach(cb => {
-                    cb.checked = Array.isArray(item.ages) && item.ages.includes(cb.value);
-                });
-            } else {
-                titleEl.textContent = "Tambah Bahan Rujukan Aktiviti";
-                document.querySelectorAll('input[name="res-age"]').forEach(cb => {
-                    cb.checked = cb.value === "5" || cb.value === "6";
-                });
-            }
-            modal.classList.remove("hidden");
-        }
-
-        function closeResourceModal() {
-            const modal = document.getElementById("resource-modal");
-            if (modal) modal.classList.add("hidden");
-        }
-
-        function saveResourceItem(e) {
-            e.preventDefault();
-            const id = document.getElementById("res-id").value || ("RES_" + Date.now());
-            const title = document.getElementById("res-title").value.trim();
-            if (!title) return;
-            const category = document.getElementById("res-category").value;
-            const ages = Array.from(document.querySelectorAll('input[name="res-age"]:checked')).map(cb => cb.value);
-            const description = document.getElementById("res-desc").value.trim();
-            const tools = document.getElementById("res-tools").value.trim();
-            const url = document.getElementById("res-url").value.trim();
-
-            const items = loadResourcesData();
-            const newItem = { id, title, category, ages: ages.length ? ages : ["3", "4", "5", "6"], description, tools, url };
-            const idx = items.findIndex(x => x.id === id);
-            if (idx !== -1) items[idx] = newItem;
-            else items.unshift(newItem);
-
-            saveResourcesData(items);
-            closeResourceModal();
-            renderResourcesList();
-            showToast(idx !== -1 ? "Bahan rujukan dikemas kini!" : "Bahan rujukan baharu disimpan!", "success");
-        }
-
-        function deleteResourceItem(id) {
-            showConfirmModal("Padam Bahan Rujukan", "Adakah anda pasti mahu memadam bahan rujukan ini?", () => {
-                const updated = loadResourcesData().filter(x => x.id !== id);
-                saveResourcesData(updated);
-                renderResourcesList();
-                showToast("Bahan rujukan telah dipadam.", "info");
-            });
-        }
-
-        function copyResourceNote(id) {
-            const item = loadResourcesData().find(x => x.id === id);
-            if (!item) return;
-            const text = `${item.title} (${item.category})\n${item.description || ""}${item.tools ? "\nAlatan: " + item.tools : ""}${item.url ? "\nPautan: " + item.url : ""}`;
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
-            showToast("Pautan / nota bahan berjaya disalin!", "success");
-        }
-
-        function useResourceInRph(id) {
-            const item = loadResourcesData().find(x => x.id === id);
-            if (!item) return;
-            const abmFields = document.querySelectorAll("#schedule-slots-container .slot-abm");
-            if (abmFields.length === 0) {
-                showToast("Sila buka borang Isi RPH terlebih dahulu.", "info");
-                return;
-            }
-            const snippet = `${item.title}${item.tools ? " (" + item.tools + ")" : ""}${item.url ? " - " + item.url : ""}`;
-            // Masukkan ke slot ABM kosong pertama, atau slot pertama jika semua sudah berisi
-            let target = Array.from(abmFields).find(el => !el.value.trim()) || abmFields[0];
-            target.value = target.value.trim() ? `${target.value.trim()}\n${snippet}` : snippet;
-            autoSaveDraft();
-            switchTeacherTab("editor");
-            showToast(`"${item.title}" dimasukkan ke ruangan ABM dalam RPH!`, "success");
-        }
     </script>
 </body>
 </html>
