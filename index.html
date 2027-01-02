@@ -1901,6 +1901,10 @@ function getOrCreateConfigSheet() {
             const dData = wData?.[day];
             if (!dData) return;
 
+            // Jangan tindih rekod hari lain apabila memuatkan modul bagi hari berbeza
+            const currentTarikh = document.getElementById("rph-tarikh")?.value || "";
+            detachCurrentRecordIfChanged(currentTarikh, day, "Hari ditukar — Borang baharu dimulakan supaya rekod hari lain tidak tertindih.");
+
             // Tukar jadual kepada 3 & 4 tahun secara automatik
             const schedSel = document.getElementById("rph-schedule-type");
             if (schedSel) schedSel.value = "3_4";
@@ -2165,8 +2169,7 @@ function getOrCreateConfigSheet() {
             const rphHariEl = document.getElementById("rph-hari");
             const aiTarikh = document.getElementById("ai-tarikh");
             const aiHari = document.getElementById("ai-hari");
-            if (sched.tarikh && rphTarikhEl) rphTarikhEl.value = sched.tarikh;
-            if (sched.hari && rphHariEl) rphHariEl.value = sched.hari;
+            // Kemas kini tarikh/hari pada panel AI sahaja; elak mengubah borang Editor sebelum hasil AI dimasukkan
             if (aiTarikh) aiTarikh.value = sched.tarikh || (rphTarikhEl ? rphTarikhEl.value : "");
             if (aiHari) aiHari.value = sched.hari || (rphHariEl ? rphHariEl.value : "");
 
@@ -2520,7 +2523,12 @@ function getOrCreateConfigSheet() {
             const todayStr = new Date().toISOString().split("T")[0];
             const defaultDay = getMalayDayFromDate(todayStr);
 
-            document.getElementById("rph-record-id").value = "";
+            const recordIdEl = document.getElementById("rph-record-id");
+            if (recordIdEl) {
+                recordIdEl.value = "";
+                delete recordIdEl.dataset.tarikh;
+                delete recordIdEl.dataset.hari;
+            }
             document.getElementById("rph-minggu").value = "";
             document.getElementById("rph-tarikh").value = todayStr;
             document.getElementById("rph-hari").value = defaultDay;
@@ -2623,6 +2631,7 @@ function getOrCreateConfigSheet() {
                 if (leaderPanel) leaderPanel.classList.remove("hidden");
                 const leaderBranchSub = document.getElementById("leader-branch-subtitle");
                 if (leaderBranchSub) leaderBranchSub.textContent = `Menyemak & mengesahkan rekod e-RPH bagi Cawangan ${currentUser.branch} (boleh tukar ke Semua Cawangan)`;
+                const branchFilterEl = document.getElementById("leader-filter-branch");
                 if (branchFilterEl) branchFilterEl.value = "ALL";
                 populateLeaderTeacherFilter();
                 renderLeaderRecords();
@@ -2846,22 +2855,36 @@ function getOrCreateConfigSheet() {
             return map[dayIdx] || "ISNIN";
         }
 
-        function handleDateChange(dateStr) {
-            const day = getMalayDayFromDate(dateStr);
+        function detachCurrentRecordIfChanged(nextTarikh, nextHari, toastMsg = "") {
             const recordIdEl = document.getElementById("rph-record-id");
             const currentRecordId = recordIdEl ? recordIdEl.value : "";
+            if (!currentRecordId) return false;
 
-            // Pengesanan automatik: jika sedang buka rekod yang telah disimpan & guru tukar ke tarikh lain,
-            // auto-kosongkan ID supaya ia jadi rekod BAHARU dan tidak menindih rekod hari sebelumnya.
-            if (currentRecordId) {
-                const existingRec = allRecords.find(r => r.id === currentRecordId);
-                if (existingRec && normalizeDateYmd(existingRec.tarikh) !== normalizeDateYmd(dateStr)) {
-                    recordIdEl.value = "";
-                    const banner = document.getElementById("editor-review-banner");
-                    if (banner) banner.classList.add("hidden");
-                    showToast("Tarikh ditukar — Borang baharu dimulakan supaya rekod lama tidak tertindih.", "info");
-                }
+            const existingRec = allRecords.find(r => r.id === currentRecordId);
+            const refTarikh = existingRec ? normalizeDateYmd(existingRec.tarikh) : normalizeDateYmd(recordIdEl.dataset.tarikh || "");
+            const refHari = existingRec ? normalizeKey(existingRec.hari) : normalizeKey(recordIdEl.dataset.hari || "");
+
+            const dateChanged = !!(nextTarikh && refTarikh && normalizeDateYmd(nextTarikh) !== refTarikh);
+            const dayChanged = !!(nextHari && refHari && normalizeKey(nextHari) !== refHari);
+
+            if (dateChanged || dayChanged) {
+                recordIdEl.value = "";
+                delete recordIdEl.dataset.tarikh;
+                delete recordIdEl.dataset.hari;
+                const banner = document.getElementById("editor-review-banner");
+                if (banner) banner.classList.add("hidden");
+                if (toastMsg) showToast(toastMsg, "info");
+                return true;
             }
+            return false;
+        }
+
+        function handleDateChange(dateStr) {
+            const day = getMalayDayFromDate(dateStr);
+
+            // Pengesanan automatik: jika sedang buka rekod yang telah disimpan & guru tukar ke tarikh/hari lain,
+            // auto-kosongkan ID supaya ia jadi rekod BAHARU dan tidak menindih rekod hari sebelumnya.
+            detachCurrentRecordIfChanged(dateStr, day, "Tarikh ditukar — Borang baharu dimulakan supaya rekod lama tidak tertindih.");
 
             document.getElementById("rph-hari").value = day;
             renderScheduleSlots(day, null);
@@ -2869,6 +2892,8 @@ function getOrCreateConfigSheet() {
         }
 
         function handleDayChange(day) {
+            const currentTarikh = document.getElementById("rph-tarikh")?.value || "";
+            detachCurrentRecordIfChanged(currentTarikh, day, "Hari ditukar — Borang baharu dimulakan supaya rekod hari lain tidak tertindih.");
             renderScheduleSlots(day, null);
             autoSaveDraft();
         }
@@ -3093,7 +3118,10 @@ function getOrCreateConfigSheet() {
             }
             const todayStr = new Date().toISOString().split("T")[0];
             const day = getMalayDayFromDate(todayStr);
-            document.getElementById("rph-record-id").value = "";
+            const recordIdEl = document.getElementById("rph-record-id");
+            recordIdEl.value = "";
+            delete recordIdEl.dataset.tarikh;
+            delete recordIdEl.dataset.hari;
             document.getElementById("rph-minggu").value = "";
             document.getElementById("rph-tarikh").value = todayStr;
             document.getElementById("rph-hari").value = day;
@@ -3109,10 +3137,21 @@ function getOrCreateConfigSheet() {
         }
 
         function populateEditorWithRecord(rec, showNotification = true) {
-            document.getElementById("rph-record-id").value = rec.id || "";
+            const normalizedTarikh = normalizeDateYmd(rec.tarikh) || new Date().toISOString().split("T")[0];
+            const normalizedHari = String(rec.hari || "").trim().toUpperCase() || getMalayDayFromDate(normalizedTarikh);
+
+            const recordIdEl = document.getElementById("rph-record-id");
+            recordIdEl.value = rec.id || "";
+            if (rec.id) {
+                recordIdEl.dataset.tarikh = normalizedTarikh;
+                recordIdEl.dataset.hari = normalizedHari;
+            } else {
+                delete recordIdEl.dataset.tarikh;
+                delete recordIdEl.dataset.hari;
+            }
             document.getElementById("rph-minggu").value = rec.minggu || "";
-            document.getElementById("rph-tarikh").value = rec.tarikh || new Date().toISOString().split("T")[0];
-            document.getElementById("rph-hari").value = rec.hari || "ISNIN";
+            document.getElementById("rph-tarikh").value = normalizedTarikh;
+            document.getElementById("rph-hari").value = normalizedHari;
 
             const kelasVal = rec.kelas || (rec.kelasTema ? rec.kelasTema.split("/")[0].trim() : "");
             loadTeacherClasses(kelasVal);
@@ -3133,7 +3172,7 @@ function getOrCreateConfigSheet() {
                 }
             }
 
-            renderScheduleSlots(rec.hari || "ISNIN", slotsData);
+            renderScheduleSlots(normalizedHari, slotsData);
             updateJourney3TVisibility();
 
             const banner = document.getElementById("editor-review-banner");
@@ -3159,7 +3198,10 @@ function getOrCreateConfigSheet() {
         }
 
         function resetNewRphForm() {
-            document.getElementById("rph-record-id").value = "";
+            const recordIdEl = document.getElementById("rph-record-id");
+            recordIdEl.value = "";
+            delete recordIdEl.dataset.tarikh;
+            delete recordIdEl.dataset.hari;
             document.getElementById("rph-minggu").value = "";
             document.getElementById("rph-tema").value = "";
             document.getElementById("rph-kehadiran").value = "";
@@ -3498,13 +3540,31 @@ ${slotDescriptions}`;
         function applyAiResultToEditor(andPrint = false) {
             if (!lastAiGeneratedResult) return;
 
+            const currentTarikh = document.getElementById("rph-tarikh").value;
+            const currentHari = document.getElementById("rph-hari").value;
+            const isDifferentDayOrDate =
+                (lastAiGeneratedResult.tarikh && currentTarikh && normalizeDateYmd(lastAiGeneratedResult.tarikh) !== normalizeDateYmd(currentTarikh)) ||
+                (lastAiGeneratedResult.hari && currentHari && normalizeKey(lastAiGeneratedResult.hari) !== normalizeKey(currentHari));
+
+            const detached = detachCurrentRecordIfChanged(
+                lastAiGeneratedResult.tarikh,
+                lastAiGeneratedResult.hari,
+                "Tarikh/hari baharu dikesan — Borang baharu dimulakan supaya rekod hari lain tidak tertindih."
+            );
+            const isNewDayContext = detached || isDifferentDayOrDate;
+
             document.getElementById("rph-tarikh").value = lastAiGeneratedResult.tarikh;
             document.getElementById("rph-hari").value = lastAiGeneratedResult.hari;
             if (lastAiGeneratedResult.kelas) {
                 loadTeacherClasses(lastAiGeneratedResult.kelas);
             }
-            if (!document.getElementById("rph-tema").value.trim() && lastAiGeneratedResult.cadanganTema) {
-                document.getElementById("rph-tema").value = lastAiGeneratedResult.cadanganTema;
+            const temaEl = document.getElementById("rph-tema");
+            if (temaEl && lastAiGeneratedResult.cadanganTema && (isNewDayContext || !temaEl.value.trim())) {
+                temaEl.value = lastAiGeneratedResult.cadanganTema;
+            }
+            if (isNewDayContext) {
+                const kehadiranEl = document.getElementById("rph-kehadiran");
+                if (kehadiranEl) kehadiranEl.value = "";
             }
 
             const activeBranch = (currentUser && currentUser.branch) || selectedLoginBranch;
@@ -3514,7 +3574,8 @@ ${slotDescriptions}`;
                 edSchedSel.value = targetSchedType;
             }
 
-            const existingCurrent = collectFormAsRecord().slots;
+            // Hanya kekalkan isi slot sedia ada jika tarikh & hari sama (elak isi hari lain tercampur)
+            const existingCurrent = isNewDayContext ? [] : collectFormAsRecord().slots;
             const branchTimetable = getTimetableForBranch(activeBranch, targetSchedType);
             const dayTemplate = branchTimetable[lastAiGeneratedResult.hari] || [];
 
@@ -3635,8 +3696,30 @@ ${slotDescriptions}`;
                 return;
             }
 
-            document.getElementById("rph-record-id").value = record.id;
-            const existingIdx = allRecords.findIndex(r => r.id === record.id && r.cawangan === currentUser.branch);
+            let existingIdx = allRecords.findIndex(r => r.id === record.id && r.cawangan === currentUser.branch);
+            if (existingIdx !== -1) {
+                const existingRec = allRecords[existingIdx];
+                const existingClass = existingRec.kelas || (existingRec.kelasTema ? existingRec.kelasTema.split("/")[0].trim() : "");
+                const sameDate = normalizeDateYmd(existingRec.tarikh) === normalizeDateYmd(record.tarikh);
+                const sameDay = normalizeKey(existingRec.hari) === normalizeKey(record.hari);
+                const sameClass = normalizeKey(existingClass) === normalizeKey(record.kelas);
+                if (!sameDate || !sameDay || !sameClass) {
+                    // Jangan sesekali tindih rekod tarikh/hari/kelas lain — simpan sebagai rekod baharu
+                    record.id = "RPH_" + Date.now();
+                    record.status = "Belum Disemak";
+                    record.ulasanLeader = "";
+                    record.disahkanOleh = "";
+                    record.tarikhSah = "";
+                    existingIdx = -1;
+                    const banner = document.getElementById("editor-review-banner");
+                    if (banner) banner.classList.add("hidden");
+                }
+            }
+
+            const recordIdEl = document.getElementById("rph-record-id");
+            recordIdEl.value = record.id;
+            recordIdEl.dataset.tarikh = normalizeDateYmd(record.tarikh);
+            recordIdEl.dataset.hari = String(record.hari || "").trim().toUpperCase();
             const isUpdate = existingIdx !== -1;
 
             if (isUpdate) {
@@ -3659,7 +3742,7 @@ ${slotDescriptions}`;
             const activeUrl = getBranchConfig(currentUser.branch).gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL;
             if (activeUrl) {
                 try {
-                    await fetch(activeUrl, {
+                    const res = await fetch(activeUrl, {
                         method: "POST",
                         headers: { "Content-Type": "text/plain;charset=utf-8" },
                         body: JSON.stringify({
@@ -3682,8 +3765,13 @@ ${slotDescriptions}`;
                             }
                         })
                     });
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    delete record.pendingSync;
+                    saveLocalRecords();
                     showToast(isUpdate ? "RPH dikemas kini & disegerak ke Google Sheets!" : "RPH berjaya disimpan & disegerak ke Google Sheets!", "success");
                 } catch (e) {
+                    record.pendingSync = true;
+                    saveLocalRecords();
                     showToast("RPH disimpan di peranti (Gagal segerak ke Google Sheets buat masa ini).", "info");
                 }
             } else {
@@ -4081,13 +4169,37 @@ ${slotDescriptions}`;
                 const data = await res.json();
                 if (data && data.status === "success") {
                     if (Array.isArray(data.records)) {
-                        allRecords = data.records.map(r => {
+                        const remoteRecords = data.records.map(r => {
                             let parsedSlots = [];
                             if (r.slotsJson) {
                                 try { parsedSlots = JSON.parse(r.slotsJson); } catch (e) {}
                             }
-                            return { ...r, slots: parsedSlots };
+                            const normalizedTarikh = normalizeDateYmd(r.tarikh);
+                            const normalizedHari = String(r.hari || "").trim().toUpperCase();
+                            const derivedKelas = r.kelas || (r.kelasTema ? String(r.kelasTema).split("/")[0].trim() : "");
+                            return {
+                                ...r,
+                                id: String(r.id || ""),
+                                tarikh: normalizedTarikh || r.tarikh,
+                                hari: normalizedHari || r.hari,
+                                kelas: derivedKelas,
+                                slots: parsedSlots
+                            };
                         });
+                        // Kekalkan rekod tempatan yang belum berjaya disegerak ke Google Sheets
+                        const merged = [...remoteRecords];
+                        allRecords.forEach(localRec => {
+                            if (!localRec || !localRec.pendingSync) return;
+                            const idx = merged.findIndex(rr => rr.id === String(localRec.id || ""));
+                            if (idx === -1) {
+                                merged.unshift(localRec);
+                            } else {
+                                const localTime = Date.parse(localRec.updatedAt || "") || 0;
+                                const remoteTime = Date.parse(merged[idx].updatedAt || "") || 0;
+                                if (localTime > remoteTime) merged[idx] = localRec;
+                            }
+                        });
+                        allRecords = merged;
                         saveLocalRecords();
                     }
                     if (data.branchConfigs && typeof data.branchConfigs === "object") {
